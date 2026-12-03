@@ -70,7 +70,8 @@ const carav = (classe = '') => `<span class="caravaggio ${classe}">${site.carava
 const photo = (nom, alt, sinon, lazy = true) => existsSync(join(RACINE, `assets/img/produits/${nom}.jpg`))
   ? `<img class="visuel photo" src="${asset(`/assets/img/produits/${nom}.jpg`)}" alt="${esc(alt)}" width="1000" height="1000"${lazy ? ' loading="lazy"' : ''}>` : sinon();
 const visuelRol = (L, lazy) => photo(`rol-${L.id}`, remplir(U.enRouleau, { gamme: L.nom }), () => visuelRouleau(L), lazy);
-const visuelMatiere = (L, k, lazy) => photo(`doek-${L.id}-40x50-${k}`, remplir(U.toileNom, { nom: L.nom }), () => visuelToile(L, { l: 40, h: 50, id: '40x50' }, k === 'drie' ? '3' : '1', k === 'drie' ? 3 : 1), lazy);
+// Eén beeld per lijn (Blender-renders, 3 dec), voor alle formaten van die lijn.
+const visuelMatiere = (L, k, lazy) => photo(`doek-${L.id}-${k}`, remplir(U.toileNom, { nom: L.nom }), () => visuelToile(L, { l: 40, h: 50, id: '40x50' }, k === 'drie' ? '3' : '1', k === 'drie' ? 3 : 1), lazy);
 const pastille = L => `<span class="pastille">${L.niveau ? points(L) : `<i class="carre" style="background:${L.couleur}"></i>`}${esc(L.nom)}</span>`;
 
 // ---------- vaste delen ----------
@@ -153,7 +154,7 @@ function tuile(p) {
   const L = LG[p.ligne];
   const pt = prixRemise(remises, p.prix, palierTuile.pourcentage);
   return `<a class="tuile" href="${lien(p.url)}" data-gamme="${p.ligne}" data-forme="${p.forme}" data-taille="${p.taille}" data-format="${p.format}">
-<div class="tuile-img">${visuelToile(L, { l: p.l, h: p.h, id: p.format }, '1', 1)}</div>
+<div class="tuile-img">${photo(`doek-${L.id}-enkel`, remplir(U.toileNom, { nom: p.nom }), () => visuelToile(L, { l: p.l, h: p.h, id: p.format }, '1', 1))}</div>
 <div class="tuile-txt">${pastille(L)}<h3>${p.l} × ${p.h}<small> cm</small></h3><p class="prix">${dh(p.prix)} <small>${esc(t.toiles.parPiece)}</small></p><p class="dès">${esc(remplir(t.toiles.aPartirDe, { prix: dh(pt) }))}</p></div></a>`;
 }
 
@@ -181,7 +182,7 @@ const FICHIER_DONNEES = LANGUE === 'fr' ? '/assets/donnees.js' : `/assets/donnee
 <section class="band bleu"><div class="wrap"><h2>${esc(t.accueil.staffelTitre)}</h2><p class="lead">${esc(t.accueil.staffelTexte)}</p>${staffelBloc()}</div></section>
 <section class="band photo"><div class="wrap duo"><img src="${asset('/assets/img/atelier.jpg')}" alt="${esc(U.altAtelier)}" loading="lazy" width="1400" height="921"><div><h2>${esc(t.aPropos.titre)}</h2><p>${esc(t.aPropos.intro)}</p><a class="btn ghost" href="${lien('/a-propos/')}">${esc(t.aPropos.titre)}</a></div></div></section>
 <section class="band"><div class="wrap"><h2>${esc(t.accueil.gammesTitre)}</h2><p class="lead">${esc(t.accueil.gammesTexte)}</p>
-<div class="gammes">${GAMMES.map(L => { const p = toiles.find(x => x.ligne === L.id && x.format === '40x50'); return `<a class="gamme" href="${lien(`/toiles/${L.id}/`)}"><div class="gamme-img">${visuelToile(L, { l: 40, h: 50, id: '40x50' }, '1', 1)}</div>${pastille(L)}<h3>${esc(L.nom)}</h3><p>${esc(L.accroche)}</p><p class="mono">${esc(L.toile)}${L.grammage ? ` ${L.grammage} g/m²` : ''} · 40 × 50 : ${dh(p.prix)}</p>${L.provisoire ? `<p class="mini-prov">${esc(U.prixProvisoires)}</p>` : ''}</a>`; }).join('')}</div>
+<div class="gammes">${GAMMES.map(L => { const p = toiles.find(x => x.ligne === L.id && x.format === '40x50'); return `<a class="gamme" href="${lien(`/toiles/${L.id}/`)}"><div class="gamme-img">${visuelMatiere(L, 'enkel')}</div>${pastille(L)}<h3>${esc(L.nom)}</h3><p>${esc(L.accroche)}</p><p class="mono">${esc(L.toile)}${L.grammage ? ` ${L.grammage} g/m²` : ''} · 40 × 50 : ${dh(p.prix)}</p>${L.provisoire ? `<p class="mini-prov">${esc(U.prixProvisoires)}</p>` : ''}</a>`; }).join('')}</div>
 <p class="plus"><a href="${lien('/quelle-toile/')}">${esc(t.quelleToile.titre)} →</a></p>
 <h3 class="sous-titre">${esc(t.accueil.matieresTitre)}</h3><p>${esc(t.accueil.matieresTexte)}</p>
 <p class="liens-matieres">${MATIERES.map(L => `<a class="btn ghost" href="${lien(`/matieres/${L.id}/`)}">${esc(L.nom)}</a>`).join('')}</p></div></section>
@@ -199,7 +200,7 @@ function blocGamme(L) {
   const items = toiles.filter(p => p.ligne === L.id);
   const min = Math.min(...items.map(p => p.prix));
   return `<section class="bloc-gamme" id="${L.id}" data-gamme-bloc>
-<a class="bloc-img" href="${lien(`/toiles/${L.id}/`)}" tabindex="-1" aria-hidden="true">${visuelToile(L, { l: 40, h: 50, id: '40x50' }, '3', 3)}</a>
+<a class="bloc-img" href="${lien(`/toiles/${L.id}/`)}" tabindex="-1" aria-hidden="true">${visuelMatiere(L, 'drie')}</a>
 <div class="bloc-txt">${pastille(L)}<h2><a href="${lien(`/toiles/${L.id}/`)}">${esc(L.nom)}</a></h2><p>${esc(L.accroche)}</p>
 <p class="mono">${esc(L.toile)} ${L.grammage} g/m² · Caravaggio ${esc(U.numero)} ${esc(L.article)}</p>
 <p class="prix">${esc(remplir(t.toiles.des, { prix: dh(min) }))}${L.provisoire ? ` <small class="mini-prov">${esc(t.produit.prixProvisoire)}</small>` : ''}</p>
@@ -263,7 +264,7 @@ for (const p of toiles) {
     const nomChoix = remplir(t.produit.choix[k], { n });
     return `<button type="button" class="choix" data-pack="${k}" data-n="${n}" aria-pressed="${i === 0}"><b>${esc(nomChoix)}</b><span>${dh(u)} ${esc(t.produit.parPiece)}</span>${pal ? `<em>${esc(remplir(t.produit.economie, { pct: pal.pourcentage }))}</em>` : ''}</button>`;
   }).join('');
-  const visuels = packs.map(([k, n], i) => `<div class="visuel-pack" data-visuel="${k}"${i ? ' hidden' : ''}>${L.type === 'matiere' && p.format === '40x50' && (k === '1' || k === '3') ? visuelMatiere(L, k === '3' ? 'drie' : 'enkel', false) : k === 'carton' ? photo(`doos-${L.id}-${p.format}`, `${remplir(t.produit.choix.carton, { n })} · ${L.nom} ${p.l} × ${p.h} cm`, () => visuelToile(L, f, k, n)) : visuelToile(L, f, k, n)}</div>`).join('');
+  const visuels = packs.map(([k, n], i) => `<div class="visuel-pack" data-visuel="${k}"${i ? ' hidden' : ''}>${k === '1' || k === '3' ? visuelMatiere(L, k === '3' ? 'drie' : 'enkel', false) : k === 'carton' ? photo(`doos-${L.id}`, `${remplir(t.produit.choix.carton, { n })} · ${L.nom}`, () => visuelToile(L, f, k, n), false) : visuelToile(L, f, k, n)}</div>`).join('');
   const autres = [...GAMMES, ...MATIERES].filter(x => x.id !== L.id).map(x => toiles.find(q => q.ligne === x.id && q.format === p.format)).filter(Boolean);
   const grand = Math.max(p.l, p.h) >= formatsCfg.traverseDesCm;
   const ref = `${p.sku}`;
