@@ -8,13 +8,27 @@ export const typo = s => s.replace(/ ([:;!?%»])/g, '\u00a0$1').replace(/« /g, 
 const typographie = o => typeof o === 'string' ? typo(o) : Array.isArray(o) ? o.map(typographie) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, k.startsWith('_') ? v : typographie(v)])) : o;
 const lees = (racine, f) => JSON.parse(readFileSync(join(racine, f), 'utf8'));
 
-export function chargerDonnees(racine) {
-  const site = lees(racine, 'config/site.json');
-  const remises = lees(racine, 'config/remises.json');
-  const formatsCfg = lees(racine, 'config/formats.json');
-  const { lignes } = lees(racine, 'config/lignes.json');
-  const livraison = lees(racine, 'config/livraison.json');
-  const t = typographie(lees(racine, 'content/fr.json'));
+// Talen: Frans is de standaard. In config/ kan een object een sleutel per taal hebben,
+// bijv. "en": { "accroche": "…" }; die velden vervangen dan de Franse voor die taal.
+export const LANGUES = ['fr', 'en'];
+const localiser = (o, langue) => {
+  if (Array.isArray(o)) return o.map(x => localiser(x, langue));
+  if (!o || typeof o !== 'object') return o;
+  const uit = {};
+  for (const [k, v] of Object.entries(o)) if (!LANGUES.includes(k)) uit[k] = localiser(v, langue);
+  if (o[langue] && typeof o[langue] === 'object') Object.assign(uit, localiser(o[langue], langue));
+  return uit;
+};
+
+export function chargerDonnees(racine, langue = 'fr') {
+  const cfg = f => localiser(lees(racine, f), langue);
+  const site = cfg('config/site.json');
+  const remises = cfg('config/remises.json');
+  const formatsCfg = cfg('config/formats.json');
+  const { lignes } = cfg('config/lignes.json');
+  const livraison = cfg('config/livraison.json');
+  const brut = lees(racine, `content/${langue}.json`);
+  const t = langue === 'fr' ? typographie(brut) : brut;
 
   const formats = formatsCfg.formats.map(f => ({
     ...f,
@@ -48,7 +62,7 @@ export function chargerDonnees(racine) {
     type: 'rouleau',
     sku: `EDA-${l.code}-ROL`,
     ligne: l.id,
-    nom: `Rouleau ${l.nom}`,
+    nom: (t.ui?.rouleauNom ?? 'Rouleau {gamme}').replace('{gamme}', l.nom),
     largeur: l.rouleau.largeurM,
     longueur: l.rouleau.longueurRouleauM,
     prixRouleau: l.rouleau.prixRouleau ?? null,
@@ -60,7 +74,7 @@ export function chargerDonnees(racine) {
   // Lijnen zonder prijs op spieraam (matières): één pagina met maatkeuze en 'Demander le prix'.
   const formatsDe = l => l.formats === 'tous' ? formats : formats.filter(f => l.formats.includes(f.id));
 
-  return { site, remises, formatsCfg, formats, formatsDe, lignes, livraison, t, toiles, rouleaux };
+  return { langue, site, remises, formatsCfg, formats, formatsDe, lignes, livraison, t, toiles, rouleaux };
 }
 
 // Zelfde rekenregel als in assets/app.js (prixUnitaire): korting volgens staffel.

@@ -322,3 +322,10 @@ details .caravaggio{margin-top:10px}
 .sur-mesure .deux{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .sur-mesure{display:grid;gap:14px;margin:20px 0}
 .sur-mesure label{display:grid;gap:6px;font-weight:600;font-size:14px}
+
+/* Ondertitel onder het logo en taalknop */
+.logo{text-decoration:none}
+.signature{display:block;margin-top:3px;font:500 11px/1.2 var(--f-mono,'IBM Plex Mono',monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--bleu)}
+.langue{display:flex;align-items:center;justify-content:center;min-width:44px;height:44px;border:1px solid var(--ligne);border-radius:var(--r);color:var(--bleu);font:600 14px var(--f-texte);text-decoration:none}
+.langue:hover{border-color:var(--bleu)}
+@media(max-width:880px){.signature{font-size:10px}}

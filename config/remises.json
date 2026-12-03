@@ -5,19 +5,31 @@
       "min": 3,
       "pourcentage": 7,
       "nom": "Prix lot",
-      "label": "Prix lot (dès 3)"
+      "label": "Prix lot (dès 3)",
+      "en": {
+        "nom": "Lot price",
+        "label": "Lot price (from 3)"
+      }
     },
     {
       "min": 10,
       "pourcentage": 15,
       "nom": "Prix carton",
-      "label": "Prix carton (dès 10)"
+      "label": "Prix carton (dès 10)",
+      "en": {
+        "nom": "Box price",
+        "label": "Box price (from 10)"
+      }
     },
     {
       "min": 30,
       "pourcentage": 20,
       "nom": "Prix classe",
-      "label": "Prix classe (dès 30)"
+      "label": "Prix classe (dès 30)",
+      "en": {
+        "nom": "Class price",
+        "label": "Class price (from 30)"
+      }
     }
   ],
   "compterParLigne": true,

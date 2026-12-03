@@ -28,7 +28,13 @@
     "_uitleg": "formulaireUrl: adres van een bestelformulier-dienst (bijv. Formspree) die elke bestelling naar het e-mailadres stuurt. Leeg = de bestelling wordt als WhatsApp-bericht verstuurd.",
     "formulaireUrl": "",
     "prefixeNumero": "EDA",
-    "statuts": ["Nouvelle", "Confirmée", "Expédiée", "Livrée", "Refusée"]
+    "statuts": [
+      "Nouvelle",
+      "Confirmée",
+      "Expédiée",
+      "Livrée",
+      "Refusée"
+    ]
   },
   "paiement": {
     "_uitleg": "virementEcoles: true zet voor scholen de keuze 'virement sur facture' aan (OPEN, K beslist).",
@@ -49,5 +55,9 @@
   "indexation": {
     "_uitleg": "Zet op true zodra de site live gaat, dan mogen Google en anderen de pagina's opnemen.",
     "autoriser": false
+  },
+  "en": {
+    "horaires": "Mon–Fri 9:00–18:00 · Sat 9:00–13:00",
+    "adresseAffichee": "154 Boulevard Bir Anzarane, Casablanca, Morocco"
   }
 }

@@ -13,7 +13,8 @@ Alles wat met prijzen of assortiment te maken heeft staat in `config/`, niet in 
 | `config/remises.json` | Staffel (7 / 15 / 20 %), afronden, korting op een hele rol |
 | `config/livraison.json` | Steden, bezorgkosten, gratis vanaf, retour |
 | `config/site.json` | Contact, bedrijfsgegevens, bestelformulier, Meta-pixel / Analytics, banner |
-| `content/fr.json` | Alle teksten van de site (Frans) |
+| `content/fr.json` | Alle teksten van de site (Frans, standaard) |
+| `content/en.json` | Dezelfde teksten in het Engels; de Engelse site staat onder `/en/`. Engelse velden in `config/` staan onder een sleutel `"en"` |
 
 Pas je een van deze bestanden aan in GitHub, dan bouwt GitHub de site vanzelf opnieuw (zie `.github/workflows/bouwen.yml`).
 

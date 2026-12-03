@@ -1,13 +1,16 @@
 /* Entrepôt des Arts · winkelwagen, staffelkorting, afrekenen.
    Prijzen, kortingen en bezorgkosten komen uit window.EDA (gemaakt uit config/). */
 {
-const E = window.EDA, T = E.t, R = E.remises;
+const E = window.EDA, T = E.t, R = E.remises, UI = T.ui, FR = E.langue === 'fr';
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (m, k) => (v[k] ?? m));
 const dh = n => { const r = Math.round(n * 100) / 100; return (Number.isInteger(r) ? String(r) : r.toFixed(2).replace('.', ',')).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' DH'; };
 const RACINE = document.body.dataset.racine || '/', PREVIEW = document.body.dataset.mode === 'preview';
-const url = p => PREVIEW ? RACINE + p.replace(/^\//, '') + (p.endsWith('/') || p === '' ? 'index.html' : '') : p;
+// Paden in de gegevens zijn zonder taal (/toiles/…); url() zet de taal ervoor (/en/toiles/…).
+const url = p0 => { const p = (E.prefixe || '') + p0; return PREVIEW ? RACINE + p.replace(/^\//, '') + (p.endsWith('/') || p === '' ? 'index.html' : '') : p; };
+const pct = n => esc(fill(T.produit.economie, { pct: n })).replace(' %', '&nbsp;%');
+const deux = k => `${UI[k]}${FR ? ' ' : ''}: `;
 const fmt = p => p.type === 'toile' ? `${E.lignes[p.ligne].nom} ${p.l} × ${p.h} cm` : `${p.nom}`;
 
 // ---------- opslag ----------
@@ -60,11 +63,11 @@ function calcul(items, { ville = '', mode = 'livraison' } = {}) {
     const z = zone(ville);
     const grand = z.coteMaxCm && lignes.some(l => l.p.type === 'rouleau' || Math.max(l.p.l, l.p.h) > z.coteMaxCm);
     if (grand) liv = { frais: null, texte: z.messageGrandFormat, contact: true };
-    else { const g = z.gratuitDes != null && sousTotal >= z.gratuitDes; liv = { frais: g ? 0 : z.frais, texte: `${z.mode}${g ? ' · gratuite' : ''}`, provisoire: z.provisoire }; }
+    else { const g = z.gratuitDes != null && sousTotal >= z.gratuitDes; liv = { frais: g ? 0 : z.frais, texte: `${z.mode}${g ? UI.gratuiteSuffixe : ''}`, provisoire: z.provisoire }; }
   }
   const indices = Object.entries(parLigne).map(([g, n]) => {
     const nx = prochain(n), pal = palier(n), nom = E.lignes[g].nom;
-    if (nx && nx.min - n <= R.indiceProchainPalier) { const k = nx.min - n; return fill(T.panier.encore, { n: k, s: k > 1 ? 's' : '', gamme: nom, palier: nx.nom.toLowerCase(), pct: nx.pourcentage }); }
+    if (nx && nx.min - n <= R.indiceProchainPalier) { const k = nx.min - n; return fill(T.panier.encore, { n: k, s: k > 1 ? UI.s : '', gamme: nom, palier: FR ? nx.nom.toLowerCase() : nx.nom, pct: nx.pourcentage }); }
     if (pal) return fill(T.panier.palierAtteint, { palier: pal.nom, pct: pal.pourcentage, n, gamme: nom });
     return null;
   }).filter(Boolean);
@@ -109,9 +112,9 @@ if (prodEl) {
     const pal = palier(q + (R.compterParLigne ? autres : 0));
     const u = pal ? unit(p.prix, pal.pourcentage) : p.prix;
     $('[data-prix-unit]', prodEl).textContent = dh(u);
-    $('[data-total-ligne]', prodEl).innerHTML = q > 1 || pal ? `${q} × ${dh(u)} = <b>${dh(u * q)}</b>${pal ? ` · ${esc(pal.label)} −${pal.pourcentage}&nbsp;%` : ''}${autres && pal ? ` <small>(avec vos ${autres} toile${autres > 1 ? 's' : ''} ${esc(L.nom)} du panier)</small>` : ''}` : '';
+    $('[data-total-ligne]', prodEl).innerHTML = q > 1 || pal ? `${q} × ${dh(u)} = <b>${dh(u * q)}</b>${pal ? ` · ${esc(pal.label)} ${pct(pal.pourcentage)}` : ''}${autres && pal ? ` <small>${esc(fill(UI.avecVos, { n: autres, s: autres > 1 ? UI.s : '', gamme: L.nom }))}</small>` : ''}` : '';
     const n = q;
-    $('[data-wa-produit]', prodEl).href = wa(fill(T.whatsapp.produit, { n, s: n > 1 ? 's' : '', gamme: L.nom, format: `${p.l} × ${p.h} cm` }));
+    $('[data-wa-produit]', prodEl).href = wa(fill(T.whatsapp.produit, { n, s: n > 1 ? UI.s : '', gamme: L.nom, format: `${p.l} × ${p.h} cm` }));
     // knop die bij het aantal past oplichten
     $$('.choix', prodEl).forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === q));
     const k = $$('.choix', prodEl).find(b => +b.dataset.n === q)?.dataset.pack || (q >= 30 && $('[data-pack="30"]', prodEl) ? '30' : p.carton && q >= p.carton ? 'carton' : q >= 3 ? '3' : '1');
@@ -156,7 +159,7 @@ $$('[data-demande]').forEach(el => {
   const st = stepper(el, maj);
   function maj() {
     const n = st.get();
-    lienWa.href = wa(fill(el.dataset.modele, { n, s: n > 1 ? 's' : '', format: sel ? sel.value : '' }));
+    lienWa.href = wa(fill(el.dataset.modele, { n, s: n > 1 ? UI.s : '', format: sel ? sel.value : '' }));
   }
   sel?.addEventListener('change', maj);
   maj();
@@ -174,7 +177,7 @@ function filtrer() {
     $$('[data-groupe]', b).forEach(g => { g.hidden = !$$('[data-format]', g).some(el => !el.hidden); });
   });
   const r = $('[data-recherche]');
-  if (r) { r.hidden = !q; $('[data-recherche-txt]', r).textContent = q ? `« ${q.replace('x', ' × ')} »` : ''; }
+  if (r) { r.hidden = !q; $('[data-recherche-txt]', r).textContent = q ? FR ? `« ${q.replace('x', ' × ')} »` : `“${q.replace('x', ' × ')}”` : ''; }
 }
 if (blocs.length) {
   $('[data-reset]')?.addEventListener('click', () => { history.replaceState(null, '', location.pathname); filtrer(); });
@@ -186,10 +189,10 @@ if (blocs.length) {
 $$('[data-sur-mesure]').forEach(f => {
   const maj = () => {
     const n = Math.max(1, parseInt(f.n.value, 10) || 1);
-    let txt = fill(f.dataset.modele, { n, s: n > 1 ? 's' : '', l: f.l.value || '?', h: f.h.value || '?', gamme: f.gamme.value });
+    let txt = fill(f.dataset.modele, { n, s: n > 1 ? UI.s : '', l: f.l.value || '?', h: f.h.value || '?', gamme: f.gamme.value });
     if (f.remarque.value.trim()) txt += '\n' + f.remarque.value.trim();
     $('[data-sm-wa]', f).href = wa(txt);
-    $('[data-sm-mail]', f).href = `mailto:${f.dataset.email}?subject=${encodeURIComponent(f.dataset.sujet || 'Sur mesure')}&body=${encodeURIComponent(txt)}`;
+    $('[data-sm-mail]', f).href = `mailto:${f.dataset.email}?subject=${encodeURIComponent(f.dataset.sujet || UI.sujetSurMesure)}&body=${encodeURIComponent(txt)}`;
   };
   f.addEventListener('input', maj); f.addEventListener('change', maj); maj();
 });
@@ -205,30 +208,32 @@ function texteCommande(c, numero, client) {
   const l = [numero ? fill(T.whatsapp.commande, { numero }) : T.whatsapp.panier];
   for (const x of c.lignes) {
     const q = `${x.i.qte} ×`;
-    l.push(`- ${q} ${fmt(x.p)} (${x.p.sku}) à ${dh(x.u)} = ${dh(x.total)}${x.pal ? ` [${x.pal.label} −${x.pal.pourcentage} %]` : ''}`);
+    l.push(`- ${q} ${fmt(x.p)} (${x.p.sku}) ${UI.a} ${dh(x.u)} = ${dh(x.total)}${x.pal ? ` [${x.pal.label} ${fill(T.produit.economie, { pct: x.pal.pourcentage })}]` : ''}`);
   }
-  l.push(`${T.panier.sousTotal} : ${dh(c.brut)}`);
-  if (c.remise) l.push(`${T.panier.remises} : −${dh(c.remise)}`);
+  const d2 = k => `${k}${FR ? ' ' : ''}: `;
+  l.push(`${d2(T.panier.sousTotal)}${dh(c.brut)}`);
+  if (c.remise) l.push(`${d2(T.panier.remises)}−${dh(c.remise)}`);
   if (client) {
-    l.push(`${T.panier.livraison} : ${c.liv.frais == null ? c.liv.texte : dh(c.liv.frais) + ' · ' + c.liv.texte}`);
-    l.push(`${T.panier.total} : ${dh(c.total)}${c.liv.frais == null ? ' + livraison' : ''}`, '');
-    l.push(`Nom : ${client.nom}`, `Téléphone : ${client.telephone}`, `Ville : ${client.ville}`, client.mode === 'retrait' ? `Retrait : ${E.livraison.retrait.nom}` : `Adresse : ${client.adresse}`);
-    if (client.etablissement) l.push(`Établissement : ${client.nomEtablissement} · ICE ${client.ice}`);
-    if (client.remarque) l.push(`Remarque : ${client.remarque}`);
-    l.push(`Paiement : ${client.paiement === 'virement' ? T.commande.paiementVirement : T.commande.paiementLivraison}`);
+    l.push(`${d2(T.panier.livraison)}${c.liv.frais == null ? c.liv.texte : dh(c.liv.frais) + ' · ' + c.liv.texte}`);
+    l.push(`${d2(T.panier.total)}${dh(c.total)}${c.liv.frais == null ? UI.plusLivraison : ''}`, '');
+    l.push(`${deux('nom')}${client.nom}`, `${deux('telephone')}${client.telephone}`, `${deux('ville')}${client.ville}`, client.mode === 'retrait' ? `${deux('retrait')}${E.livraison.retrait.nom}` : `${deux('adresse')}${client.adresse}`);
+    if (client.etablissement) l.push(`${deux('etablissement')}${client.nomEtablissement} · ICE ${client.ice}`);
+    if (client.remarque) l.push(`${deux('remarque')}${client.remarque}`);
+    l.push(`${deux('paiement')}${client.paiement === 'virement' ? T.commande.paiementVirement : T.commande.paiementLivraison}`);
   }
-  return l.join('\n').replace(/ ([:;!?%])/g, '\u00a0$1');
+  const txt = l.join('\n');
+  return FR ? txt.replace(/ ([:;!?%])/g, '\u00a0$1') : txt;
 }
 function lignesHTML(c, editable) {
   return c.lignes.map((x, k) => `<div class="ligne-panier"><div><a href="${url(x.p.url)}"><b>${esc(fmt(x.p))}</b></a><span class="mono">${esc(x.p.sku)}</span>
-${x.pal ? `<span class="remise">−${x.pal.pourcentage}&nbsp;% ${esc(x.pal.label.split(' (')[0].toLowerCase())}</span>` : ''}</div>
-<div class="lp-qte">${editable ? `<div class="stepper petit"><button type="button" data-k="${k}" data-d="-1" aria-label="Moins">−</button><input type="number" min="0" value="${x.i.qte}" data-kq="${k}" aria-label="Quantité"><button type="button" data-k="${k}" data-d="1" aria-label="Plus">+</button></div>` : `${x.i.qte} ×`}</div>
+${x.pal ? `<span class="remise">${pct(x.pal.pourcentage)} ${esc(FR ? x.pal.nom.toLowerCase() : x.pal.nom)}</span>` : ''}</div>
+<div class="lp-qte">${editable ? `<div class="stepper petit"><button type="button" data-k="${k}" data-d="-1" aria-label="${esc(UI.moins)}">−</button><input type="number" min="0" value="${x.i.qte}" data-kq="${k}" aria-label="${esc(UI.quantite)}"><button type="button" data-k="${k}" data-d="1" aria-label="${esc(UI.plus)}">+</button></div>` : `${x.i.qte} ×`}</div>
 <div class="lp-prix">${x.pal ? `<s>${dh(x.p.type === 'toile' ? x.p.prix : x.brut / x.i.qte)}</s> ` : ''}${dh(x.u)}<b>${dh(x.total)}</b></div>
 ${editable ? `<button type="button" class="lien retirer" data-suppr="${k}">${esc(T.panier.supprimer)}</button>` : ''}</div>`).join('');
 }
 function totauxHTML(c) {
   return `<dl class="totaux"><div><dt>${esc(T.panier.sousTotal)}</dt><dd>${dh(c.brut)}</dd></div>${c.remise ? `<div class="remise"><dt>${esc(T.panier.remises)}</dt><dd>−${dh(c.remise)}</dd></div>` : ''}
-<div><dt>${esc(T.panier.livraison)}</dt><dd>${c.liv.frais == null ? `<small>${esc(c.liv.texte)}</small>` : c.liv.frais === 0 ? 'Gratuite' : dh(c.liv.frais)}${c.liv.provisoire ? ' <small>(à confirmer)</small>' : ''}</dd></div>
+<div><dt>${esc(T.panier.livraison)}</dt><dd>${c.liv.frais == null ? `<small>${esc(c.liv.texte)}</small>` : c.liv.frais === 0 ? esc(UI.gratuite) : dh(c.liv.frais)}${c.liv.provisoire ? ` <small>${esc(UI.aConfirmer)}</small>` : ''}</dd></div>
 <div class="total"><dt>${esc(T.panier.total)}</dt><dd>${dh(c.total)}</dd></div></dl>`;
 }
 const panierEl = $('[data-panier]');

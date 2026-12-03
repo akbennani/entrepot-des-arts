@@ -1,5 +1,5 @@
 {
-  "_uitleg": "De productlijnen. type 'gamme' = de reeks Essentiel / Atelier / Maître (menu Toiles, 1 tot 3 stippen); type 'matiere' = een materiaal met een eigen pagina onder Matières (Lin pur, Jute). Prijzen: 'prix' per maat (bijv. {\"40x50\": 75}) gaat voor; anders prijs van formats.json × facteurPrix, afgerond op hele dirhams. surDemande: true = geen prijs op de site, de knop 'Demander le prix' opent WhatsApp. provisoire: true = tijdelijke gegevens (melding op de site, niet in de catalogusfeed). rouleau.prixRouleau = prijs per hele rol (alleen per rol verkocht); null = op aanvraag (dan ook per meter mogelijk).",
+  "_uitleg": "De productlijnen. type 'gamme' = de reeks Essentiel / Atelier / Maître (menu Toiles, 1 tot 3 stippen); type 'matiere' = een materiaal met een eigen pagina onder Matières (Lin pur, Jute). Prijzen: 'prix' per maat (bijv. {\"40x50\": 75}) gaat voor; anders prijs van formats.json × facteurPrix, afgerond op hele dirhams. surDemande: true = geen prijs op de site, de knop 'Demander le prix' opent WhatsApp. provisoire: true = tijdelijke gegevens (melding op de site, niet in de catalogusfeed). rouleau.prixRouleau = prijs per hele rol (alleen per rol verkocht); null = op aanvraag (dan ook per meter mogelijk). 'en' = Engelse teksten voor /en/ (vervangen alleen die velden).",
   "lignes": [
     {
       "id": "essentiel",
@@ -22,8 +22,22 @@
       "packClasse": true,
       "surChassis": true,
       "provisoire": false,
-      "rouleau": { "largeurM": 2.1, "longueurRouleauM": 10, "prixRouleau": 2190, "provisoire": true, "_provisoire": "Prijs per rol van 10 m. 2 190 DH komt van de eerdere site; K bevestigt de echte verkoopprijs van de 531-rol." },
-      "niveau": 1
+      "rouleau": {
+        "largeurM": 2.1,
+        "longueurRouleauM": 10,
+        "prixRouleau": 2190,
+        "provisoire": true,
+        "_provisoire": "Prijs per rol van 10 m. 2 190 DH komt van de eerdere site; K bevestigt de echte verkoopprijs van de 531-rol."
+      },
+      "niveau": 1,
+      "en": {
+        "accroche": "The everyday canvas. For school, the studio and those who paint a lot.",
+        "pourQui": "Schools, beginners, regular painters",
+        "toile": "Cotton",
+        "composition": "75% cotton, 25% polyester",
+        "apprêt": "Universal primer, 2 coats (oil and acrylic)",
+        "grain": "Fine texture"
+      }
     },
     {
       "id": "atelier",
@@ -47,8 +61,22 @@
       "surChassis": true,
       "provisoire": true,
       "_provisoire": "OPEN punt 2: prijzen zijn Essentiel × 1,25 als placeholder.",
-      "rouleau": { "largeurM": 2.1, "longueurRouleauM": 10, "prixRouleau": 2750, "provisoire": true, "_provisoire": "VOORSTEL: 531-rolprijs × 1,25 (zelfde verhouding als de doeken), afgerond. K beslist." },
-      "niveau": 2
+      "rouleau": {
+        "largeurM": 2.1,
+        "longueurRouleauM": 10,
+        "prixRouleau": 2750,
+        "provisoire": true,
+        "_provisoire": "VOORSTEL: 531-rolprijs × 1,25 (zelfde verhouding als de doeken), afgerond. K beslist."
+      },
+      "niveau": 2,
+      "en": {
+        "accroche": "Heavier, denser. For painters who work in layers.",
+        "pourQui": "Experienced and professional painters",
+        "toile": "Cotton",
+        "composition": "75% cotton, 25% polyester",
+        "apprêt": "Universal primer, 2 coats (oil and acrylic)",
+        "grain": "Medium texture"
+      }
     },
     {
       "id": "maitre",
@@ -72,8 +100,20 @@
       "surChassis": true,
       "provisoire": true,
       "_provisoire": "OPEN punt 1 en 2: prijzen zijn Essentiel × 2 als placeholder.",
-      "rouleau": { "largeurM": 2.1, "longueurRouleauM": 10, "prixRouleau": null },
-      "niveau": 3
+      "rouleau": {
+        "largeurM": 2.1,
+        "longueurRouleauM": 10,
+        "prixRouleau": null
+      },
+      "niveau": 3,
+      "en": {
+        "accroche": "Linen blend, double primed, a real structure. For portraits, oil and pieces that must last.",
+        "pourQui": "Professionals, portrait and oil",
+        "toile": "Linen blend",
+        "composition": "40% linen, 60% cotton",
+        "apprêt": "Double universal primer (oil and acrylic)",
+        "grain": "Pronounced structure"
+      }
     },
     {
       "id": "lin-pur",
@@ -97,8 +137,21 @@
       "surChassis": true,
       "provisoire": true,
       "_provisoire": "OPEN punt 4: welke maten op spieraam en welke prijs. Tot dan 'Demander le prix' via WhatsApp.",
-      "rouleau": { "largeurM": 2.1, "longueurRouleauM": 10, "prixRouleau": null },
-      "niveau": 0
+      "rouleau": {
+        "largeurM": 2.1,
+        "longueurRouleauM": 10,
+        "prixRouleau": null
+      },
+      "niveau": 0,
+      "en": {
+        "nom": "Pure linen",
+        "accroche": "100% linen, fine and even, double primed. The canvas of oil painters.",
+        "pourQui": "Oil, portrait, fine work",
+        "toile": "Linen",
+        "composition": "100% linen",
+        "apprêt": "Double universal primer (oil and acrylic)",
+        "grain": "Medium, even texture"
+      }
     },
     {
       "id": "jute",
@@ -123,8 +176,20 @@
       "surChassis": true,
       "provisoire": true,
       "_provisoire": "OPEN punt 4: welke maten op spieraam en welke prijs. Tot dan 'Demander le prix' via WhatsApp.",
-      "rouleau": { "largeurM": 2.1, "longueurRouleauM": 10, "prixRouleau": null },
-      "niveau": 0
+      "rouleau": {
+        "largeurM": 2.1,
+        "longueurRouleauM": 10,
+        "prixRouleau": null
+      },
+      "niveau": 0,
+      "en": {
+        "accroche": "100% coarse jute, double primed. For texture effects.",
+        "pourQui": "Texture effects, mixed media",
+        "toile": "Jute",
+        "composition": "100% jute",
+        "apprêt": "Double universal primer (oil and acrylic)",
+        "grain": "Coarse texture"
+      }
     }
   ],
   "_kleuren": "couleur = lijnkleur voor de band op etiket en zijkant (huisstijl 3 dec: Essentiel terracotta, Atelier oker, Maître salie, Lin pur greige, Jute bruin). niveau = aantal stippen (alleen de reeks). Nooit als knop- of merkkleur."
