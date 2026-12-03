@@ -30,15 +30,18 @@ const vars = { ...site, ...site.societe, jours: livraison.retourJours, annee };
 const waUrl = txt => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(txt)}`;
 const palierTuile = remises.paliers.find(p => p.min === remises.palierTuile) || remises.paliers.at(-1);
 
-let pageCourante = '/';
-function lien(vers) {
-  if (!PREVIEW) return vers;
-  const profondeur = pageCourante.split('/').filter(Boolean).length;
-  let rel = '../'.repeat(profondeur) + vers.replace(/^\//, '');
-  if (rel === '' || rel.endsWith('/')) rel += 'index.html';
-  return rel;
+// Links worden altijd absoluut geschreven; in preview-modus zet page() ze om naar relatieve links.
+const lien = vers => vers;
+const asset = p => p;
+function relatif(html, chemin) {
+  const prof = chemin === '/404' ? 0 : chemin.split('/').filter(Boolean).length;
+  const haut = '../'.repeat(prof);
+  return html.replace(/(href|src)="\/(?!\/)([^"#?]*)([^"]*)"/g, (m, attr, pad, reste) => {
+    let rel = haut + pad;
+    if (rel === '' || rel.endsWith('/')) rel += 'index.html';
+    return `${attr}="${rel}${reste}"`;
+  });
 }
-const asset = p => PREVIEW ? '../'.repeat(pageCourante.split('/').filter(Boolean).length) + p.replace(/^\//, '') : p;
 
 const fiche = (L) => [
   [t.produit.champs.toile, `${L.toile} · Caravaggio${L.article ? ` n° ${L.article}` : ''} (Italie)`],
@@ -82,7 +85,6 @@ function pied() {
 }
 
 function page(chemin, { titre, description = t.accueil.intro, corps, jsonld = '', classe = '' }) {
-  pageCourante = chemin;
   const canon = site.domaine + chemin;
   const html = `<!DOCTYPE html>
 <html lang="${t.langue}" dir="${t.direction}">
@@ -100,7 +102,7 @@ ${site.indexation?.autoriser ? '' : '<meta name="robots" content="noindex">\n'}<
 <link rel="stylesheet" href="${asset('/assets/style.css')}">
 ${jsonld ? `<script type="application/ld+json">${jsonld.replace(/</g, '\\u003c')}</script>` : ''}
 </head>
-<body class="${classe}" data-racine="${PREVIEW ? asset('/') : '/'}" data-mode="${PREVIEW ? 'preview' : 'prod'}">
+<body class="${classe}" data-racine="${PREVIEW ? '../'.repeat(chemin === '/404' ? 0 : chemin.split('/').filter(Boolean).length) : '/'}" data-mode="${PREVIEW ? 'preview' : 'prod'}">
 <a class="vh focus" href="#contenu">Aller au contenu</a>
 ${SPRITE}
 ${entete()}
@@ -115,7 +117,7 @@ ${pied()}
 `;
   const dest = chemin === '/404' ? join(SORTIE, '404.html') : join(SORTIE, chemin, 'index.html');
   mkdirSync(dirname(dest), { recursive: true });
-  writeFileSync(dest, html);
+  writeFileSync(dest, PREVIEW ? relatif(html, chemin) : html);
   return canon;
 }
 
