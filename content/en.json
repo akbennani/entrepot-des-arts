@@ -314,7 +314,26 @@
     ],
     "texte": [
       "Stretched by hand in Morocco, with Nordic wood and Italian canvas."
-    ]
+    ],
+    "h1": "Morocco’s canvas specialist",
+    "lead": "Painting canvases are all we make: Italian canvas, Nordic pine stretchers, stretched by hand in Morocco. Not sure which canvas to choose? We advise you on WhatsApp.",
+    "livraison": [
+      "Shipped in a box, anywhere in Morocco",
+      "Every order leaves packed in a closed box. Payment on delivery, in cash."
+    ],
+    "rassurance": "Payment on delivery · Returns within {jours} days · Delivery anywhere in Morocco",
+    "ecolesLien": "Ordering for a school? Class packs and invoice with ICE →",
+    "conseil": "Advice on WhatsApp",
+    "message": "Hello, I’m hesitating between two canvases: ",
+    "altChassis": "Back of a canvas: 20 mm Nordic pine stretcher with a crossbar",
+    "altAgrafes": "Back of a hand-stretched canvas, stapled to the stretcher",
+    "altCarton": "Closed kraft box with the Entrepôt des Arts label",
+    "preuvesCourt": [
+      "Italian canvas, woven and primed in Italy",
+      "Nordic pine stretcher, 20 mm",
+      "Stretched by hand in Morocco"
+    ],
+    "boutonAccueil": "How we make our canvases"
   },
   "contact": {
     "titre": "Contact",

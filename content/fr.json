@@ -312,7 +312,26 @@
     ],
     "texte": [
       "Montées à la main au Maroc, avec du bois nordique et des toiles italiennes."
-    ]
+    ],
+    "h1": "Le spécialiste de la toile au Maroc",
+    "lead": "Nous ne faisons que des toiles à peindre : toile italienne, châssis en pin nordique, montage à la main au Maroc. Vous hésitez entre deux toiles ? Nous vous conseillons sur WhatsApp.",
+    "livraison": [
+      "Livrée en carton, partout au Maroc",
+      "Chaque commande part bien calée dans un carton fermé. Paiement à la livraison, en espèces."
+    ],
+    "rassurance": "Paiement à la livraison · Retour sous {jours} jours · Livraison partout au Maroc",
+    "ecolesLien": "Vous commandez pour une école ? Packs classe et facture avec ICE →",
+    "conseil": "Conseil sur WhatsApp",
+    "message": "Bonjour, j’hésite entre deux toiles : ",
+    "altChassis": "Dos d’une toile : châssis en pin nordique de 20 mm avec traverse",
+    "altAgrafes": "Dos d’une toile tendue à la main, agrafée sur le châssis",
+    "altCarton": "Carton kraft fermé avec l’étiquette Entrepôt des Arts",
+    "preuvesCourt": [
+      "Toile italienne, tissée et apprêtée en Italie",
+      "Châssis pin nordique 20 mm",
+      "Tendue à la main au Maroc"
+    ],
+    "boutonAccueil": "Comment nous fabriquons nos toiles"
   },
   "contact": {
     "titre": "Contact",

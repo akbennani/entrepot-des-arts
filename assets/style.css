@@ -422,3 +422,10 @@ details[open]>summary::after{content:"−"}
 .preuve{grid-template-columns:1fr;gap:12px;padding:22px 0}.preuve-img .visuel,.preuve-img img.photo{max-width:160px}.preuve .caravaggio.grand img{height:120px}}
 .apropos-carav .visuel{width:100%;max-width:360px}
 @media(max-width:760px){.apropos-carav .visuel{max-width:240px}}
+.preuve{grid-template-columns:240px minmax(0,1fr)}
+.preuve-img .visuel{max-width:200px}
+.rassurance{font:500 14px var(--f-mono);color:var(--gris);margin:6px 0 16px}
+.preuves-court{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:10px;font-size:17px}
+.preuves-court li{display:flex;gap:12px;align-items:baseline;border-bottom:1px solid var(--ligne);padding-bottom:10px}
+.apropos-carav img.photo{width:100%;max-width:360px;height:auto}
+@media(max-width:760px){.apropos-img{max-width:200px}.apropos-carav img.photo{max-width:240px}.preuve{grid-template-columns:1fr}}
