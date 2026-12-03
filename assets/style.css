@@ -404,3 +404,21 @@ details[open]>summary::after{content:"−"}
 .sm-erreur{font-weight:600}
 /* De pagina heeft zelf een WhatsApp-knop; de zwevende knop viel op mobiel over de aantal-stepper. */
 @media(max-width:860px){body:has([data-sur-mesure]) .wa-flottant{display:none}}
+
+/* À propos zonder bouwplaatsfoto (3 dec) */
+.apropos-tete{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center;margin-bottom:12px}
+.apropos-img .visuel{width:100%;max-width:420px;display:block;margin:0 auto}
+.preuves{display:grid;gap:0;border-top:1px solid var(--ligne);margin:16px 0 28px}
+.preuve{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:center;padding:28px 0;border-bottom:1px solid var(--ligne)}
+.preuve h2{margin:4px 0 8px}.preuve p{margin:0;max-width:62ch}
+.preuve-n{font:500 13px var(--f-mono);color:var(--gris);letter-spacing:.08em}
+.preuve-img{display:flex;justify-content:center}
+.preuve-img .visuel,.preuve-img img.photo{width:100%;max-width:200px;height:auto}
+.preuve .caravaggio.grand{flex-direction:column;text-align:center;border:0;padding:0}
+.preuve .caravaggio.grand img{height:150px}
+.apropos-carav{display:flex;justify-content:center}.apropos-carav .caravaggio.grand img{height:180px}
+.apropos-carav .caravaggio.grand{flex-direction:column;border:0}
+@media(max-width:760px){.apropos-tete{grid-template-columns:1fr}.apropos-img{max-width:260px;margin:0 auto;order:-1}
+.preuve{grid-template-columns:1fr;gap:12px;padding:22px 0}.preuve-img .visuel,.preuve-img img.photo{max-width:160px}.preuve .caravaggio.grand img{height:120px}}
+.apropos-carav .visuel{width:100%;max-width:360px}
+@media(max-width:760px){.apropos-carav .visuel{max-width:240px}}
