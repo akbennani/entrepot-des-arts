@@ -7,8 +7,8 @@
       "nom": "Prix lot",
       "label": "Prix lot (dès 3)",
       "en": {
-        "nom": "Lot price",
-        "label": "Lot price (from 3)"
+        "nom": "Set price",
+        "label": "Set price (from 3)"
       }
     },
     {

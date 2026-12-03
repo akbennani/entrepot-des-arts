@@ -71,7 +71,7 @@ function entete(chemin) {
   // Taalknop: zelfde pagina in de andere taal.
   const autre = LANGUE === 'fr' ? 'en' : 'fr';
   const versAutre = (autre === 'fr' ? '' : `/${autre}`) + (chemin === '/404' ? '/' : chemin);
-  const langue = `<a class="langue" href="${versAutre}" hreflang="${autre}" lang="${autre}" title="${esc(U.langueAutre)}">${esc(U.langueAutreCourt)}</a>`;
+  const langue = `<a class="langue" href="${versAutre}" hreflang="${autre}" lang="${autre}" title="${esc(U.langueAutre)}" aria-label="${esc(U.langueAutre)}">${esc(U.langueAutreCourt)}</a>`;
   const b = site.banniere?.actif && site.banniere.texte ? `<div class="banniere">${esc(site.banniere.texte)}</div>` : '';
   return `${b}<div class="barre">${esc(t.barreHaut)}</div>
 <header class="tete"><div class="wrap tete-in">
@@ -164,7 +164,7 @@ const FICHIER_DONNEES = LANGUE === 'fr' ? '/assets/donnees.js' : `/assets/donnee
   const populaires = ['30x40', '40x50', '50x70', '60x80'].map(f => toiles.find(p => p.ligne === 'essentiel' && p.format === f)).filter(Boolean);
   ajouter('/', {
     titre: `${site.nom} · ${U.titreAccueil}`,
-    classe: 'accueil', description: `${t.signature}. ${t.accueil.intro}`,
+    classe: 'accueil', description: t.accueil.description,
     corps: `<section class="hero"><div class="wrap hero-in">
 <div class="hero-txt"><h1>${esc(t.accueil.titre)}</h1><p class="lead">${esc(t.accueil.intro)}</p>
 <div class="actions"><a class="btn" href="${lien('/toiles/')}">${esc(t.accueil.cta)}</a><a class="btn ghost" href="${lien('/ecoles/')}">${esc(t.accueil.ctaEcoles)}</a></div></div>

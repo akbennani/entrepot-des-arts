@@ -213,6 +213,7 @@ function texteCommande(c, numero, client) {
   const d2 = k => `${k}${FR ? ' ' : ''}: `;
   l.push(`${d2(T.panier.sousTotal)}${dh(c.brut)}`);
   if (c.remise) l.push(`${d2(T.panier.remises)}−${dh(c.remise)}`);
+  if (!client) l.push(`${d2(T.panier.total)}${dh(c.sousTotal)}${UI.plusLivraison}`);
   if (client) {
     l.push(`${d2(T.panier.livraison)}${c.liv.frais == null ? c.liv.texte : dh(c.liv.frais) + ' · ' + c.liv.texte}`);
     l.push(`${d2(T.panier.total)}${dh(c.total)}${c.liv.frais == null ? UI.plusLivraison : ''}`, '');

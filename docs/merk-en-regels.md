@@ -16,7 +16,8 @@ Entrepôt des Arts is de vaste leverancier van doeken voor scholen en schilders 
 **Karakter:** ruim, eerlijk, vakkundig, nuchter. Wel: stapels, dozen, prijs per stuk én per carton zichtbaar. Niet: bouwmarkt (dak, oranje, zwart-hout), chique galerie of boetiek, knutselwinkel (pastel, speels), schreeuwende discounter (geel-rood, sterretjes), clichés (kwast, palet, ezel).
 
 ## Harde regels
-- **Alleen Frans** op de site (Arabisch komt later; teksten staan in `content/fr.json`).
+- **Frans is de standaard**, met een Engelse versie onder `/en/` (besluit K, 3 dec; teksten in `content/fr.json` en `content/en.json`). Arabisch voorlopig niet. Alle merkregels gelden in beide talen.
+- Ondertitel onder het logo in de kop: **Toiles d’artiste** / **Artist canvases** (niet in het logobestand zelf). Geen "châssis" als productcategorie: losse spieramen worden niet verkocht.
 - **Casa Art Supplies komt nergens voor**: niet op de site, niet in juridische teksten, niet op facturen, geen link.
 - **Nooit "distributeur" of "distributeur exclusif"** en niets dat suggereert dat Entrepôt des Arts de importeur of distributeur van Caravaggio is. Caravaggio mag wel als kenmerk van het doek: "Toiles Caravaggio, Italie", artikelnummer in de fiche technique, logo in vertrouwensbalk, footer en fiche. **Nooit** op ons eigen etiket.
 - **Nooit "prix de gros"**. Wel: prix dégressif, prix lot, prix carton, prix classe, stock, carton.

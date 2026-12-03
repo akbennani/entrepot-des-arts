@@ -22,7 +22,17 @@
     "adresse": "154, boulevard Bir Anzarane, Casablanca, Maroc",
     "cndp": "à compléter",
     "directeurPublication": "à compléter",
-    "hebergeur": "GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis)"
+    "hebergeur": "GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis)",
+    "en": {
+      "raisonSociale": "Entrepôt des Arts (company being incorporated)",
+      "formeJuridique": "to be completed",
+      "rc": "to be completed",
+      "ice": "to be completed",
+      "if": "to be completed",
+      "adresse": "154 Boulevard Bir Anzarane, Casablanca, Morocco",
+      "cndp": "to be completed",
+      "directeurPublication": "to be completed"
+    }
   },
   "commandes": {
     "_uitleg": "formulaireUrl: adres van een bestelformulier-dienst (bijv. Formspree) die elke bestelling naar het e-mailadres stuurt. Leeg = de bestelling wordt als WhatsApp-bericht verstuurd.",

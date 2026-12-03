@@ -329,3 +329,8 @@ details .caravaggio{margin-top:10px}
 .langue{display:flex;align-items:center;justify-content:center;min-width:44px;height:44px;border:1px solid var(--ligne);border-radius:var(--r);color:var(--bleu);font:600 14px var(--f-texte);text-decoration:none}
 .langue:hover{border-color:var(--bleu)}
 @media(max-width:880px){.signature{font-size:10px}}
+/* Ronde 3: smalle schermen */
+@media(max-width:760px){.hero-in{grid-template-columns:minmax(0,1fr)}.hero-txt h1{overflow-wrap:break-word}}
+.panier-lien,.burger,.langue{flex-shrink:0}
+.logo{min-width:0;flex-shrink:1;padding:5px 0}
+@media(max-width:360px){.tete-in{gap:6px}.langue{min-width:44px;border-color:transparent}.signature{font-size:9px;letter-spacing:.04em}}

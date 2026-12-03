@@ -10,7 +10,7 @@ Je bewaakt het merk Entrepôt des Arts. Lees eerst `docs/merk-en-regels.md` hele
 - `grep -rni "casa art\|casa cadre\|suplies"` over alles behalve `.git`: nul treffers in wat op de site komt.
 - Nergens "distributeur", "exclusif", "importateur" of een zin die suggereert dat Entrepôt des Arts Caravaggio verdeelt. Caravaggio alleen als kenmerk van het doek; geen Caravaggio-logo op het eigen etiket of in productbeelden.
 - Nergens "prix de gros", "devis" als knop, of een offerteflow.
-- Alleen Frans op de site.
+- Frans is de standaardtaal; Engels staat onder /en/ (besluit K, 3 dec). Geen Arabisch voorlopig. Dezelfde merkregels gelden in beide talen (ook geen "distributor", geen "wholesale").
 - Logo alleen als SVG/PNG uit `assets/logo/`, inktblauw `#2C336F` op wit (of wit op inktblauw), niet uitgerekt, geen kader, nooit als tekst in een webfont.
 - Elke schermachtergrond zuiver wit. Zoek in CSS en SVG naar `#F3EFE6`, `#C9A57A`, beige of grijze vlakken als achtergrond van pagina's of kaarten. Kraft alleen voor de doos in productbeelden.
 - Geen nieuwe kleuren buiten de palette. Lijnkleuren (`#A4513A`, `#A8792A`, `#6F7F5E`, `#8C826C`, `#6B5A48`) alleen voor band, stippen en lijnlabel, nooit voor knoppen, prijzen of links. Rood alleen voor foutmeldingen.
