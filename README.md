@@ -1,6 +1,6 @@
 # Entrepôt des Arts · webshop
 
-Webshop voor **entrepotdesarts.ma**: toiles op spieraam in drie lijnen (Essentiel, Atelier, Lin), doek op rol, staffelkorting en bestellen met betalen bij levering. Statische site op GitHub Pages, zonder database.
+Webshop voor **entrepotdesarts.ma**: toiles op spieraam in drie lijnen (Essentiel, Atelier, Maître), twee matières (Lin pur, Jute) met prijs op aanvraag, vijf rollen, staffelkorting en bestellen met betalen bij levering. Statische site op GitHub Pages, zonder database.
 
 ## Prijzen, kortingen en lijnen aanpassen
 
@@ -9,7 +9,7 @@ Alles wat met prijzen of assortiment te maken heeft staat in `config/`, niet in 
 | Bestand | Wat staat erin |
 |---|---|
 | `config/formats.json` | De 23 maten, prijs per stuk (Essentiel) en aantal per doos |
-| `config/lignes.json` | De lijnen: naam, doek, gewicht, kleur, prijsfactor of eigen prijzen per maat, rolprijs, `provisoire` |
+| `config/lignes.json` | De lijnen: type (gamme of matière), naam, Caravaggio-artikel, doek, gewicht, kleur, prijsfactor of eigen prijzen per maat, `surDemande`, rolprijs (`null` = op aanvraag), `provisoire` |
 | `config/remises.json` | Staffel (7 / 15 / 20 %), afronden, korting op een hele rol |
 | `config/livraison.json` | Steden, bezorgkosten, gratis vanaf, retour |
 | `config/site.json` | Contact, bedrijfsgegevens, bestelformulier, Meta-pixel / Analytics, banner |

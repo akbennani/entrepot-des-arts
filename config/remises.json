@@ -1,16 +1,34 @@
 {
-  "_uitleg": "Staffelkorting. De korting hangt af van het totaal aantal doeken van dezelfde lijn in de winkelwagen (maten mogen gemengd). OPEN punt 3: percentages zijn het voorstel.",
+  "_uitleg": "Staffelkorting. De korting hangt af van het totaal aantal doeken van dezelfde lijn in de winkelwagen (maten mogen gemengd). Besloten door K op 3 dec: 7 / 15 / 20 %.",
   "paliers": [
-    { "min": 3,  "pourcentage": 7,  "nom": "Prix lot",    "label": "Prix lot (dès 3)" },
-    { "min": 10, "pourcentage": 15, "nom": "Prix carton", "label": "Prix carton (dès 10)" },
-    { "min": 30, "pourcentage": 20, "nom": "Prix classe", "label": "Prix classe (dès 30)" }
+    {
+      "min": 3,
+      "pourcentage": 7,
+      "nom": "Prix lot",
+      "label": "Prix lot (dès 3)"
+    },
+    {
+      "min": 10,
+      "pourcentage": 15,
+      "nom": "Prix carton",
+      "label": "Prix carton (dès 10)"
+    },
+    {
+      "min": 30,
+      "pourcentage": 20,
+      "nom": "Prix classe",
+      "label": "Prix classe (dès 30)"
+    }
   ],
   "compterParLigne": true,
-  "arrondirPrixUnitaire": false,
-  "_arrondi": "true = prijs per stuk na korting afronden op hele dirhams (56 / 51 / 48). K beslist.",
+  "arrondirPrixUnitaire": true,
+  "_arrondi": "true = prijs per stuk na korting afronden op hele dirhams (brief: 65,10 → 65; 59,50 → 60).",
   "palierTuile": 10,
   "_palierTuile": "Welke staffel de tegels tonen als 'à partir de X MAD au prix carton'.",
   "indiceProchainPalier": 3,
   "_indice": "Toon 'Encore N toiles pour…' als er N of minder doeken ontbreken tot de volgende staffel.",
-  "rouleauEntier": { "pourcentage": 10, "label": "Rouleau entier" }
+  "rouleauEntier": {
+    "pourcentage": 10,
+    "label": "Rouleau entier"
+  }
 }

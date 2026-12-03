@@ -1,10 +1,12 @@
 {
-  "_uitleg": "De productlijnen. Een product is één lijn in één maat. Prijzen: 'prix' per maat (bijv. {\"40x50\": 75}) gaat voor; anders prijs van formats.json × facteurPrix, afgerond op hele dirhams. provisoire: true = tijdelijke gegevens (op de site staat dan een melding en de lijn gaat niet in de catalogusfeed).",
+  "_uitleg": "De productlijnen. type 'gamme' = de reeks Essentiel / Atelier / Maître (menu Toiles, 1 tot 3 stippen); type 'matiere' = een materiaal met een eigen pagina onder Matières (Lin pur, Jute). Prijzen: 'prix' per maat (bijv. {\"40x50\": 75}) gaat voor; anders prijs van formats.json × facteurPrix, afgerond op hele dirhams. surDemande: true = geen prijs op de site, de knop 'Demander le prix' opent WhatsApp. provisoire: true = tijdelijke gegevens (melding op de site, niet in de catalogusfeed). rouleau.prixMetre: null = rol op aanvraag.",
   "lignes": [
     {
       "id": "essentiel",
       "code": "ESS",
+      "type": "gamme",
       "nom": "Essentiel",
+      "article": "531",
       "accroche": "La toile de tous les jours. Pour l’école, l’atelier et ceux qui peignent beaucoup.",
       "pourQui": "Écoles, débutants, peintres réguliers",
       "toile": "Coton",
@@ -20,20 +22,15 @@
       "packClasse": true,
       "surChassis": true,
       "provisoire": false,
-      "rouleau": {
-        "largeursM": [
-          2.1
-        ],
-        "longueurRouleauM": 10,
-        "prixMetre": 120,
-        "provisoire": true
-      },
+      "rouleau": { "largeurM": 2.1, "longueurRouleauM": 10, "prixMetre": 120, "provisoire": true, "_provisoire": "OPEN punt 4: meter- en rolprijs." },
       "niveau": 1
     },
     {
       "id": "atelier",
       "code": "ATL",
+      "type": "gamme",
       "nom": "Atelier",
+      "article": "501",
       "accroche": "Plus lourde, plus dense. Pour les peintres qui travaillent en couches.",
       "pourQui": "Peintres confirmés et professionnels",
       "toile": "Coton",
@@ -50,28 +47,23 @@
       "surChassis": true,
       "provisoire": true,
       "_provisoire": "OPEN punt 2: prijzen zijn Essentiel × 1,25 als placeholder.",
-      "rouleau": {
-        "largeursM": [
-          2.1
-        ],
-        "longueurRouleauM": 10,
-        "prixMetre": 150,
-        "provisoire": true
-      },
+      "rouleau": { "largeurM": 2.1, "longueurRouleauM": 10, "prixMetre": 150, "provisoire": true, "_provisoire": "OPEN punt 4: meter- en rolprijs." },
       "niveau": 2
     },
     {
-      "id": "lin",
-      "code": "LIN",
-      "nom": "Lin",
-      "accroche": "Le lin, pour le portrait et la peinture à l’huile. Une toile qui dure.",
+      "id": "maitre",
+      "code": "MAI",
+      "type": "gamme",
+      "nom": "Maître",
+      "article": "516",
+      "accroche": "Lin mêlé, double apprêt, une vraie structure. Pour le portrait, l’huile et les pièces qui doivent durer.",
       "pourQui": "Professionnels, portrait et huile",
-      "toile": "Lin",
-      "composition": "100 % lin",
-      "grammage": 380,
-      "apprêt": "Apprêt universel",
-      "grain": "Grain fin",
-      "etiquette": "Toile de lin",
+      "toile": "Lin mêlé",
+      "composition": "40 % lin, 60 % coton",
+      "grammage": 390,
+      "apprêt": "Double apprêt universel (huile et acrylique)",
+      "grain": "Structure marquée",
+      "etiquette": "Lin mêlé, double apprêt",
       "couleur": "#6F7F5E",
       "formats": "tous",
       "facteurPrix": 2,
@@ -79,48 +71,61 @@
       "packClasse": false,
       "surChassis": true,
       "provisoire": true,
-      "_provisoire": "TIJDELIJK: linnen = art. 516 (K, 3 dec). Prijs volgt nog; tot dan Essentiel × 2. Gewicht ±380 g/m² nog te bevestigen. De merknaam van de leverancier komt niet op de site.",
-      "rouleau": {
-        "largeursM": [
-          2.1
-        ],
-        "longueurRouleauM": 10,
-        "prixMetre": 240,
-        "provisoire": true
-      },
-      "niveau": 3,
-      "article": "516"
+      "_provisoire": "OPEN punt 1 en 2: prijzen zijn Essentiel × 2 als placeholder.",
+      "rouleau": { "largeurM": 2.1, "longueurRouleauM": 10, "prixMetre": null },
+      "niveau": 3
+    },
+    {
+      "id": "lin-pur",
+      "code": "LIN",
+      "type": "matiere",
+      "nom": "Lin pur",
+      "article": "510",
+      "accroche": "100 % lin, fin et régulier, double apprêt. La toile des peintres à l’huile.",
+      "pourQui": "Huile, portrait, travail fin",
+      "toile": "Lin",
+      "composition": "100 % lin",
+      "grammage": 390,
+      "apprêt": "Double apprêt universel (huile et acrylique)",
+      "grain": "Grain moyen, régulier",
+      "etiquette": "Lin pur, double apprêt",
+      "couleur": "#8C8577",
+      "_couleur": "PLACEHOLDER: de definitieve etiketkleur komt uit de huisstijl (Drive, 01 – Merk en huisstijl/etiketten).",
+      "formats": "tous",
+      "surDemande": true,
+      "packClasse": false,
+      "surChassis": true,
+      "provisoire": true,
+      "_provisoire": "OPEN punt 4: welke maten op spieraam en welke prijs. Tot dan 'Demander le prix' via WhatsApp.",
+      "rouleau": { "largeurM": 2.1, "longueurRouleauM": 10, "prixMetre": null },
+      "niveau": 0
     },
     {
       "id": "jute",
       "code": "JUT",
+      "type": "matiere",
       "nom": "Jute",
-      "accroche": "Jute brut à gros grain, apprêté. Pour les effets de matière.",
+      "article": "508",
+      "accroche": "100 % jute à gros grain, double apprêt. Pour les effets de matière.",
       "pourQui": "Effets de matière, techniques mixtes",
       "toile": "Jute",
       "composition": "100 % jute",
       "grammage": 500,
-      "apprêt": "Apprêté",
+      "grammageEnviron": true,
+      "apprêt": "Double apprêt universel (huile et acrylique)",
       "grain": "Gros grain",
-      "etiquette": "Toile de jute",
+      "etiquette": "Jute, double apprêt",
       "couleur": "#8A6A3B",
-      "formats": [],
-      "facteurPrix": 1,
-      "prix": {},
+      "_couleur": "PLACEHOLDER: de definitieve etiketkleur komt uit de huisstijl (Drive, 01 – Merk en huisstijl/etiketten).",
+      "formats": "tous",
+      "surDemande": true,
       "packClasse": false,
-      "surChassis": false,
+      "surChassis": true,
       "provisoire": true,
-      "_provisoire": "OPEN punt 4: alleen op rol tot K beslist; prijs is een placeholder.",
-      "rouleau": {
-        "largeursM": [
-          2.1
-        ],
-        "longueurRouleauM": 10,
-        "prixMetre": 90,
-        "provisoire": true
-      },
+      "_provisoire": "OPEN punt 4: welke maten op spieraam en welke prijs. Tot dan 'Demander le prix' via WhatsApp.",
+      "rouleau": { "largeurM": 2.1, "longueurRouleauM": 10, "prixMetre": null },
       "niveau": 0
     }
   ],
-  "_kleuren": "couleur = lijnkleur voor de band op etiket en zijkant (huisstijl: Essentiel grijs, Atelier oker, Lin salie). niveau = aantal stippen. Nooit als knop- of merkkleur."
+  "_kleuren": "couleur = lijnkleur voor de band op etiket en zijkant (huisstijl: Essentiel grijs, Atelier oker, Maître salie; Lin pur en Jute volgen). niveau = aantal stippen (alleen de reeks). Nooit als knop- of merkkleur."
 }

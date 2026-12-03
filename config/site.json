@@ -7,6 +7,10 @@
   "email": "contact@entrepotdesarts.ma",
   "horaires": "Lun–ven 9h00–18h00 · sam 9h00–13h00",
   "ville": "Casablanca",
+  "caravaggio": {
+    "_uitleg": "Het doek is van Caravaggio (Italië). Logo of stempel mag (toestemming K, 3 dec), als kenmerk van het doek: vertrouwensbalk op de homepage, footer en fiche technique. Nooit op ons eigen etiket. Noem Entrepôt des Arts nooit distributeur. logo = pad naar het bestand in assets/ (leeg = alleen tekst).",
+    "logo": ""
+  },
   "societe": {
     "_uitleg": "OPEN punt 6: gegevens van de nieuwe vennootschap. Zolang hier 'à compléter' staat, mag de site niet live.",
     "raisonSociale": "Entrepôt des Arts (société en cours de constitution)",

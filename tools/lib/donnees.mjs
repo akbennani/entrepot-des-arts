@@ -23,7 +23,7 @@ export function chargerDonnees(racine) {
 
   const toiles = [];
   for (const l of lignes) {
-    if (!l.surChassis) continue;
+    if (!l.surChassis || l.surDemande) continue;
     const liste = l.formats === 'tous' ? formats : formats.filter(f => l.formats.includes(f.id));
     for (const f of liste) {
       const prix = l.prix?.[f.id] ?? Math.round(f.prix * (l.facteurPrix ?? 1));
@@ -43,17 +43,21 @@ export function chargerDonnees(racine) {
 
   const rouleaux = lignes.filter(l => l.rouleau).map(l => ({
     type: 'rouleau',
-    sku: `EDA-${l.code}-ROUL`,
+    sku: `EDA-${l.code}-ROL`,
     ligne: l.id,
     nom: `Rouleau ${l.nom}`,
-    largeur: l.rouleau.largeursM[0],
+    largeur: l.rouleau.largeurM,
     longueur: l.rouleau.longueurRouleauM,
-    prixMetre: l.rouleau.prixMetre,
+    prixMetre: l.rouleau.prixMetre ?? null,
+    surDemande: l.rouleau.prixMetre == null,
     provisoire: !!(l.rouleau.provisoire || l.provisoire),
     url: `/rouleaux/${l.id}/`,
   }));
 
-  return { site, remises, formatsCfg, formats, lignes, livraison, t, toiles, rouleaux };
+  // Lijnen zonder prijs op spieraam (matières): één pagina met maatkeuze en 'Demander le prix'.
+  const formatsDe = l => l.formats === 'tous' ? formats : formats.filter(f => l.formats.includes(f.id));
+
+  return { site, remises, formatsCfg, formats, formatsDe, lignes, livraison, t, toiles, rouleaux };
 }
 
 // Zelfde rekenregel als in assets/app.js (prixUnitaire): korting volgens staffel.

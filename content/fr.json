@@ -4,8 +4,9 @@
   "direction": "ltr",
 
   "barreHaut": "Livraison partout au Maroc · Paiement à la livraison",
-  "menu": { "toiles": "Toiles", "rouleaux": "Rouleaux", "ecoles": "Écoles et ateliers", "panier": "Panier", "recherche": "Rechercher une taille, ex. 40x50" },
+  "menu": { "toiles": "Toiles", "matieres": "Matières", "rouleaux": "Rouleaux", "ecoles": "Écoles et ateliers", "panier": "Panier", "recherche": "Rechercher une taille, ex. 40x50" },
   "origine": "Montées à la main au Maroc, avec du bois nordique et des toiles italiennes.",
+  "caravaggio": "Toiles Caravaggio, Italie",
 
   "accueil": {
     "titre": "Une toile. Bien faite. En quantité.",
@@ -16,6 +17,8 @@
     "staffelTexte": "La remise compte toutes les toiles d’une même gamme dans votre panier. Mélangez les formats comme vous voulez : 15 × 30×40 et 15 × 40×50, c’est le prix classe.",
     "gammesTitre": "Trois toiles, les mêmes formats",
     "gammesTexte": "Choisissez la qualité, le format suit.",
+    "matieresTitre": "Et pour les matières : lin pur et jute",
+    "matieresTexte": "Deux toiles à part, sur châssis ou en rouleau. Prix sur demande, réponse sur WhatsApp dans la journée.",
     "ecolesTitre": "Pour les écoles et les ateliers",
     "ecolesTexte": "Packs classe de 30 toiles, formats mélangés, facture au nom de l’établissement. Vous commandez directement, comme tout le monde.",
     "livraisonTitre": "Livrée chez vous, payée à la porte",
@@ -25,6 +28,11 @@
       "Paiement en espèces à la livraison. Pas de compte à créer.",
       "Retour sous 7 jours si la toile n’a pas servi."
     ]
+  },
+
+  "matieres": {
+    "titre": "Matières",
+    "intro": "À côté de nos trois gammes en coton et lin mêlé, deux matières à part : le lin pur et le jute. Même châssis en pin nordique, même montage à la main. Prix sur demande."
   },
 
   "toiles": {
@@ -49,18 +57,24 @@
     "whatsapp": "Commander sur WhatsApp",
     "remiseInfo": "La remise compte toutes vos toiles {gamme}, tous formats confondus.",
     "champs": { "gamme": "Gamme", "format": "Format", "toile": "Toile", "composition": "Composition", "grammage": "Grammage", "apprêt": "Apprêt", "grain": "Grain", "chassis": "Châssis", "profondeur": "Profondeur", "traverse": "Traverse", "origine": "Origine", "reference": "Référence", "carton": "Carton" },
-    "origineFiche": "Toile : italienne · Châssis : pin nordique · Montage : à la main, dans notre atelier au Maroc",
+    "origineFiche": "Toile : Caravaggio, Italie · Châssis : pin nordique · Montage : à la main, dans notre atelier au Maroc",
     "chassisTexte": "Pin nordique, séché et droit",
     "traverseOui": "Oui",
     "traverseNon": "Non (à partir de 100 cm)",
     "galerie": { "trame": "Le grain de la toile", "cote": "Le chant : 20 mm", "dos": "Le dos : agrafes et traverse", "cotes": "Les dimensions", "contenu": "Ce que contient le carton" },
     "contenuCarton": "{n} toiles {gamme} {format} cm, emballées dans un carton kraft fermé.",
-    "provisoire": "Gamme en préparation : les informations et les prix de cette page sont provisoires."
+    "provisoire": "Gamme en préparation : les informations et les prix de cette page sont provisoires.",
+    "demanderPrix": "Demander le prix",
+    "surDemande": "Prix sur demande",
+    "demandeTexte": "Choisissez le format et le nombre de toiles : le message WhatsApp est prêt, vous n’avez plus qu’à l’envoyer. Nous répondons dans la journée.",
+    "format": "Format",
+    "nombre": "Nombre de toiles"
   },
 
   "rouleaux": {
     "titre": "Toile en rouleau",
-    "intro": "Pour tendre vous-même ou couper sur mesure. Vendue au mètre (largeur 2,10 m) ou au rouleau entier de 10 m, 10 % moins cher que le mètre.",
+    "intro": "Cinq toiles Caravaggio en rouleau de 2,10 m de large, pour tendre vous-même ou couper sur mesure. Essentiel et Atelier au mètre ou au rouleau entier de 10 m (10 % moins cher que le mètre). Maître, lin pur et jute : prix sur demande.",
+    "demandeTexte": "Indiquez le nombre de mètres : le message WhatsApp est prêt, vous n’avez plus qu’à l’envoyer. Nous répondons dans la journée.",
     "auMetre": "Au mètre",
     "rouleauEntier": "Rouleau entier ({m} m)",
     "metres": "Mètres",
@@ -144,7 +158,8 @@
     "conseil": [
       "<b>Vous débutez, vous enseignez, vous peignez beaucoup ?</b> Essentiel.",
       "<b>Vous travaillez en couches épaisses ou au couteau ?</b> Atelier, plus lourde.",
-      "<b>Portrait, huile, une pièce qui doit durer ?</b> Lin."
+      "<b>Portrait, huile, une pièce qui doit durer ?</b> Maître, en lin mêlé.",
+      "<b>Vous cherchez une matière précise ?</b> Lin pur ou jute, dans nos <a href=\"/matieres/\">matières</a>."
     ]
   },
 
@@ -160,7 +175,7 @@
   "aPropos": {
     "titre": "À propos",
     "texte": [
-      "Nos toiles sont montées à la main dans notre atelier au Maroc. Le bois des châssis est un pin nordique, séché et droit, qui ne travaille pas. Les toiles, coton et lin, viennent d’Italie, apprêtées et prêtes à peindre. Nous les tendons, les agrafons au dos et les contrôlons une par une.",
+      "Nos toiles sont montées à la main dans notre atelier au Maroc. Le bois des châssis est un pin nordique, séché et droit, qui ne travaille pas. Nos toiles viennent de Caravaggio, en Italie : coton, lin mêlé, lin pur et jute, apprêtées et prêtes à peindre. Nous les tendons, les agrafons au dos et les contrôlons une par une.",
       "Nous faisons une chose : la toile sur châssis. Toujours la même qualité, en 23 formats, à l’unité ou au carton. Pour les écoles, les ateliers et tous ceux qui peignent souvent."
     ]
   },
@@ -179,14 +194,14 @@
     { "q": "Combien coûte la livraison ?", "r": "Casablanca et Marrakech : 30 DH, gratuite dès 600 DH. Ailleurs au Maroc : par transporteur, voir la page Livraison." },
     { "q": "Comment marche le prix dégressif ?", "r": "On compte toutes les toiles d’une même gamme dans le panier, tous formats confondus. Dès 3 toiles : −7 %. Dès 10 : −15 %. Dès 30 : −20 %." },
     { "q": "Je peux mélanger les formats ?", "r": "Oui. 5 × 30×40 et 5 × 40×50 font 10 toiles Essentiel, donc le prix carton." },
-    { "q": "Quelle est la différence entre les gammes ?", "r": "Le poids et la matière de la toile. Essentiel : coton 280 g/m². Atelier : coton 330 g/m², plus dense. Lin : toile de lin. Même châssis pour toutes." },
+    { "q": "Quelle est la différence entre les gammes ?", "r": "Le poids et la matière de la toile. Essentiel : coton 280 g/m². Atelier : coton 330 g/m², plus dense. Maître : lin mêlé 390 g/m² (40 % lin, 60 % coton), double apprêt. Même châssis pour toutes. À part, en matières : lin pur et jute." },
     { "q": "Les toiles sont-elles prêtes à peindre ?", "r": "Oui. Elles sont apprêtées (2 couches), pour l’huile et l’acrylique." },
     { "q": "Je peux retourner une toile ?", "r": "Oui, sous 7 jours, si elle n’a pas servi et est dans son emballage." },
     { "q": "Vous faites des factures pour les écoles ?", "r": "Oui. Cochez « Je commande pour un établissement » et indiquez le nom et l’ICE." }
   ],
 
   "pied": {
-    "texte": "Toiles sur châssis montées à la main au Maroc.",
+    "texte": "Toiles sur châssis montées à la main au Maroc, avec des toiles Caravaggio d’Italie.",
     "liens": "Informations",
     "aide": "Aide",
     "cgv": "Conditions générales de vente",
@@ -205,6 +220,8 @@
     "bouton": "WhatsApp",
     "bonjour": "Bonjour Entrepôt des Arts",
     "produit": "Bonjour, je voudrais {n} toile{s} {gamme} {format}",
+    "demandeToile": "Bonjour, je voudrais le prix de {n} toile{s} {gamme} {format} sur châssis.",
+    "demandeRouleau": "Bonjour, je voudrais le prix de la toile {gamme} en rouleau (largeur 2,10 m) : {n} m.",
     "panier": "Bonjour Entrepôt des Arts, je voudrais commander :",
     "commande": "Nouvelle commande {numero}"
   },

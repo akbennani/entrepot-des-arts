@@ -249,3 +249,18 @@ legend{font-weight:600;margin-bottom:8px}
 .cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:560px;background:#fff;border:1px solid var(--ligne);box-shadow:0 8px 24px rgba(0,0,0,.12);padding:16px;display:flex;flex-direction:column;gap:10px}
 .cookies>div{display:flex;gap:8px}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
+
+/* Caravaggio als kenmerk van het doek (geen distributeurstekst) */
+.caravaggio{display:inline-flex;align-items:center;gap:8px;font:500 13px/1.2 var(--f-mono);font-style:normal;letter-spacing:.02em;color:var(--gris);vertical-align:middle}
+.caravaggio img{height:22px;width:auto}
+.origine .caravaggio{display:flex;justify-content:center;margin-top:6px}
+details .caravaggio{margin-top:10px}
+.caravaggio.sur-bleu{color:#fff;opacity:.85}.caravaggio.sur-bleu img{filter:brightness(0) invert(1)}
+
+/* Prijs op aanvraag (matières en rollen zonder prijs) */
+.demande{display:grid;gap:12px;margin:14px 0}
+.demande .champ{display:grid;gap:6px;font-weight:600;font-size:14px}
+.demande select{min-height:48px;border:1px solid #C9C6BE;border-radius:var(--r);padding:10px 12px;background:#fff;max-width:280px}
+.demande .wa-btn{display:inline-flex;align-items:center;justify-content:center}
+.sous-titre{margin-top:40px}
+.liens-matieres{display:flex;gap:10px;flex-wrap:wrap}

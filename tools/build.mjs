@@ -15,7 +15,9 @@ const SORTIE = PREVIEW ? args[args.indexOf('--preview') + 1] : RACINE;
 if (PREVIEW && !SORTIE) throw new Error('--preview heeft een map nodig');
 
 const D = chargerDonnees(RACINE);
-const { site, remises, formatsCfg, formats, lignes, livraison, t, toiles, rouleaux } = D;
+const { site, remises, formatsCfg, formats, formatsDe, lignes, livraison, t, toiles, rouleaux } = D;
+const GAMMES = lignes.filter(l => l.type !== 'matiere' && l.surChassis);
+const MATIERES = lignes.filter(l => l.type === 'matiere');
 const LG = Object.fromEntries(lignes.map(l => [l.id, l]));
 const SPRITE = sprite(RACINE);
 const annee = new Date().getFullYear();
@@ -39,14 +41,15 @@ function lien(vers) {
 const asset = p => PREVIEW ? '../'.repeat(pageCourante.split('/').filter(Boolean).length) + p.replace(/^\//, '') : p;
 
 const fiche = (L) => [
-  [t.produit.champs.toile, L.toile],
+  [t.produit.champs.toile, `${L.toile} · Caravaggio${L.article ? ` n° ${L.article}` : ''} (Italie)`],
   [t.produit.champs.composition, L.composition],
-  [t.produit.champs.grammage, L.grammage ? `${L.grammage} g/m²` : '—'],
+  [t.produit.champs.grammage, L.grammage ? `${L.grammageEnviron ? '±' : ''}${L.grammage} g/m²` : '—'],
   [t.produit.champs.apprêt, L['apprêt']],
   [t.produit.champs.grain, L.grain],
 ];
 
 const points = L => `<span class="pts" aria-label="niveau ${L.niveau} sur 3" style="--c:${L.couleur}">${[1, 2, 3].map(i => `<i class="${i <= L.niveau ? 'on' : ''}"></i>`).join('')}</span>`;
+const carav = (classe = '') => `<span class="caravaggio ${classe}">${site.caravaggio?.logo ? `<img src="${asset(site.caravaggio.logo)}" alt="Caravaggio" height="22">` : ''}<span>${esc(t.caravaggio)}</span></span>`;
 const pastille = L => `<span class="pastille">${L.niveau ? points(L) : `<i class="carre" style="background:${L.couleur}"></i>`}${esc(L.nom)}</span>`;
 
 // ---------- vaste delen ----------
@@ -56,7 +59,7 @@ function entete() {
 <header class="tete"><div class="wrap tete-in">
 <a class="logo" href="${lien('/')}"><img src="${asset('/assets/logo/logo-liggend-blauw.svg')}" alt="${esc(site.nom)}" width="230" height="26"></a>
 <nav class="menu" id="menu" aria-label="Menu principal">
-<a href="${lien('/toiles/')}">${esc(t.menu.toiles)}</a><a href="${lien('/rouleaux/')}">${esc(t.menu.rouleaux)}</a><a href="${lien('/ecoles/')}">${esc(t.menu.ecoles)}</a>
+<a href="${lien('/toiles/')}">${esc(t.menu.toiles)}</a><a href="${lien('/matieres/')}">${esc(t.menu.matieres)}</a><a href="${lien('/rouleaux/')}">${esc(t.menu.rouleaux)}</a><a href="${lien('/ecoles/')}">${esc(t.menu.ecoles)}</a>
 <form class="cherche" role="search" data-cherche><label class="vh" for="q">${esc(t.menu.recherche)}</label><input id="q" name="q" type="search" inputmode="search" placeholder="${esc(t.menu.recherche)}" autocomplete="off"></form>
 </nav>
 <a class="panier-lien" href="${lien('/panier/')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="19.5" r="1.6"/><circle cx="17" cy="19.5" r="1.6"/></svg><span class="vh">${esc(t.menu.panier)}</span><span class="compte" data-compte>0</span></a>
@@ -67,9 +70,9 @@ function entete() {
 function pied() {
   const s = site.societe;
   return `<footer class="pied"><div class="wrap pied-in">
-<div><img src="${asset('/assets/logo/logo-liggend-wit.svg')}" alt="${esc(site.nom)}" width="260" height="30" class="pied-logo"><p>${esc(t.pied.texte)}</p>
+<div><img src="${asset('/assets/logo/logo-liggend-wit.svg')}" alt="${esc(site.nom)}" width="260" height="30" class="pied-logo"><p>${esc(t.pied.texte)}</p>${carav('sur-bleu')}
 <p class="mono">WhatsApp <a href="https://wa.me/${site.whatsapp}">${esc(site.telephone)}</a><br><a href="mailto:${esc(site.email)}">${esc(site.email)}</a><br>${esc(site.horaires)}</p></div>
-<div><h2>${esc(t.menu.toiles)}</h2>${lignes.filter(l => l.surChassis).map(l => `<a href="${lien(`/toiles/${l.id}/`)}">${esc(l.nom)}</a>`).join('')}<a href="${lien('/rouleaux/')}">${esc(t.menu.rouleaux)}</a><a href="${lien('/quelle-toile/')}">${esc(t.quelleToile.titre)}</a></div>
+<div><h2>${esc(t.menu.toiles)}</h2>${GAMMES.map(l => `<a href="${lien(`/toiles/${l.id}/`)}">${esc(l.nom)}</a>`).join('')}${MATIERES.map(l => `<a href="${lien(`/matieres/${l.id}/`)}">${esc(l.nom)}</a>`).join('')}<a href="${lien('/rouleaux/')}">${esc(t.menu.rouleaux)}</a><a href="${lien('/quelle-toile/')}">${esc(t.quelleToile.titre)}</a></div>
 <div><h2>${esc(t.pied.aide)}</h2><a href="${lien('/ecoles/')}">${esc(t.menu.ecoles)}</a><a href="${lien('/livraison/')}">${esc(t.livraisonPage.titre)}</a><a href="${lien('/faq/')}">FAQ</a><a href="${lien('/a-propos/')}">${esc(t.aPropos.titre)}</a><a href="${lien('/contact/')}">${esc(t.contact.titre)}</a></div>
 <div><h2>${esc(t.pied.liens)}</h2><a href="${lien('/cgv/')}">${esc(t.pied.cgv)}</a><a href="${lien('/mentions-legales/')}">${esc(t.pied.mentions)}</a><a href="${lien('/confidentialite/')}">${esc(t.pied.confidentialite)}</a></div>
 </div><div class="wrap pied-bas"><span>${esc(remplir(t.pied.copyright, vars))}</span><span>${esc(s.raisonSociale)} · RC ${esc(s.rc)} · ICE ${esc(s.ice)}</span></div></footer>
@@ -143,12 +146,14 @@ const ajouter = (chemin, opts) => sitemap.push(page(chemin, opts));
     corps: `<section class="hero"><div class="wrap hero-in">
 <div class="hero-txt"><h1>${esc(t.accueil.titre)}</h1><p class="lead">${esc(t.accueil.intro)}</p>
 <div class="actions"><a class="btn" href="${lien('/toiles/')}">${esc(t.accueil.cta)}</a><a class="btn ghost" href="${lien('/ecoles/')}">${esc(t.accueil.ctaEcoles)}</a></div></div>
-<div class="hero-img">${visuelGammes(lignes)}</div></div></section>
-<div class="origine"><div class="wrap">${esc(t.origine)}</div></div>
+<div class="hero-img">${visuelGammes(GAMMES)}</div></div></section>
+<div class="origine"><div class="wrap">${esc(t.origine)} ${carav()}</div></div>
 <section class="band bleu"><div class="wrap"><h2>${esc(t.accueil.staffelTitre)}</h2><p class="lead">${esc(t.accueil.staffelTexte)}</p>${staffelBloc()}</div></section>
 <section class="band"><div class="wrap"><h2>${esc(t.accueil.gammesTitre)}</h2><p class="lead">${esc(t.accueil.gammesTexte)}</p>
-<div class="gammes">${lignes.filter(l => l.surChassis).map(L => { const p = toiles.find(x => x.ligne === L.id && x.format === '40x50'); return `<a class="gamme" href="${lien(`/toiles/${L.id}/`)}"><div class="gamme-img">${visuelToile(L, { l: 40, h: 50, id: '40x50' }, '1', 1)}</div>${pastille(L)}<h3>${esc(L.nom)}</h3><p>${esc(L.accroche)}</p><p class="mono">${esc(L.toile)}${L.grammage ? ` ${L.grammage} g/m²` : ''} · 40 × 50 : ${dh(p.prix)}</p>${L.provisoire ? `<p class="mini-prov">Prix provisoires</p>` : ''}</a>`; }).join('')}</div>
-<p class="plus"><a href="${lien('/quelle-toile/')}">${esc(t.quelleToile.titre)} →</a></p></div></section>
+<div class="gammes">${GAMMES.map(L => { const p = toiles.find(x => x.ligne === L.id && x.format === '40x50'); return `<a class="gamme" href="${lien(`/toiles/${L.id}/`)}"><div class="gamme-img">${visuelToile(L, { l: 40, h: 50, id: '40x50' }, '1', 1)}</div>${pastille(L)}<h3>${esc(L.nom)}</h3><p>${esc(L.accroche)}</p><p class="mono">${esc(L.toile)}${L.grammage ? ` ${L.grammage} g/m²` : ''} · 40 × 50 : ${dh(p.prix)}</p>${L.provisoire ? `<p class="mini-prov">Prix provisoires</p>` : ''}</a>`; }).join('')}</div>
+<p class="plus"><a href="${lien('/quelle-toile/')}">${esc(t.quelleToile.titre)} →</a></p>
+<h3 class="sous-titre">${esc(t.accueil.matieresTitre)}</h3><p>${esc(t.accueil.matieresTexte)}</p>
+<p class="liens-matieres">${MATIERES.map(L => `<a class="btn ghost" href="${lien(`/matieres/${L.id}/`)}">${esc(L.nom)}</a>`).join('')}</p></div></section>
 <section class="band gris"><div class="wrap"><h2>Les formats les plus demandés</h2><div class="grille">${populaires.map(tuile).join('')}</div><p class="plus"><a class="btn" href="${lien('/toiles/')}">Les 23 formats</a></p></div></section>
 <section class="band"><div class="wrap duo"><div><h2>${esc(t.accueil.ecolesTitre)}</h2><p class="lead">${esc(t.accueil.ecolesTexte)}</p><a class="btn" href="${lien('/ecoles/')}">${esc(t.menu.ecoles)}</a></div>
 <div><h2>${esc(t.accueil.livraisonTitre)}</h2><ul class="coches">${t.accueil.livraisonPoints.map(x => `<li>${esc(x)}</li>`).join('')}</ul><a class="btn ghost" href="${lien('/livraison/')}">${esc(t.livraisonPage.titre)}</a></div></div></section>
@@ -158,7 +163,7 @@ const ajouter = (chemin, opts) => sitemap.push(page(chemin, opts));
 
 // Toiles: alles
 const filtres = () => `<div class="filtres" data-filtres>
-<div class="groupe"><span>${esc(t.toiles.filtres.gamme)}</span>${lignes.filter(l => l.surChassis).map(l => `<button type="button" data-f="gamme" data-v="${l.id}" aria-pressed="false">${esc(l.nom)}</button>`).join('')}</div>
+<div class="groupe"><span>${esc(t.toiles.filtres.gamme)}</span>${GAMMES.map(l => `<button type="button" data-f="gamme" data-v="${l.id}" aria-pressed="false">${esc(l.nom)}</button>`).join('')}</div>
 <div class="groupe"><span>${esc(t.toiles.filtres.forme)}</span><button type="button" data-f="forme" data-v="portrait" aria-pressed="false">${esc(t.toiles.filtres.portrait)}</button><button type="button" data-f="forme" data-v="carre" aria-pressed="false">${esc(t.toiles.filtres.carre)}</button></div>
 <div class="groupe"><span>${esc(t.toiles.filtres.taille)}</span><button type="button" data-f="taille" data-v="petit" aria-pressed="false">${esc(t.toiles.filtres.petit)}</button><button type="button" data-f="taille" data-v="moyen" aria-pressed="false">${esc(t.toiles.filtres.moyen)}</button><button type="button" data-f="taille" data-v="grand" aria-pressed="false">${esc(t.toiles.filtres.grand)}</button></div>
 <div class="groupe"><span>${esc(t.toiles.filtres.profondeur)}</span><button type="button" aria-pressed="true" disabled>${formatsCfg.profondeurMm} mm</button></div>
@@ -171,7 +176,7 @@ ajouter('/toiles/', {
 });
 
 // Per lijn
-for (const L of lignes.filter(l => l.surChassis)) {
+for (const L of GAMMES) {
   const items = toiles.filter(p => p.ligne === L.id);
   ajouter(`/toiles/${L.id}/`, {
     titre: `Toiles ${L.nom}`, description: L.accroche,
@@ -196,7 +201,7 @@ for (const p of toiles) {
     return `<button type="button" class="choix" data-pack="${k}" data-n="${n}" aria-pressed="${i === 0}"><b>${esc(nomChoix)}</b><span>${dh(u)} ${esc(t.produit.parPiece)}</span>${pal ? `<em>${esc(remplir(t.produit.economie, { pct: pal.pourcentage }))}</em>` : ''}</button>`;
   }).join('');
   const visuels = packs.map(([k, n], i) => `<div class="visuel-pack" data-visuel="${k}"${i ? ' hidden' : ''}>${visuelToile(L, f, k, n)}</div>`).join('');
-  const autres = lignes.filter(x => x.surChassis && x.id !== L.id && toiles.some(q => q.ligne === x.id && q.format === p.format));
+  const autres = GAMMES.filter(x => x.id !== L.id && toiles.some(q => q.ligne === x.id && q.format === p.format));
   const grand = Math.max(p.l, p.h) >= formatsCfg.traverseDesCm;
   const ref = `${p.sku}`;
   const specs = [
@@ -239,9 +244,36 @@ ${provisoireNote(L)}
 <p class="info-remise">${esc(remplir(t.produit.remiseInfo, { gamme: L.nom }))}</p>
 <a class="btn wa-btn" data-wa-produit target="_blank" rel="noopener" href="${waUrl(remplir(t.whatsapp.produit, { n: 1, s: '', gamme: L.nom, format: `${p.l}×${p.h}` }))}">${esc(t.produit.whatsapp)}</a>
 ${autres.length ? `<p class="aussi">${esc(t.produit.aussiEn)} ${autres.map(x => `<a href="${lien(`/toiles/${x.id}/${p.format}/`)}">${esc(x.nom)}</a>`).join(' · ')}</p>` : ''}
-<details open><summary>${esc(t.produit.specs)}</summary><table class="specs">${specs.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table></details>
+<details open><summary>${esc(t.produit.specs)}</summary><table class="specs">${specs.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>${carav()}</details>
 <details><summary>${esc(t.produit.livraison)}</summary><ul class="coches">${t.accueil.livraisonPoints.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>
 <details><summary>${esc(t.produit.faq)}</summary>${t.faq.slice(1, 4).map(x => `<p><b>${esc(x.q)}</b><br>${esc(x.r)}</p>`).join('')}</details>
+</div></div></div>`,
+  });
+}
+
+// Matières (lin pur, jute): prijs op aanvraag via WhatsApp
+const demandeBloc = (modele, { formatsListe = null, label }) => `<div class="demande" data-demande data-modele="${esc(modele)}">
+${formatsListe ? `<label class="champ">${esc(t.produit.format)}<select data-format-demande>${formatsListe.map(f => `<option value="${f.l}×${f.h}"${f.id === '40x50' ? ' selected' : ''}>${f.l} × ${f.h} cm</option>`).join('')}</select></label>` : ''}
+<div class="ajout"><label for="qte">${esc(label)}</label><div class="stepper"><button type="button" data-moins aria-label="Moins">−</button><input id="qte" type="number" inputmode="numeric" min="1" max="999" value="1" data-qte><button type="button" data-plus aria-label="Plus">+</button></div>
+<a class="btn large wa-btn" data-wa-demande target="_blank" rel="noopener" href="${waUrl(t.whatsapp.bonjour)}">${esc(t.produit.demanderPrix)}</a></div></div>`;
+
+ajouter('/matieres/', {
+  titre: t.matieres.titre, description: t.matieres.intro,
+  corps: `<div class="wrap">${fil([[t.matieres.titre]])}<h1>${esc(t.matieres.titre)}</h1><p class="lead">${esc(t.matieres.intro)}</p>
+<div class="gammes">${MATIERES.map(L => `<a class="gamme" href="${lien(`/matieres/${L.id}/`)}"><div class="gamme-img">${visuelToile(L, { l: 40, h: 50, id: '40x50' }, '1', 1)}</div>${pastille(L)}<h3>${esc(L.nom)}</h3><p>${esc(L.accroche)}</p><p class="mono">${esc(L.composition)} · ${L.grammageEnviron ? '±' : ''}${L.grammage} g/m²</p><p class="mini-prov">${esc(t.produit.surDemande)}</p></a>`).join('')}</div></div>`,
+});
+for (const L of MATIERES) {
+  const r = rouleaux.find(x => x.ligne === L.id);
+  ajouter(`/matieres/${L.id}/`, {
+    titre: `Toile ${L.nom}`, description: L.accroche,
+    corps: `<div class="wrap">${fil([[t.matieres.titre, '/matieres/'], [L.nom]])}
+<div class="produit"><div class="galerie"><div class="scene">${visuelToile(L, { l: 40, h: 50, id: '40x50' }, '1', 1)}</div></div>
+<div class="achat">${pastille(L)}<h1>Toile ${esc(L.nom)}</h1><p class="lead">${esc(L.accroche)}</p>
+<p class="prix-grand"><span>${esc(t.produit.surDemande)}</span></p>
+<p>${esc(t.produit.demandeTexte)}</p>
+${demandeBloc(remplir(t.whatsapp.demandeToile, { gamme: L.nom }), { formatsListe: formatsDe(L), label: t.produit.nombre })}
+${r ? `<p class="aussi"><a href="${lien(r.url)}">${esc(L.nom)} en rouleau (2,10 m) →</a></p>` : ''}
+<details open><summary>${esc(t.produit.specs)}</summary><table class="specs">${[...fiche(L), [t.produit.champs.chassis, t.produit.chassisTexte], [t.produit.champs.profondeur, `${formatsCfg.profondeurMm} mm`], [t.produit.champs.origine, t.produit.origineFiche]].map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>${carav()}</details>
 </div></div></div>`,
   });
 }
@@ -250,13 +282,29 @@ ${autres.length ? `<p class="aussi">${esc(t.produit.aussiEn)} ${autres.map(x => 
 ajouter('/rouleaux/', {
   titre: t.rouleaux.titre, description: t.rouleaux.intro,
   corps: `<div class="wrap">${fil([[t.rouleaux.titre]])}<h1>${esc(t.rouleaux.titre)}</h1><p class="lead">${esc(t.rouleaux.intro)}</p>
-<div class="grille">${rouleaux.map(r => { const L = LG[r.ligne]; return `<a class="tuile" href="${lien(r.url)}"><div class="tuile-img">${visuelRouleau(L)}</div><div class="tuile-txt">${pastille(L)}<h3>${esc(L.nom)}<small> · ${String(r.largeur).replace('.', ',')} m</small></h3><p class="prix">${dh(r.prixMetre)} <small>${esc(t.rouleaux.parMetre)}</small></p>${r.provisoire ? '<p class="mini-prov">Prix provisoire</p>' : ''}</div></a>`; }).join('')}</div></div>`,
+<div class="grille">${rouleaux.map(r => { const L = LG[r.ligne]; return `<a class="tuile" href="${lien(r.url)}"><div class="tuile-img">${visuelRouleau(L)}</div><div class="tuile-txt">${pastille(L)}<h3>${esc(L.nom)}<small> · ${r.largeur.toFixed(2).replace('.', ',')} m</small></h3>${r.surDemande ? `<p class="prix">${esc(t.produit.surDemande)}</p>` : `<p class="prix">${dh(r.prixMetre)} <small>${esc(t.rouleaux.parMetre)}</small></p>${r.provisoire ? '<p class="mini-prov">Prix provisoire</p>' : ''}`}</div></a>`; }).join('')}</div></div>`,
 });
 for (const r of rouleaux) {
   const L = LG[r.ligne];
+  const specsRol = `<table class="specs">${[[t.rouleaux.largeur, `${r.largeur.toFixed(2).replace('.', ',')} m`], ['Longueur du rouleau', `${r.longueur} m`], ...fiche(L)].map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>${carav()}`;
+  const lienLigne = L.type === 'matiere' ? `/matieres/${L.id}/` : `/toiles/${L.id}/`;
+  const aussi = `<p class="aussi"><a href="${lien(lienLigne)}">${esc(L.nom)} sur châssis →</a></p>`;
+  if (r.surDemande) {
+    ajouter(r.url, {
+      titre: `Toile ${L.nom} en rouleau`, description: `${L.accroche} Largeur ${r.largeur.toFixed(2).replace('.', ',')} m. Prix sur demande.`,
+      corps: `<div class="wrap">${fil([[t.rouleaux.titre, '/rouleaux/'], [L.nom]])}
+<div class="produit"><div class="galerie"><div class="scene">${visuelRouleau(L)}</div></div>
+<div class="achat">${pastille(L)}<h1>${esc(L.nom)} en rouleau</h1>
+<p class="prix-grand"><span>${esc(t.produit.surDemande)}</span></p><p>${esc(t.rouleaux.demandeTexte)}</p>
+${demandeBloc(remplir(t.whatsapp.demandeRouleau, { gamme: L.nom }), { label: t.rouleaux.metres })}
+${aussi}${specsRol}
+</div></div></div>`,
+    });
+    continue;
+  }
   const pRoul = Math.round(r.prixMetre * r.longueur * (1 - remises.rouleauEntier.pourcentage / 100));
   ajouter(r.url, {
-    titre: `Toile ${L.nom} en rouleau`, description: `${L.accroche} Largeur ${r.largeur} m, au mètre ou au rouleau de ${r.longueur} m.`,
+    titre: `Toile ${L.nom} en rouleau`, description: `${L.accroche} Largeur ${r.largeur.toFixed(2).replace('.', ',')} m, au mètre ou au rouleau de ${r.longueur} m.`,
     corps: `<div class="wrap" data-rouleau="${r.sku}">${fil([[t.rouleaux.titre, '/rouleaux/'], [L.nom]])}
 <div class="produit"><div class="galerie"><div class="scene">${visuelRouleau(L)}</div></div>
 <div class="achat">${pastille(L)}<h1>${esc(L.nom)} en rouleau</h1>
@@ -266,7 +314,7 @@ ${r.provisoire ? `<p class="note-provisoire">${esc(t.produit.provisoire)}</p>` :
 <div class="ajout"><label for="qte" data-label-qte>${esc(t.rouleaux.metres)}</label><div class="stepper"><button type="button" data-moins aria-label="Moins">−</button><input id="qte" type="number" inputmode="numeric" min="1" max="999" value="1" data-qte><button type="button" data-plus aria-label="Plus">+</button></div>
 <button type="button" class="btn large" data-ajouter>${esc(t.produit.ajouter)}</button></div>
 <p class="total-ligne" data-total-ligne></p>
-<table class="specs">${[[t.rouleaux.largeur, `${String(r.largeur).replace('.', ',')} m`], ['Longueur du rouleau', `${r.longueur} m`], ...fiche(L)].map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>
+${aussi}${specsRol}
 </div></div></div>`,
   });
 }
@@ -287,7 +335,7 @@ ajouter('/ecoles/', {
 
 // Quelle toile
 {
-  const ls = lignes.filter(l => l.surChassis);
+  const ls = GAMMES;
   const rij = (k, f) => `<tr><th scope="row">${esc(k)}</th>${ls.map(L => `<td>${f(L)}</td>`).join('')}</tr>`;
   ajouter('/quelle-toile/', {
     titre: t.quelleToile.titre, description: t.quelleToile.intro,

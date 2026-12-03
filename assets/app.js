@@ -160,6 +160,18 @@ if (rolEl) {
   maj();
 }
 
+// ---------- prijs op aanvraag (matières, rollen zonder prijs) ----------
+$$('[data-demande]').forEach(el => {
+  const sel = $('[data-format-demande]', el), lienWa = $('[data-wa-demande]', el);
+  const st = stepper(el, maj);
+  function maj() {
+    const n = st.get();
+    lienWa.href = wa(fill(el.dataset.modele, { n, s: n > 1 ? 's' : '', format: sel ? sel.value : '' }));
+  }
+  sel?.addEventListener('change', maj);
+  maj();
+});
+
 // ---------- filters op /toiles/ ----------
 const filtresEl = $('[data-filtres]');
 const actifs = { gamme: new Set(), forme: new Set(), taille: new Set() };
