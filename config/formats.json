@@ -3,30 +3,160 @@
   "profondeurMm": 20,
   "traverseDesCm": 100,
   "formats": [
-    { "l": 20, "h": 20, "prix": 35, "carton": 10 },
-    { "l": 24, "h": 30, "prix": 40, "carton": 10 },
-    { "l": 30, "h": 30, "prix": 45, "carton": 10 },
-    { "l": 30, "h": 40, "prix": 50, "carton": 10 },
-    { "l": 40, "h": 40, "prix": 55, "carton": 10 },
-    { "l": 40, "h": 50, "prix": 70, "carton": 10 },
-    { "l": 50, "h": 50, "prix": 80, "carton": 10 },
-    { "l": 50, "h": 60, "prix": 90, "carton": 5 },
-    { "l": 50, "h": 70, "prix": 100, "carton": 5 },
-    { "l": 60, "h": 80, "prix": 130, "carton": 5 },
-    { "l": 70, "h": 80, "prix": 150, "carton": 5 },
-    { "l": 70, "h": 90, "prix": 165, "carton": 5 },
-    { "l": 80, "h": 80, "prix": 155, "carton": 5 },
-    { "l": 80, "h": 90, "prix": 175, "carton": 5 },
-    { "l": 50, "h": 100, "prix": 135, "carton": null },
-    { "l": 70, "h": 100, "prix": 180, "carton": null },
-    { "l": 80, "h": 100, "prix": 200, "carton": null },
-    { "l": 90, "h": 100, "prix": 215, "carton": null },
-    { "l": 100, "h": 100, "prix": 225, "carton": null },
-    { "l": 100, "h": 130, "prix": 310, "carton": null },
-    { "l": 100, "h": 150, "prix": 355, "carton": null },
-    { "l": 120, "h": 160, "prix": 445, "carton": null },
-    { "l": 150, "h": 200, "prix": 685, "carton": null }
+    {
+      "l": 20,
+      "h": 20,
+      "prix": 35,
+      "carton": 10
+    },
+    {
+      "l": 24,
+      "h": 30,
+      "prix": 40,
+      "carton": 10
+    },
+    {
+      "l": 30,
+      "h": 30,
+      "prix": 45,
+      "carton": 10
+    },
+    {
+      "l": 30,
+      "h": 40,
+      "prix": 50,
+      "carton": 10
+    },
+    {
+      "l": 40,
+      "h": 40,
+      "prix": 55,
+      "carton": 10
+    },
+    {
+      "l": 40,
+      "h": 50,
+      "prix": 70,
+      "carton": 10
+    },
+    {
+      "l": 50,
+      "h": 50,
+      "prix": 80,
+      "carton": 10
+    },
+    {
+      "l": 50,
+      "h": 60,
+      "prix": 90,
+      "carton": 5
+    },
+    {
+      "l": 50,
+      "h": 70,
+      "prix": 100,
+      "carton": 5
+    },
+    {
+      "l": 60,
+      "h": 80,
+      "prix": 130,
+      "carton": 5
+    },
+    {
+      "l": 70,
+      "h": 80,
+      "prix": 150,
+      "carton": 5
+    },
+    {
+      "l": 70,
+      "h": 90,
+      "prix": 165,
+      "carton": 5
+    },
+    {
+      "l": 80,
+      "h": 80,
+      "prix": 155,
+      "carton": 5
+    },
+    {
+      "l": 80,
+      "h": 90,
+      "prix": 175,
+      "carton": 5
+    },
+    {
+      "l": 50,
+      "h": 100,
+      "prix": 135,
+      "carton": null
+    },
+    {
+      "l": 70,
+      "h": 100,
+      "prix": 180,
+      "carton": null
+    },
+    {
+      "l": 80,
+      "h": 100,
+      "prix": 200,
+      "carton": null
+    },
+    {
+      "l": 90,
+      "h": 100,
+      "prix": 215,
+      "carton": null
+    },
+    {
+      "l": 100,
+      "h": 100,
+      "prix": 225,
+      "carton": null
+    },
+    {
+      "l": 100,
+      "h": 130,
+      "prix": 310,
+      "carton": null
+    },
+    {
+      "l": 100,
+      "h": 150,
+      "prix": 355,
+      "carton": null
+    },
+    {
+      "l": 120,
+      "h": 160,
+      "prix": 445,
+      "carton": null
+    },
+    {
+      "l": 150,
+      "h": 200,
+      "prix": 685,
+      "carton": null
+    }
   ],
   "packClasseJusquA": 50,
-  "_packClasse": "VOORSTEL voor K: knop 'Pack classe 30' alleen bij maten tot en met deze zijde in cm (de doos van 10)."
+  "_packClasse": "VOORSTEL voor K: knop 'Pack classe 30' alleen bij maten tot en met deze zijde in cm (de doos van 10).",
+  "_feedFormats": "Welke formaten in de catalogusfeed (Meta/WhatsApp) komen. Leeg of weg = alle formaten. Beeld: feed/img/<lijn>-<formaat>-1.jpg als dat bestaat, anders assets/img/catalogue/<lijn>-<formaat>.png.",
+  "feedFormats": [
+    "20x20",
+    "24x30",
+    "30x30",
+    "30x40",
+    "40x40",
+    "40x50",
+    "50x50",
+    "50x70",
+    "60x80",
+    "70x100",
+    "80x100",
+    "100x100"
+  ]
 }

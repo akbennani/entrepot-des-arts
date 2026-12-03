@@ -470,13 +470,15 @@ writeFileSync(join(SORTIE, FICHIER_DONNEES.slice(1)), `/* Gegenereerd door tools
 // ---------- catalogusfeed (Meta / WhatsApp / Facebook) ----------
 if (LANGUE === 'fr') {
   const csv = v => { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
-  const kop = ['id', 'title', 'description', 'availability', 'condition', 'price', 'link', 'image_link', 'brand', 'size', 'material', 'item_group_id', 'product_type'];
-  const rijen = toiles.filter(p => !LG[p.ligne].provisoire).map(p => {
+  const kop = ['id', 'title', 'description', 'availability', 'condition', 'price', 'link', 'image_link', 'brand', 'size', 'material', 'item_group_id', 'product_type', 'additional_image_link'];
+  const sel = formatsCfg.feedFormats?.length ? new Set(formatsCfg.feedFormats) : null;
+  const beeld = p => existsSync(join(RACINE, `feed/img/${p.ligne}-${p.format}-1.jpg`)) ? `${site.domaine}/feed/img/${p.ligne}-${p.format}-1.jpg` : `${site.domaine}/assets/img/catalogue/${p.ligne}-${p.format}.png`;
+  const rijen = toiles.filter(p => !LG[p.ligne].provisoire && (!sel || sel.has(p.format))).map(p => {
     const L = LG[p.ligne];
     const pc = prixRemise(remises, p.prix, palierTuile.pourcentage);
     return [p.sku, `Toile ${L.nom} ${p.l} × ${p.h} cm`,
       `Toile ${L.toile.toLowerCase()} ${L.grammage ? L.grammage + ' g/m², ' : ''}${L['apprêt'].toLowerCase()}, tendue à la main sur châssis en pin nordique ${formatsCfg.profondeurMm} mm dans notre atelier au Maroc. Format ${p.l} × ${p.h} cm. ${palierTuile.label} : ${dh(pc).replace('\u00a0', ' ')} la toile. Livraison partout au Maroc, paiement à la livraison.`,
-      'in stock', 'new', `${p.prix.toFixed(2)} MAD`, site.domaine + p.url, `${site.domaine}/assets/img/catalogue/${p.ligne}-${p.format}.png`, site.nom, `${p.l} × ${p.h} cm`, L.toile, `EDA-${L.code}`, `Toiles > ${L.nom}`].map(csv).join(',');
+      'in stock', 'new', `${p.prix.toFixed(2)} MAD`, site.domaine + p.url, beeld(p), site.nom, `${p.l} × ${p.h} cm`, L.toile, `EDA-${L.code}`, `Toiles > ${L.nom}`, existsSync(join(RACINE, `feed/img/${p.ligne}-${p.format}-3.jpg`)) ? `${site.domaine}/feed/img/${p.ligne}-${p.format}-3.jpg` : ''].map(csv).join(',');
   });
   mkdirSync(join(SORTIE, 'feed'), { recursive: true });
   writeFileSync(join(SORTIE, 'feed/catalogus.csv'), [kop.join(','), ...rijen].join('\n') + '\n');
