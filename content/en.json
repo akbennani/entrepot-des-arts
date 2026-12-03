@@ -306,7 +306,7 @@
     "message": "Message",
     "envoyer": "Send on WhatsApp",
     "adresse": "Address",
-    "siteOnly": "Online shop only: no store, but pick-up is possible by appointment."
+    "siteOnly": "Online shop only: no store and no pick-up, we deliver everywhere in Morocco."
   },
   "faq": [
     {
@@ -557,7 +557,11 @@
       "s": "es",
       "moins": "Less",
       "plus": "More",
-      "quantite": "Quantity"
+      "quantite": "Quantity",
+      "ref": "Ref.",
+      "parToile": "per canvas",
+      "parRouleau": "per roll",
+      "client": "Customer"
     }
   }
 }

@@ -34,12 +34,13 @@
     }
   ],
   "retrait": {
-    "actif": true,
+    "actif": false,
     "nom": "Retrait à l’entrepôt, Casablanca",
     "frais": 0,
     "en": {
       "nom": "Pick-up at the warehouse, Casablanca"
-    }
+    },
+    "_uitleg": "Afhalen kan niet (besluit K, 3 dec): alleen bezorging. actif: false."
   },
   "retourJours": 7,
   "villes": [

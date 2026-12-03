@@ -208,25 +208,27 @@ $$('[data-pack-ecole]').forEach(b => b.addEventListener('click', () => {
 
 // ---------- winkelwagen ----------
 function texteCommande(c, numero, client) {
-  const l = [numero ? fill(T.whatsapp.commande, { numero }) : T.whatsapp.panier];
-  for (const x of c.lignes) {
-    const q = `${x.i.qte} ×`;
-    l.push(`- ${q} ${fmt(x.p)} (${x.p.sku}) ${UI.a} ${dh(x.u)} = ${dh(x.total)}${x.pal ? ` [${x.pal.label} ${fill(T.produit.economie, { pct: x.pal.pourcentage })}]` : ''}`);
-  }
+  // Opgemaakt voor WhatsApp: *vet* voor product en totaal, één blok per product, lege regel ertussen.
   const d2 = k => `${k}${FR ? ' ' : ''}: `;
-  l.push(`${d2(T.panier.sousTotal)}${dh(c.brut)}`);
-  if (c.remise) l.push(`${d2(T.panier.remises)}−${dh(c.remise)}`);
-  if (!client) l.push(`${d2(T.panier.total)}${dh(c.sousTotal)}${UI.plusLivraison}`);
-  if (client) {
-    l.push(`${d2(T.panier.livraison)}${c.liv.frais == null ? c.liv.texte : dh(c.liv.frais) + ' · ' + c.liv.texte}`);
-    l.push(`${d2(T.panier.total)}${dh(c.total)}${c.liv.frais == null ? UI.plusLivraison : ''}`, '');
-    l.push(`${deux('nom')}${client.nom}`, `${deux('telephone')}${client.telephone}`, `${deux('ville')}${client.ville}`, client.mode === 'retrait' ? `${deux('retrait')}${E.livraison.retrait.nom}` : `${deux('adresse')}${client.adresse}`);
-    if (client.etablissement) l.push(`${deux('etablissement')}${client.nomEtablissement} · ICE ${client.ice}`);
+  const l = [numero ? `*${fill(T.whatsapp.commande, { numero })}*` : T.whatsapp.panier, ''];
+  for (const x of c.lignes) {
+    const par = x.p.type === 'toile' ? UI.parToile : UI.parRouleau;
+    l.push(`*${x.i.qte} × ${fmt(x.p)}*`);
+    l.push(`${dh(x.u)} ${par}${x.pal ? ` (${FR ? x.pal.nom.toLowerCase() : x.pal.nom} ${fill(T.produit.economie, { pct: x.pal.pourcentage })})` : ''} = ${dh(x.total)}`);
+    l.push(`_${UI.ref} ${x.p.sku}_`, '');
+  }
+  if (c.remise) { l.push(`${d2(T.panier.sousTotal)}${dh(c.brut)}`); l.push(`${d2(T.panier.remises)}−${dh(c.remise)}`); }
+  if (!client) l.push(`*${d2(T.panier.total)}${dh(c.sousTotal)}*${UI.plusLivraison}`);
+  else {
+    l.push(`${d2(T.panier.livraison)}${c.liv.frais == null ? c.liv.texte : c.liv.frais === 0 ? `${UI.gratuite} (${c.liv.texte.replace(UI.gratuiteSuffixe, '')})` : `${dh(c.liv.frais)} (${c.liv.texte})`}`);
+    l.push(`*${d2(T.panier.total)}${dh(c.total)}*${c.liv.frais == null ? UI.plusLivraison : ''}`, '');
+    l.push(`*${UI.client}*`, `${deux('nom')}${client.nom}`, `${deux('telephone')}${client.telephone}`, `${deux('ville')}${client.ville}`, client.mode === 'retrait' ? `${deux('retrait')}${E.livraison.retrait.nom}` : `${deux('adresse')}${client.adresse}`);
+    if (client.etablissement) l.push(`${deux('etablissement')}${client.nomEtablissement}${client.ice ? ` · ICE ${client.ice}` : ''}`);
     if (client.remarque) l.push(`${deux('remarque')}${client.remarque}`);
     l.push(`${deux('paiement')}${client.paiement === 'virement' ? T.commande.paiementVirement : T.commande.paiementLivraison}`);
   }
-  const txt = l.join('\n');
-  return FR ? txt.replace(/ ([:;!?%])/g, '\u00a0$1') : txt;
+  const txt = l.join('\n').trim();
+  return FR ? txt.replace(/ ([:;!?%])/g, ' $1') : txt;
 }
 function lignesHTML(c, editable) {
   return c.lignes.map((x, k) => `<div class="ligne-panier"><div><a href="${url(x.p.url)}"><b>${esc(fmt(x.p))}</b></a><span class="mono">${esc(x.p.sku)}</span>
@@ -270,7 +272,7 @@ if (caisse) {
   if (!panier.length) { caisse.innerHTML = `<div class="vide"><p>${esc(T.panier.vide)}</p><a class="btn" href="${url('/toiles/')}">${esc(T.panier.continuer)}</a></div>`; }
   else {
     suivi('InitiateCheckout', {});
-    const opts = () => ({ ville: f.ville.value, mode: f.mode.value || 'livraison' });
+    const opts = () => ({ ville: f.ville.value, mode: f.mode?.value || 'livraison' });
     const majRecap = () => {
       const c = calcul(panier, opts());
       recap.innerHTML = `<h2>${esc(T.panier.titre)}</h2>${lignesHTML(c, false)}${totauxHTML(c)}<button class="btn large" type="submit" data-confirmer>${esc(avecForm ? T.commande.confirmer : T.commande.confirmerWhatsapp)}</button><p class="confiance">${esc(T.produit.confiance)}</p><p class="erreur" data-erreur hidden></p>`;

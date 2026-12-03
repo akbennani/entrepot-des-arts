@@ -436,7 +436,7 @@ page('/commande/', {
 <label>${esc(t.commande.nom)} *<input name="nom" required autocomplete="name"></label>
 <label>${esc(t.commande.telephone)} *<input name="telephone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78"><small>${esc(t.commande.telephoneAide)}</small></label>
 <label>${esc(t.commande.ville)} *<select name="ville" required autocomplete="address-level2"><option value="">—</option>${livraison.villes.map(v => `<option>${esc(v)}</option>`).join('')}</select></label>
-<fieldset class="modes"><legend>${esc(t.commande.mode)}</legend><label class="radio"><input type="radio" name="mode" value="livraison" checked> <span data-mode-livraison>${esc(U.livraisonAdresse)}</span></label>${livraison.retrait.actif ? `<label class="radio"><input type="radio" name="mode" value="retrait"> ${esc(livraison.retrait.nom)} · ${esc(U.gratuitCourt)}</label>` : ''}</fieldset>
+${livraison.retrait.actif ? `<fieldset class="modes"><legend>${esc(t.commande.mode)}</legend><label class="radio"><input type="radio" name="mode" value="livraison" checked> <span data-mode-livraison>${esc(U.livraisonAdresse)}</span></label>${livraison.retrait.actif ? `<label class="radio"><input type="radio" name="mode" value="retrait"> ${esc(livraison.retrait.nom)} · ${esc(U.gratuitCourt)}</label>` : ''}</fieldset>` : ''}
 <label data-adresse>${esc(t.commande.adresse)} *<textarea name="adresse" rows="2" required autocomplete="street-address"></textarea></label>
 <label>${esc(t.commande.remarque)}<textarea name="remarque" rows="2"></textarea></label>
 <label class="check"><input type="checkbox" name="etablissement" data-etab> ${esc(t.commande.etablissement)}</label>

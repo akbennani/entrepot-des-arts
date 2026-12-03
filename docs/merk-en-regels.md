@@ -20,6 +20,7 @@ Entrepôt des Arts is de vaste leverancier van doeken voor scholen en schilders 
 - Ondertitel onder het logo in de kop: **Toiles à peindre** / **Painting canvases** (niet in het logobestand zelf). Geen "châssis" als productcategorie: losse spieramen worden niet verkocht.
 - Positionering (besluit K, 3 dec): **Le spécialiste de la toile au Maroc** (hero, meta, À propos). Geen superlatieven of "numéro 1": het vertrouwen komt uit bewijs (Italiaanse toile, Noords grenen, met de hand gespannen in Marokko, reeks van school tot lin pur, advies via WhatsApp).
 - Lin pur en jute zijn sinds 3 dec bestelbaar met prijs (beperkte maatlijst, andere maten sur mesure). Rollen Maître, Lin pur en Jute: prijs op aanvraag.
+- Doel van de site: conversie. Eerst het merk leren kennen, dan bestellen via WhatsApp (hoofddoel) of via de kassa van de site. Alleen bezorging, geen afhalen.
 - Getallen in teksten (vanafprijs, bezorgkosten, staffel, retourdagen) staan als {placeholder} in content en komen uit config.
 - **Casa Art Supplies komt nergens voor**: niet op de site, niet in juridische teksten, niet op facturen, geen link.
 - **Nooit "distributeur" of "distributeur exclusif"** en niets dat suggereert dat Entrepôt des Arts de importeur of distributeur van Caravaggio is. Caravaggio mag wel als kenmerk van het doek: "Toiles Caravaggio, Italie", artikelnummer in de fiche technique, logo in vertrouwensbalk, footer en fiche. **Nooit** op ons eigen etiket.

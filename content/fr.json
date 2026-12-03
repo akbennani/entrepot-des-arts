@@ -304,7 +304,7 @@
     "message": "Message",
     "envoyer": "Envoyer sur WhatsApp",
     "adresse": "Adresse",
-    "siteOnly": "Boutique en ligne uniquement : pas de magasin, mais un retrait possible sur rendez-vous."
+    "siteOnly": "Boutique en ligne uniquement : pas de magasin ni de retrait, nous livrons partout au Maroc."
   },
   "faq": [
     {
@@ -555,7 +555,11 @@
       "s": "s",
       "moins": "Moins",
       "plus": "Plus",
-      "quantite": "Quantité"
+      "quantite": "Quantité",
+      "ref": "Réf.",
+      "parToile": "la toile",
+      "parRouleau": "le rouleau",
+      "client": "Client"
     },
     "faqCourt": "FAQ"
   }
