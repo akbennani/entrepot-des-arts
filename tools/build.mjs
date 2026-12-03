@@ -70,8 +70,11 @@ const carav = (classe = '') => `<span class="caravaggio ${classe}">${site.carava
 const photo = (nom, alt, sinon, lazy = true) => existsSync(join(RACINE, `assets/img/produits/${nom}.jpg`))
   ? `<img class="visuel photo" src="${asset(`/assets/img/produits/${nom}.jpg`)}" alt="${esc(alt)}" width="1000" height="1000"${lazy ? ' loading="lazy"' : ''}>` : sinon();
 const visuelRol = (L, lazy) => photo(`rol-${L.id}`, remplir(U.enRouleau, { gamme: L.nom }), () => visuelRouleau(L), lazy);
-// Blender-renders (3 dec) tonen '40 × 50' op het etiket: alleen voor 40x50 en op lijnniveau; andere maten houden tekening en doos-render per maat.
-const visuelMatiere = (L, k, lazy) => photo(`doek-${L.id}-${k}`, remplir(U.toileNom, { nom: L.nom }), () => visuelToile(L, { l: 40, h: 50, id: '40x50' }, k === 'drie' ? '3' : '1', k === 'drie' ? 3 : 1), lazy);
+// Blender-renders zonder maat op het etiket (3 dec): één beeld per lijn voor alle formaten. Zonder render: foto 40x50 alleen bij 40x50, anders de tekening.
+const visuelMatiere = (L, k, lazy, f = { l: 40, h: 50, id: '40x50' }) => {
+  const alt = remplir(U.toileNom, { nom: `${L.nom} ${f.l} × ${f.h}` }), dessin = () => visuelToile(L, f, k === 'drie' ? '3' : '1', k === 'drie' ? 3 : 1);
+  return photo(`doek-${L.id}-${k}`, alt, () => f.id === '40x50' ? photo(`doek-${L.id}-40x50-${k}`, alt, dessin, lazy) : dessin(), lazy);
+};
 const pastille = L => `<span class="pastille">${L.niveau ? points(L) : `<i class="carre" style="background:${L.couleur}"></i>`}${esc(L.nom)}</span>`;
 
 // ---------- vaste delen ----------
@@ -154,7 +157,7 @@ function tuile(p) {
   const L = LG[p.ligne];
   const pt = prixRemise(remises, p.prix, palierTuile.pourcentage);
   return `<a class="tuile" href="${lien(p.url)}" data-gamme="${p.ligne}" data-forme="${p.forme}" data-taille="${p.taille}" data-format="${p.format}">
-<div class="tuile-img">${p.format === '40x50' ? visuelMatiere(L, 'enkel') : visuelToile(L, { l: p.l, h: p.h, id: p.format }, '1', 1)}</div>
+<div class="tuile-img">${visuelMatiere(L, 'enkel', true, { l: p.l, h: p.h, id: p.format })}</div>
 <div class="tuile-txt">${pastille(L)}<h3>${p.l} × ${p.h}<small> cm</small></h3><p class="prix">${dh(p.prix)} <small>${esc(t.toiles.parPiece)}</small></p><p class="dès">${esc(remplir(t.toiles.aPartirDe, { prix: dh(pt) }))}</p></div></a>`;
 }
 
@@ -264,7 +267,7 @@ for (const p of toiles) {
     const nomChoix = remplir(t.produit.choix[k], { n });
     return `<button type="button" class="choix" data-pack="${k}" data-n="${n}" aria-pressed="${i === 0}"><b>${esc(nomChoix)}</b><span>${dh(u)} ${esc(t.produit.parPiece)}</span>${pal ? `<em>${esc(remplir(t.produit.economie, { pct: pal.pourcentage }))}</em>` : ''}</button>`;
   }).join('');
-  const visuels = packs.map(([k, n], i) => `<div class="visuel-pack" data-visuel="${k}"${i ? ' hidden' : ''}>${(k === '1' || k === '3') && p.format === '40x50' ? visuelMatiere(L, k === '3' ? 'drie' : 'enkel', false) : k === 'carton' ? photo(p.format === '40x50' ? `doos-${L.id}` : `doos-${L.id}-${p.format}`, `${remplir(t.produit.choix.carton, { n })} · ${L.nom}`, () => visuelToile(L, f, k, n), false) : visuelToile(L, f, k, n)}</div>`).join('');
+  const visuels = packs.map(([k, n], i) => `<div class="visuel-pack" data-visuel="${k}"${i ? ' hidden' : ''}>${k === '1' || k === '3' ? visuelMatiere(L, k === '3' ? 'drie' : 'enkel', false, f) : k === 'carton' ? photo(`doos-${L.id}`, `${remplir(t.produit.choix.carton, { n })} · ${L.nom}`, () => visuelToile(L, f, k, n), false) : visuelToile(L, f, k, n)}</div>`).join('');
   const autres = [...GAMMES, ...MATIERES].filter(x => x.id !== L.id).map(x => toiles.find(q => q.ligne === x.id && q.format === p.format)).filter(Boolean);
   const grand = Math.max(p.l, p.h) >= formatsCfg.traverseDesCm;
   const ref = `${p.sku}`;
