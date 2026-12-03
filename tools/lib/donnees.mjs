@@ -4,8 +4,11 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 // Franse typografie: vaste (niet-brekende) spatie vóór : ; ! ? % » en na «.
-export const typo = s => s.replace(/ ([:;!?%»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+const eenheden = s => s.replace(/(\d) (DH|cm|m|g\/m²)(?![\w])/g, '$1\u00a0$2').replace(/n° /g, 'n°\u00a0');
+export const typo = s => eenheden(s.replace(/ ([:;!?%»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'));
+const typoEnS = s => eenheden(s);
 const typographie = o => typeof o === 'string' ? typo(o) : Array.isArray(o) ? o.map(typographie) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, k.startsWith('_') ? v : typographie(v)])) : o;
+const typoEn = o => typeof o === 'string' ? typoEnS(o) : Array.isArray(o) ? o.map(typoEn) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, k.startsWith('_') ? v : typoEn(v)])) : o;
 const lees = (racine, f) => JSON.parse(readFileSync(join(racine, f), 'utf8'));
 
 // Talen: Frans is de standaard. In config/ kan een object een sleutel per taal hebben,
@@ -27,8 +30,14 @@ export function chargerDonnees(racine, langue = 'fr') {
   const formatsCfg = cfg('config/formats.json');
   const { lignes } = cfg('config/lignes.json');
   const livraison = cfg('config/livraison.json');
-  const brut = lees(racine, `content/${langue}.json`);
-  const t = langue === 'fr' ? typographie(brut) : brut;
+  // Getallen in teksten komen uit config: {prixMin}, {frais}, {gratuitDes}, {nFormats}, {pct1}…{pct3}, {min1}…{min3}, {jours}.
+  const ess = lignes.find(l => l.id === 'essentiel') || lignes[0];
+  const zoneP = livraison.zones.find(z => Array.isArray(z.villes)) || livraison.zones[0];
+  const V = { prixMin: Math.min(...formatsCfg.formats.map(f => ess.prix?.[`${f.l}x${f.h}`] ?? Math.round(f.prix * (ess.facteurPrix ?? 1)))), frais: zoneP.frais, gratuitDes: zoneP.gratuitDes, nFormats: formatsCfg.formats.length, jours: livraison.retourJours };
+  remises.paliers.forEach((p, i) => { V[`pct${i + 1}`] = p.pourcentage; V[`min${i + 1}`] = p.min; });
+  const vulIn = o => typeof o === 'string' ? o.replace(/\{(prixMin|frais|gratuitDes|nFormats|jours|pct[1-3]|min[1-3])\}/g, (m, k) => V[k] ?? m) : Array.isArray(o) ? o.map(vulIn) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, k.startsWith('_') ? v : vulIn(v)])) : o;
+  const brut = vulIn(lees(racine, `content/${langue}.json`));
+  const t = langue === 'fr' ? typographie(brut) : typoEn(brut);
 
   const formats = formatsCfg.formats.map(f => ({
     ...f,
@@ -53,7 +62,7 @@ export function chargerDonnees(racine, langue = 'fr') {
         l: f.l, h: f.h, forme: f.forme, taille: f.taille,
         prix,
         carton: f.carton,
-        url: `/toiles/${l.id}/${f.id}/`,
+        url: `/${l.type === 'matiere' ? 'matieres' : 'toiles'}/${l.id}/${f.id}/`,
       });
     }
   }

@@ -88,6 +88,9 @@ function stepper(root, onChange) {
   return { get: () => Math.max(1, parseInt(q.value, 10) || 1), set };
 }
 
+// home: zwevende WhatsApp-knop pas na wat scrollen (dekt anders de heroknoppen af op mobiel)
+if (document.body.classList.contains('accueil')) { const f = () => document.body.classList.toggle('defile', scrollY > 160); addEventListener('scroll', f, { passive: true }); f(); }
+
 // menu
 const burger = $('[data-burger]');
 burger?.addEventListener('click', () => { const o = document.body.classList.toggle('menu-ouvert'); burger.setAttribute('aria-expanded', o); });

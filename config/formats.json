@@ -145,18 +145,15 @@
   "packClasseJusquA": 50,
   "_packClasse": "VOORSTEL voor K: knop 'Pack classe 30' alleen bij maten tot en met deze zijde in cm (de doos van 10).",
   "_feedFormats": "Welke formaten in de catalogusfeed (Meta/WhatsApp) komen. Leeg of weg = alle formaten. Beeld: feed/img/<lijn>-<formaat>-1.jpg als dat bestaat, anders assets/img/catalogue/<lijn>-<formaat>.png.",
-  "feedFormats": [
-    "20x20",
-    "24x30",
-    "30x30",
-    "30x40",
-    "40x40",
-    "40x50",
-    "50x50",
-    "50x70",
-    "60x80",
-    "70x100",
-    "80x100",
-    "100x100"
+  "feedFormats": [],
+  "_feedLabelTaille": "custom_label_0 in de catalogusfeed; Commerce Manager-verzamelingen filteren op deze teksten (petit ≤ 50 cm, moyen < 100 cm, grand vanaf 100 cm).",
+  "feedLabelTaille": {
+    "petit": "Petits formats",
+    "moyen": "Moyens formats",
+    "grand": "Grands formats"
+  },
+  "_feedLignes": "Welke lijnen in de catalogusfeed komen (WhatsApp-catalogus). Leeg = alle lijnen.",
+  "feedLignes": [
+    "essentiel"
   ]
 }

@@ -335,3 +335,11 @@ details .caravaggio{margin-top:10px}
 .logo{min-width:0;flex-shrink:1;padding:5px 0}
 @media(max-width:360px){.tete-in{gap:6px}.langue{min-width:44px;border-color:transparent}.signature{font-size:9px;letter-spacing:.04em}}
 .ecoles-sm{margin-top:40px}.ecoles-sm>div:first-child{flex:1 1 360px}.ecoles-sm h2{margin:0 0 8px}.ecoles-sm p{max-width:60ch}.ecoles-sm .actions{margin-top:0}
+.visuel.photo{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#fff}
+
+/* Ronde 4 */
+summary{min-height:44px;display:flex;align-items:center}
+.faq summary{min-height:44px}
+.stepper.petit button,.stepper.petit input{min-height:44px}
+.pied a{padding:11px 0}
+@media(max-width:860px){.accueil:not(.defile) .wa-flottant{opacity:0;pointer-events:none}.wa-flottant{transition:opacity .2s}}

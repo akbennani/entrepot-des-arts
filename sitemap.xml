@@ -10,6 +10,10 @@
   <url><loc>https://entrepotdesarts.ma/en/toiles/atelier/</loc></url>
   <url><loc>https://entrepotdesarts.ma/toiles/maitre/</loc></url>
   <url><loc>https://entrepotdesarts.ma/en/toiles/maitre/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/matieres/lin-pur/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/en/matieres/lin-pur/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/matieres/jute/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/en/matieres/jute/</loc></url>
   <url><loc>https://entrepotdesarts.ma/sur-mesure/</loc></url>
   <url><loc>https://entrepotdesarts.ma/en/sur-mesure/</loc></url>
   <url><loc>https://entrepotdesarts.ma/toiles/essentiel/20x20/</loc></url>
@@ -150,12 +154,52 @@
   <url><loc>https://entrepotdesarts.ma/en/toiles/maitre/120x160/</loc></url>
   <url><loc>https://entrepotdesarts.ma/toiles/maitre/150x200/</loc></url>
   <url><loc>https://entrepotdesarts.ma/en/toiles/maitre/150x200/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/matieres/lin-pur/20x20/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/en/matieres/lin-pur/20x20/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/matieres/lin-pur/24x30/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/en/matieres/lin-pur/24x30/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/matieres/lin-pur/30x30/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/en/matieres/lin-pur/30x30/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/matieres/lin-pur/30x40/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/en/matieres/lin-pur/30x40/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/matieres/lin-pur/40x40/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/en/matieres/lin-pur/40x40/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/matieres/lin-pur/40x50/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/en/matieres/lin-pur/40x50/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/matieres/lin-pur/50x50/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/en/matieres/lin-pur/50x50/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/matieres/lin-pur/50x70/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/en/matieres/lin-pur/50x70/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/matieres/lin-pur/60x80/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/en/matieres/lin-pur/60x80/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/matieres/lin-pur/70x100/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/en/matieres/lin-pur/70x100/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/matieres/lin-pur/80x100/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/en/matieres/lin-pur/80x100/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/matieres/lin-pur/100x100/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/en/matieres/lin-pur/100x100/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/matieres/jute/30x30/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/en/matieres/jute/30x30/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/matieres/jute/30x40/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/en/matieres/jute/30x40/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/matieres/jute/40x40/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/en/matieres/jute/40x40/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/matieres/jute/40x50/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/en/matieres/jute/40x50/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/matieres/jute/50x50/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/en/matieres/jute/50x50/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/matieres/jute/50x70/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/en/matieres/jute/50x70/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/matieres/jute/60x80/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/en/matieres/jute/60x80/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/matieres/jute/70x100/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/en/matieres/jute/70x100/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/matieres/jute/100x100/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/en/matieres/jute/100x100/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/matieres/jute/100x150/</loc></url>
+  <url><loc>https://entrepotdesarts.ma/en/matieres/jute/100x150/</loc></url>
   <url><loc>https://entrepotdesarts.ma/matieres/</loc></url>
   <url><loc>https://entrepotdesarts.ma/en/matieres/</loc></url>
-  <url><loc>https://entrepotdesarts.ma/matieres/lin-pur/</loc></url>
-  <url><loc>https://entrepotdesarts.ma/en/matieres/lin-pur/</loc></url>
-  <url><loc>https://entrepotdesarts.ma/matieres/jute/</loc></url>
-  <url><loc>https://entrepotdesarts.ma/en/matieres/jute/</loc></url>
   <url><loc>https://entrepotdesarts.ma/rouleaux/</loc></url>
   <url><loc>https://entrepotdesarts.ma/en/rouleaux/</loc></url>
   <url><loc>https://entrepotdesarts.ma/rouleaux/essentiel/</loc></url>

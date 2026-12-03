@@ -5,7 +5,7 @@
   "decimal": ".",
   "direction": "ltr",
   "barreHaut": "Delivery across Morocco · Cash on delivery",
-  "signature": "Artist canvases",
+  "signature": "Painting canvases",
   "menu": {
     "toiles": "Canvases",
     "matieres": "Linen & jute",
@@ -18,34 +18,34 @@
   "origine": "Stretched by hand in Morocco, with Nordic wood and Italian canvas.",
   "caravaggio": "Caravaggio canvas, Italy",
   "accueil": {
-    "titre": "One canvas. Well made. In quantity.",
-    "intro": "Stretched canvases in 23 sizes, from 20 × 20 to 150 × 200 cm, from 35 DH a canvas. Order online, pay on delivery. The more you take, the less each canvas costs.",
-    "description": "Artist canvases, stretched by hand in Morocco: 23 sizes, from 20 × 20 to 150 × 200 cm, from 35 DH. Delivery across Morocco, cash on delivery.",
+    "titre": "Morocco’s canvas specialist",
+    "intro": "Italian canvas, stretched by hand on Nordic pine stretchers in our workshop in Morocco. Three ranges in {nFormats} sizes from {prixMin} DH, plus pure linen and jute. The more you take, the less each canvas costs.",
+    "description": "Morocco’s painting canvas specialist: stretched canvases, Italian canvas stretched by hand. {nFormats} sizes from {prixMin} DH, volume pricing, delivery across Morocco, cash on delivery.",
     "cta": "See the canvases",
     "ctaEcoles": "Schools and studios",
     "staffelTitre": "Volume pricing, all sizes combined",
     "staffelTexte": "The discount counts every canvas of the same range in your basket. Mix sizes: 15 canvases 30 × 40 and 15 canvases 40 × 50 make 30 canvases, so the class price.",
-    "gammesTitre": "Three canvases, the same sizes",
+    "gammesTitre": "Three ranges, the same sizes",
     "gammesTexte": "Choose the canvas, then the size.",
     "matieresTitre": "And for texture: pure linen and jute",
-    "matieresTexte": "Two special canvases, stretched or on the roll. Price on request, reply on WhatsApp the same day.",
+    "matieresTexte": "Two special canvases, stretched or on the roll. The same volume pricing as our ranges.",
     "ecolesTitre": "For schools and studios",
     "ecolesTexte": "Class packs of 30 canvases, mixed sizes, invoice in the name of your institution. You order directly, like everyone else.",
     "livraisonTitre": "Delivered to you, paid on delivery",
     "livraisonPoints": [
-      "Casablanca and Marrakech: we deliver ourselves, 30 DH, free delivery from 600 DH.",
+      "Casablanca and Marrakech: we deliver ourselves, {frais} DH, free delivery from {gratuitDes} DH.",
       "Everywhere else in Morocco by courier.",
       "Pay cash on delivery. No account needed.",
-      "Returns within 7 days if the canvas has not been used."
+      "Returns within {jours} days if the canvas has not been used."
     ]
   },
   "matieres": {
     "titre": "Linen & jute",
-    "intro": "Next to our three ranges in cotton and linen blend, two special canvases: pure linen and jute. The same Nordic pine stretcher, the same hand stretching. Price on request."
+    "intro": "Next to our three ranges in cotton and linen blend, two special canvases: pure linen and jute. The same Nordic pine stretcher, the same hand stretching, the same volume pricing."
   },
   "toiles": {
     "titre": "Stretched canvases",
-    "intro": "Three ranges, the same 23 sizes, the same 20 mm Nordic pine stretcher. Choose the range, then the size.",
+    "intro": "Three ranges, the same {nFormats} sizes, the same 20 mm Nordic pine stretcher. Choose the range, then the size. For texture: pure linen and jute.",
     "filtres": {
       "gamme": "Range",
       "forme": "Shape",
@@ -115,7 +115,7 @@
       "contenu": "What is in the box"
     },
     "contenuCarton": "{n} {gamme} canvases {format} cm, packed in a closed kraft box.",
-    "provisoire": "Range in preparation: the prices on this page are provisional.",
+    "provisoire": "Prices being confirmed: they may still change.",
     "demanderPrix": "Ask for the price",
     "surDemande": "Price on request",
     "demandeTexte": "Choose the size and the number of canvases: the WhatsApp message is ready, you only need to send it. We reply the same day.",
@@ -123,7 +123,7 @@
     "nombre": "Number of canvases",
     "prixProvisoire": "Provisional price",
     "prixProvisoireLong": "Provisional price: the roll price may still change.",
-    "confiance": "Cash on delivery · Returns within 7 days · Same-day reply on WhatsApp",
+    "confiance": "Cash on delivery · Returns within {jours} days · Same-day reply on WhatsApp",
     "ecolesLien": "Ordering for a school? See the class packs →",
     "traverseCourt": "centre crossbar"
   },
@@ -151,7 +151,7 @@
     "supprimer": "Remove",
     "encore": "{n} more {gamme} canvas{s} for the {palier} (−{pct}%)",
     "palierAtteint": "{palier}: −{pct}% on your {n} {gamme} canvases",
-    "livraisonInfo": "Delivery: Casablanca and Marrakech 30 DH, free from 600 DH · elsewhere in Morocco by courier.",
+    "livraisonInfo": "Delivery: Casablanca and Marrakech {frais} DH, free from {gratuitDes} DH · elsewhere in Morocco by courier.",
     "encoreGratuit": "{montant} more for free delivery in Casablanca and Marrakech."
   },
   "commande": {
@@ -191,7 +191,7 @@
     "titre": "Schools and studios",
     "intro": "For art schools, high schools, associations and studios. The same prices for everyone: the more you take, the lower the price per canvas.",
     "points": [
-      "<b>Class pack 30</b>: 30 Essentiel canvases, mixed sizes if you like, at the class price (−20%).",
+      "<b>Class pack 30</b>: 30 Essentiel canvases, mixed sizes if you like, at the class price (−{pct3}%).",
       "<b>Invoice</b> in the name of your institution, with your ICE. Simply tick “I am ordering for an institution”.",
       "<b>Delivery to the school</b> by our own team, in Casablanca and Marrakech.",
       "<b>A question?</b> Write to us on WhatsApp, we reply the same day."
@@ -255,7 +255,7 @@
       "titre": "A custom order for your institution",
       "texte": "A pack with other sizes or quantities, large canvases for a class project or an exhibition, an exact size: tell us what you need and we will reply with a price the same day.",
       "lien": "Custom-size canvases →",
-      "bouton": "Ask for a price on WhatsApp",
+      "bouton": "Ask for the price on WhatsApp",
       "message": "Hello Entrepôt des Arts, I am ordering for an institution and would like a price for: "
     }
   },
@@ -279,7 +279,7 @@
   },
   "aPropos": {
     "titre": "About us",
-    "intro": "We do one thing: stretched canvas. Always the same quality, in 23 sizes, by the piece or by the box. For schools, studios and everyone who paints often.",
+    "intro": "We specialise in painting canvas and that is all we do: Italian Caravaggio canvas, Nordic pine stretchers, stretched by hand in Morocco, every canvas checked. Not sure which canvas to choose? We advise you on WhatsApp.",
     "sections": [
       [
         "The canvas: Caravaggio, Italy",
@@ -287,7 +287,7 @@
       ],
       [
         "The stretcher: Nordic pine",
-        "The stretcher bars are Nordic pine, kiln-dried and straight, so they do not warp. Depth 20 mm, with a crossbar from 100 cm so the canvas stays taut."
+        "The stretcher bars are Nordic pine, kiln-dried and straight, so they barely move. Depth 20 mm. From 100 cm on a side, a crossbar keeps the canvas taut."
       ],
       [
         "The stretching: by hand, in Morocco",
@@ -295,7 +295,7 @@
       ]
     ],
     "texte": [
-      "Our canvases are stretched by hand in our workshop in Morocco, with Nordic wood and Caravaggio canvas from Italy."
+      "Stretched by hand in Morocco, with Nordic wood and Italian canvas."
     ]
   },
   "contact": {
@@ -315,11 +315,11 @@
     },
     {
       "q": "How much is delivery?",
-      "r": "Casablanca and Marrakech: 30 DH, free delivery from 600 DH. Elsewhere in Morocco: by courier, see the Delivery page."
+      "r": "Casablanca and Marrakech: {frais} DH, free delivery from {gratuitDes} DH. Elsewhere in Morocco: by courier, see the Delivery page."
     },
     {
       "q": "How does volume pricing work?",
-      "r": "We count every canvas of the same range in the basket, all sizes combined. From 3 canvases: −7%. From 10: −15%. From 30: −20%."
+      "r": "We count every canvas of the same range in the basket, all sizes combined. From {min1} canvases: −{pct1}%. From {min2}: −{pct2}%. From {min3}: −{pct3}%."
     },
     {
       "q": "Can I mix sizes?",
@@ -335,7 +335,7 @@
     },
     {
       "q": "Can I return a canvas?",
-      "r": "Yes, within 7 days, if it has not been used and is in its packaging."
+      "r": "Yes, within {jours} days, if it has not been used and is in its packaging."
     },
     {
       "q": "Do you invoice schools?",
@@ -343,7 +343,7 @@
     }
   ],
   "pied": {
-    "texte": "Stretched canvases, made by hand in Morocco.",
+    "texte": "Morocco’s canvas specialist. Painting canvases stretched by hand.",
     "liens": "Information",
     "aide": "Help",
     "cgv": "Terms and conditions of sale",
@@ -479,7 +479,7 @@
     "filAriane": "Breadcrumb",
     "accueil": "Home",
     "niveau": "level {n} of 3",
-    "titreAccueil": "Artist canvases, delivered across Morocco",
+    "titreAccueil": "Painting canvases · Morocco’s canvas specialist",
     "populaires": "The most popular sizes",
     "tousFormats": "All {n} sizes",
     "altAtelier": "Pine stretchers in the workshop",

@@ -1,5 +1,5 @@
 {
-  "_uitleg": "De productlijnen. type 'gamme' = de reeks Essentiel / Atelier / Maître (menu Toiles, 1 tot 3 stippen); type 'matiere' = een materiaal met een eigen pagina onder Matières (Lin pur, Jute). Prijzen: 'prix' per maat (bijv. {\"40x50\": 75}) gaat voor; anders prijs van formats.json × facteurPrix, afgerond op hele dirhams. surDemande: true = geen prijs op de site, de knop 'Demander le prix' opent WhatsApp. provisoire: true = tijdelijke gegevens (melding op de site, niet in de catalogusfeed). rouleau.prixRouleau = prijs per hele rol (alleen per rol verkocht); null = op aanvraag (dan ook per meter mogelijk). 'en' = Engelse teksten voor /en/ (vervangen alleen die velden).",
+  "_uitleg": "De productlijnen. type 'gamme' = de reeks Essentiel / Atelier / Maître (menu Toiles, 1 tot 3 stippen); type 'matiere' = een materiaal met een eigen pagina onder Matières (Lin pur, Jute). Prijzen: 'prix' per maat (bijv. {\"40x50\": 75}) gaat voor; anders prijs van formats.json × facteurPrix, afgerond op hele dirhams. surDemande: true = geen prijs op de site, de knop 'Demander le prix' opent WhatsApp. formats: 'tous' of een lijst van maten (andere maten = sur mesure). provisoire: true = tijdelijke gegevens (melding op de site, niet in de catalogusfeed). rouleau.prixRouleau = prijs per hele rol (alleen per rol verkocht); null = op aanvraag (dan ook per meter mogelijk). 'en' = Engelse teksten voor /en/ (vervangen alleen die velden).",
   "lignes": [
     {
       "id": "essentiel",
@@ -27,7 +27,7 @@
         "longueurRouleauM": 10,
         "prixRouleau": 2190,
         "provisoire": true,
-        "_provisoire": "Prijs per rol van 10 m. 2 190 DH komt van de eerdere site; K bevestigt de echte verkoopprijs van de 531-rol."
+        "_provisoire": "K controleert de rolprijs nog."
       },
       "niveau": 1,
       "en": {
@@ -55,18 +55,40 @@
       "etiquette": "Toile coton lourde",
       "couleur": "#A8792A",
       "formats": "tous",
-      "facteurPrix": 1.25,
-      "prix": {},
+      "prix": {
+        "20x20": 40,
+        "24x30": 45,
+        "30x30": 50,
+        "30x40": 60,
+        "40x40": 65,
+        "40x50": 80,
+        "50x50": 90,
+        "50x60": 105,
+        "50x70": 115,
+        "60x80": 145,
+        "70x80": 170,
+        "70x90": 185,
+        "80x80": 180,
+        "80x90": 200,
+        "50x100": 155,
+        "70x100": 205,
+        "80x100": 230,
+        "90x100": 245,
+        "100x100": 255,
+        "100x130": 355,
+        "100x150": 405,
+        "120x160": 505,
+        "150x200": 775
+      },
       "packClasse": false,
       "surChassis": true,
       "provisoire": true,
-      "_provisoire": "OPEN punt 2: prijzen zijn Essentiel × 1,25 als placeholder.",
       "rouleau": {
         "largeurM": 2.1,
         "longueurRouleauM": 10,
         "prixRouleau": 2750,
         "provisoire": true,
-        "_provisoire": "VOORSTEL: 531-rolprijs × 1,25 (zelfde verhouding als de doeken), afgerond. K beslist."
+        "_provisoire": "K controleert de rolprijs nog."
       },
       "niveau": 2,
       "en": {
@@ -76,7 +98,8 @@
         "composition": "75% cotton, 25% polyester",
         "apprêt": "Universal primer, 2 coats (oil and acrylic)",
         "grain": "Medium texture"
-      }
+      },
+      "_provisoire": "Prijzen uit prijzen.json (3 dec); K controleert ze nog. Daarna provisoire: false."
     },
     {
       "id": "maitre",
@@ -84,7 +107,7 @@
       "type": "gamme",
       "nom": "Maître",
       "article": "516",
-      "accroche": "Lin mêlé, double apprêt, une vraie structure. Pour le portrait, l’huile et les pièces qui doivent durer.",
+      "accroche": "Lin mêlé, double apprêt, un grain marqué. Pour le portrait, l’huile et les pièces qui doivent durer.",
       "pourQui": "Professionnels, portrait et huile",
       "toile": "Lin mêlé",
       "composition": "40 % lin, 60 % coton",
@@ -94,12 +117,34 @@
       "etiquette": "Lin mêlé, double apprêt",
       "couleur": "#6F7F5E",
       "formats": "tous",
-      "facteurPrix": 2,
-      "prix": {},
+      "prix": {
+        "20x20": 45,
+        "24x30": 55,
+        "30x30": 65,
+        "30x40": 70,
+        "40x40": 80,
+        "40x50": 100,
+        "50x50": 115,
+        "50x60": 130,
+        "50x70": 150,
+        "60x80": 190,
+        "70x80": 220,
+        "70x90": 245,
+        "80x80": 235,
+        "80x90": 265,
+        "50x100": 200,
+        "70x100": 265,
+        "80x100": 295,
+        "90x100": 320,
+        "100x100": 345,
+        "100x130": 460,
+        "100x150": 525,
+        "120x160": 660,
+        "150x200": 1005
+      },
       "packClasse": false,
       "surChassis": true,
       "provisoire": true,
-      "_provisoire": "OPEN punt 1 en 2: prijzen zijn Essentiel × 2 als placeholder.",
       "rouleau": {
         "largeurM": 2.1,
         "longueurRouleauM": 10,
@@ -107,13 +152,14 @@
       },
       "niveau": 3,
       "en": {
-        "accroche": "Linen blend, double primed, a real structure. For portraits, oil and pieces that must last.",
+        "accroche": "Linen blend, double primed, a pronounced texture. For portraits, oil and pieces that must last.",
         "pourQui": "Professionals, portrait and oil",
         "toile": "Linen blend",
         "composition": "40% linen, 60% cotton",
         "apprêt": "Double universal primer (oil and acrylic)",
         "grain": "Pronounced structure"
-      }
+      },
+      "_provisoire": "Prijzen uit prijzen.json (3 dec); K controleert ze nog. Daarna provisoire: false."
     },
     {
       "id": "lin-pur",
@@ -131,12 +177,23 @@
       "etiquette": "Lin pur, double apprêt",
       "couleur": "#8C826C",
       "_couleur": "Kleur uit de huisstijl (3 dec, vijf-etiketten-overzicht).",
-      "formats": "tous",
-      "surDemande": true,
+      "formats": [
+        "20x20",
+        "24x30",
+        "30x30",
+        "30x40",
+        "40x40",
+        "40x50",
+        "50x50",
+        "50x70",
+        "60x80",
+        "70x100",
+        "80x100",
+        "100x100"
+      ],
       "packClasse": false,
       "surChassis": true,
       "provisoire": true,
-      "_provisoire": "OPEN punt 4: welke maten op spieraam en welke prijs. Tot dan 'Demander le prix' via WhatsApp.",
       "rouleau": {
         "largeurM": 2.1,
         "longueurRouleauM": 10,
@@ -151,7 +208,22 @@
         "composition": "100% linen",
         "apprêt": "Double universal primer (oil and acrylic)",
         "grain": "Medium, even texture"
-      }
+      },
+      "prix": {
+        "20x20": 55,
+        "24x30": 70,
+        "30x30": 80,
+        "30x40": 95,
+        "40x40": 110,
+        "40x50": 135,
+        "50x50": 155,
+        "50x70": 200,
+        "60x80": 260,
+        "70x100": 365,
+        "80x100": 405,
+        "100x100": 475
+      },
+      "_provisoire": "Prijzen uit prijzen.json (3 dec); K controleert ze nog. Daarna provisoire: false."
     },
     {
       "id": "jute",
@@ -170,12 +242,21 @@
       "etiquette": "Jute, double apprêt",
       "couleur": "#6B5A48",
       "_couleur": "Kleur uit de huisstijl (3 dec, vijf-etiketten-overzicht).",
-      "formats": "tous",
-      "surDemande": true,
+      "formats": [
+        "30x30",
+        "30x40",
+        "40x40",
+        "40x50",
+        "50x50",
+        "50x70",
+        "60x80",
+        "70x100",
+        "100x100",
+        "100x150"
+      ],
       "packClasse": false,
       "surChassis": true,
       "provisoire": true,
-      "_provisoire": "OPEN punt 4: welke maten op spieraam en welke prijs. Tot dan 'Demander le prix' via WhatsApp.",
       "rouleau": {
         "largeurM": 2.1,
         "longueurRouleauM": 10,
@@ -189,8 +270,22 @@
         "composition": "100% jute",
         "apprêt": "Double universal primer (oil and acrylic)",
         "grain": "Coarse texture"
-      }
+      },
+      "prix": {
+        "30x30": 55,
+        "30x40": 65,
+        "40x40": 70,
+        "40x50": 90,
+        "50x50": 100,
+        "50x70": 130,
+        "60x80": 165,
+        "70x100": 230,
+        "100x100": 290,
+        "100x150": 450
+      },
+      "_provisoire": "Prijzen uit prijzen.json (3 dec); K controleert ze nog. Daarna provisoire: false."
     }
   ],
-  "_kleuren": "couleur = lijnkleur voor de band op etiket en zijkant (huisstijl 3 dec: Essentiel terracotta, Atelier oker, Maître salie, Lin pur greige, Jute bruin). niveau = aantal stippen (alleen de reeks). Nooit als knop- of merkkleur."
+  "_kleuren": "couleur = lijnkleur voor de band op etiket en zijkant (huisstijl 3 dec: Essentiel terracotta, Atelier oker, Maître salie, Lin pur greige, Jute bruin). niveau = aantal stippen (alleen de reeks). Nooit als knop- of merkkleur.",
+  "_prijzen": "Prijzen vastgelegd 3 dec (prijsbeslissing gedelegeerd door K), bron: Drive-sheet 'prijzen' / project-files prijzen/prijzen.json. Staffel geldt voor alle lijnen op spieraam, niet voor rollen."
 }

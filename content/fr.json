@@ -3,7 +3,7 @@
   "langue": "fr",
   "direction": "ltr",
   "barreHaut": "Livraison partout au Maroc · Paiement à la livraison",
-  "signature": "Toiles d’artiste",
+  "signature": "Toiles à peindre",
   "menu": {
     "toiles": "Toiles",
     "matieres": "Matières",
@@ -16,34 +16,34 @@
   "origine": "Montées à la main au Maroc, avec du bois nordique et des toiles italiennes.",
   "caravaggio": "Toiles Caravaggio, Italie",
   "accueil": {
-    "titre": "Une toile. Bien faite. En quantité.",
-    "intro": "Toiles sur châssis en 23 formats, de 20 × 20 à 150 × 200 cm, dès 35 DH la toile. Commandez en ligne, payez à la livraison. Plus vous en prenez, moins chaque toile vous coûte.",
-    "description": "Toiles d’artiste sur châssis, montées à la main au Maroc : 23 formats, de 20 × 20 à 150 × 200 cm, dès 35 DH. Livraison partout au Maroc, paiement à la livraison.",
+    "titre": "Le spécialiste de la toile au Maroc",
+    "intro": "Toile italienne, tendue à la main sur châssis en pin nordique dans notre atelier au Maroc. Trois gammes en {nFormats} formats dès {prixMin} DH, plus le lin pur et le jute. Plus vous en prenez, moins chaque toile vous coûte.",
+    "description": "Spécialiste de la toile à peindre au Maroc : toiles sur châssis, toile italienne tendue à la main. {nFormats} formats dès {prixMin} DH, prix dégressif, livraison partout au Maroc, paiement à la livraison.",
     "cta": "Voir les toiles",
     "ctaEcoles": "Écoles et ateliers",
     "staffelTitre": "Prix dégressif, tous formats confondus",
     "staffelTexte": "La remise porte sur toutes les toiles d’une même gamme dans votre panier. Mélangez les formats : 15 toiles 30 × 40 et 15 toiles 40 × 50 font 30 toiles, donc le prix classe.",
-    "gammesTitre": "Trois toiles, les mêmes formats",
+    "gammesTitre": "Trois gammes, les mêmes formats",
     "gammesTexte": "Choisissez la toile, puis le format.",
-    "matieresTitre": "Et pour les matières : lin pur et jute",
-    "matieresTexte": "Deux toiles à part, sur châssis ou en rouleau. Prix sur demande, réponse sur WhatsApp dans la journée.",
+    "matieresTitre": "Et pour la matière : lin pur et jute",
+    "matieresTexte": "Deux toiles à part, sur châssis ou en rouleau. Le même prix dégressif que nos gammes.",
     "ecolesTitre": "Pour les écoles et les ateliers",
     "ecolesTexte": "Packs classe de 30 toiles, formats mélangés, facture au nom de l’établissement. Vous commandez directement, comme tout le monde.",
     "livraisonTitre": "Livrée chez vous, payée à la livraison",
     "livraisonPoints": [
-      "Casablanca et Marrakech : nous livrons nous-mêmes, 30 DH, livraison gratuite dès 600 DH.",
+      "Casablanca et Marrakech : nous livrons nous-mêmes, {frais} DH, livraison gratuite dès {gratuitDes} DH.",
       "Partout ailleurs au Maroc par transporteur.",
       "Paiement en espèces à la livraison. Pas de compte à créer.",
-      "Retour sous 7 jours si la toile n’a pas servi."
+      "Retour sous {jours} jours si la toile n’a pas servi."
     ]
   },
   "matieres": {
     "titre": "Matières",
-    "intro": "À côté de nos trois gammes en coton et lin mêlé, deux matières à part : le lin pur et le jute. Même châssis en pin nordique, même montage à la main. Prix sur demande."
+    "intro": "À côté de nos trois gammes en coton et lin mêlé, deux matières à part : le lin pur et le jute. Même châssis en pin nordique, même montage à la main, même prix dégressif."
   },
   "toiles": {
     "titre": "Toiles sur châssis",
-    "intro": "Trois gammes, les mêmes 23 formats, le même châssis en pin nordique de 20 mm. Choisissez la gamme, puis le format.",
+    "intro": "Trois gammes, les mêmes {nFormats} formats, le même châssis en pin nordique de 20 mm de profondeur. Choisissez la gamme, puis le format. Pour la matière : lin pur et jute.",
     "filtres": {
       "gamme": "Gamme",
       "forme": "Forme",
@@ -113,7 +113,7 @@
       "contenu": "Ce que contient le carton"
     },
     "contenuCarton": "{n} toiles {gamme} {format} cm, emballées dans un carton kraft fermé.",
-    "provisoire": "Gamme en préparation : les prix de cette page sont provisoires.",
+    "provisoire": "Prix en cours de validation : ils peuvent encore changer.",
     "demanderPrix": "Demander le prix",
     "surDemande": "Prix sur demande",
     "demandeTexte": "Choisissez le format et le nombre de toiles : le message WhatsApp est prêt, vous n’avez plus qu’à l’envoyer. Nous répondons dans la journée.",
@@ -121,13 +121,13 @@
     "nombre": "Nombre de toiles",
     "prixProvisoire": "Prix provisoire",
     "prixProvisoireLong": "Prix provisoire : le prix du rouleau peut encore changer.",
-    "confiance": "Paiement à la livraison · Retour sous 7 jours · Réponse sur WhatsApp dans la journée",
+    "confiance": "Paiement à la livraison · Retour sous {jours} jours · Réponse sur WhatsApp dans la journée",
     "ecolesLien": "Vous commandez pour une école ? Voir les packs classe →",
     "traverseCourt": "traverse centrale"
   },
   "rouleaux": {
     "titre": "Toile en rouleau",
-    "intro": "Cinq toiles Caravaggio en rouleau de 2,10 m de large, pour tendre vous-même. Essentiel et Atelier se vendent au rouleau entier de 10 m. Maître, lin pur et jute : prix sur demande, aussi au mètre.",
+    "intro": "Cinq toiles Caravaggio en rouleau de 2,10 m de large, à tendre vous-même. Essentiel et Atelier se vendent au rouleau entier de 10 m. Maître, Lin pur et Jute : prix sur demande, également au mètre.",
     "demandeTexte": "Indiquez le nombre de mètres : le message WhatsApp est prêt, vous n’avez plus qu’à l’envoyer. Nous livrons aussi au mètre, à partir de 1 m. Réponse dans la journée.",
     "metres": "Mètres",
     "rouleaux": "Nombre de rouleaux",
@@ -149,7 +149,7 @@
     "supprimer": "Retirer",
     "encore": "Encore {n} toile{s} {gamme} pour le {palier} (−{pct} %)",
     "palierAtteint": "{palier} : −{pct} % sur vos {n} toiles {gamme}",
-    "livraisonInfo": "Livraison : Casablanca et Marrakech 30 DH, gratuite dès 600 DH · ailleurs au Maroc par transporteur.",
+    "livraisonInfo": "Livraison : Casablanca et Marrakech {frais} DH, gratuite dès {gratuitDes} DH · ailleurs au Maroc par transporteur.",
     "encoreGratuit": "Encore {montant} pour la livraison gratuite à Casablanca et Marrakech."
   },
   "commande": {
@@ -189,7 +189,7 @@
     "titre": "Écoles et ateliers",
     "intro": "Pour les écoles d’art, les lycées, les associations et les ateliers. Les mêmes prix pour tous : plus vous en prenez, plus le prix par toile baisse.",
     "points": [
-      "<b>Pack classe 30</b> : 30 toiles Essentiel, formats mélangés si vous voulez, au prix classe (−20 %).",
+      "<b>Pack classe 30</b> : 30 toiles Essentiel, formats mélangés si vous voulez, au prix classe (−{pct3} %).",
       "<b>Facture</b> au nom de l’établissement, avec votre ICE. Cochez simplement « Je commande pour un établissement ».",
       "<b>Livraison à l’école</b> par nos soins, à Casablanca et à Marrakech.",
       "<b>Une question ?</b> Écrivez-nous sur WhatsApp, nous répondons dans la journée."
@@ -251,9 +251,9 @@
     "whatsapp": "Bonjour Entrepôt des Arts, je souhaite commander pour un établissement.",
     "surMesure": {
       "titre": "Une commande sur mesure pour votre établissement",
-      "texte": "Un pack avec d’autres formats ou d’autres quantités, des grandes toiles pour un projet de classe ou une exposition, une dimension précise : dites-nous ce qu’il vous faut, nous vous répondons avec un prix dans la journée.",
+      "texte": "Un pack avec d’autres formats ou d’autres quantités, de grandes toiles pour un projet de classe ou une exposition, une dimension précise : dites-nous ce qu’il vous faut, nous vous répondons avec un prix dans la journée.",
       "lien": "Toiles sur mesure →",
-      "bouton": "Demander un prix sur WhatsApp",
+      "bouton": "Demander le prix sur WhatsApp",
       "message": "Bonjour Entrepôt des Arts, je commande pour un établissement et je voudrais un prix pour : "
     }
   },
@@ -277,15 +277,15 @@
   },
   "aPropos": {
     "titre": "À propos",
-    "intro": "Nous faisons une seule chose : la toile sur châssis. Toujours la même qualité, en 23 formats, à l’unité ou au carton. Pour les écoles, les ateliers et tous ceux qui peignent souvent.",
+    "intro": "Nous sommes spécialistes de la toile à peindre et nous ne faisons que cela : toile italienne Caravaggio, châssis en pin nordique, montage à la main au Maroc, chaque toile contrôlée. Vous hésitez entre deux toiles ? Nous vous conseillons sur WhatsApp.",
     "sections": [
       [
         "La toile : Caravaggio, Italie",
-        "Nos toiles viennent de Caravaggio, en Italie : coton, lin mêlé, lin pur et jute. Elles sont tissées et apprêtées en Italie, prêtes à peindre à l’huile comme à l’acrylique. Chaque gamme correspond à un article précis : Essentiel n° 531, Atelier n° 501, Maître n° 516, lin pur n° 510, jute n° 508."
+        "Nos toiles viennent de Caravaggio, en Italie : coton, lin mêlé, lin pur et jute. Elles sont tissées et apprêtées en Italie, prêtes à peindre à l’huile comme à l’acrylique. Chaque toile correspond à une référence précise : Essentiel n° 531, Atelier n° 501, Maître n° 516, Lin pur n° 510, Jute n° 508."
       ],
       [
         "Le châssis : pin nordique",
-        "Le bois des châssis est un pin nordique, séché et droit, qui ne travaille pas. Profondeur 20 mm, traverse à partir de 100 cm pour que la toile reste bien tendue."
+        "Le bois des châssis est un pin nordique, séché et droit, qui travaille peu. Profondeur 20 mm. Dès 100 cm de côté, une traverse garde la toile bien tendue."
       ],
       [
         "Le montage : à la main, au Maroc",
@@ -293,7 +293,7 @@
       ]
     ],
     "texte": [
-      "Nos toiles sont montées à la main dans notre atelier au Maroc, avec du bois nordique et des toiles Caravaggio d’Italie."
+      "Montées à la main au Maroc, avec du bois nordique et des toiles italiennes."
     ]
   },
   "contact": {
@@ -313,11 +313,11 @@
     },
     {
       "q": "Combien coûte la livraison ?",
-      "r": "Casablanca et Marrakech : 30 DH, livraison gratuite dès 600 DH. Ailleurs au Maroc : par transporteur, voir la page Livraison."
+      "r": "Casablanca et Marrakech : {frais} DH, livraison gratuite dès {gratuitDes} DH. Ailleurs au Maroc : par transporteur, voir la page Livraison."
     },
     {
       "q": "Comment fonctionne le prix dégressif ?",
-      "r": "On compte toutes les toiles d’une même gamme dans le panier, tous formats confondus. Dès 3 toiles : −7 %. Dès 10 : −15 %. Dès 30 : −20 %."
+      "r": "On compte toutes les toiles d’une même gamme dans le panier, tous formats confondus. Dès {min1} toiles : −{pct1} %. Dès {min2} : −{pct2} %. Dès {min3} : −{pct3} %."
     },
     {
       "q": "Je peux mélanger les formats ?",
@@ -333,7 +333,7 @@
     },
     {
       "q": "Je peux retourner une toile ?",
-      "r": "Oui, sous 7 jours, si elle n’a pas servi et est dans son emballage."
+      "r": "Oui, sous {jours} jours, si elle n’a pas servi et est dans son emballage."
     },
     {
       "q": "Vous faites des factures pour les écoles ?",
@@ -341,7 +341,7 @@
     }
   ],
   "pied": {
-    "texte": "Toiles sur châssis montées à la main au Maroc.",
+    "texte": "Le spécialiste de la toile au Maroc. Toiles à peindre montées à la main.",
     "liens": "Informations",
     "aide": "Aide",
     "cgv": "Conditions générales de vente",
@@ -478,7 +478,7 @@
     "filAriane": "Fil d’Ariane",
     "accueil": "Accueil",
     "niveau": "niveau {n} sur 3",
-    "titreAccueil": "Toiles d’artiste, livrées partout au Maroc",
+    "titreAccueil": "Toiles à peindre · Le spécialiste de la toile au Maroc",
     "populaires": "Les formats les plus demandés",
     "tousFormats": "Les {n} formats",
     "altAtelier": "Châssis en pin dans l’atelier",
