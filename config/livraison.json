@@ -26,13 +26,13 @@
         "Agadir"
       ],
       "mode": "Ameex, au prix coûtant",
-      "delai": "2 à 4 jours",
+      "delai": "2 à 4 jours ouvrés",
       "frais": 35,
       "gratuitDes": null,
-      "provisoire": true,
+      "provisoire": false,
       "en": {
         "mode": "Ameex courier, at cost",
-        "delai": "2 to 4 days"
+        "delai": "2 to 4 working days"
       }
     },
     {
@@ -48,26 +48,26 @@
         "Taza"
       ],
       "mode": "Ameex, au prix coûtant",
-      "delai": "2 à 4 jours",
+      "delai": "2 à 4 jours ouvrés",
       "frais": 40,
       "gratuitDes": null,
-      "provisoire": true,
+      "provisoire": false,
       "en": {
         "mode": "Ameex courier, at cost",
-        "delai": "2 to 4 days"
+        "delai": "2 to 4 working days"
       }
     },
     {
       "id": "ameex-45",
       "villes": "autres",
       "mode": "Ameex, au prix coûtant",
-      "delai": "2 à 5 jours",
+      "delai": "2 à 5 jours ouvrés",
       "frais": 45,
       "gratuitDes": null,
-      "provisoire": true,
+      "provisoire": false,
       "en": {
         "mode": "Ameex courier, at cost",
-        "delai": "2 to 5 days"
+        "delai": "2 to 5 working days"
       }
     }
   ],
@@ -148,7 +148,7 @@
   "poids": {
     "_uitleg": "Ameex rekent een toeslag boven 5 kg (bedrag niet gepubliceerd). Geldt alleen buiten de eigen zone, voor rollen en doeken met een zijde vanaf coteCm. Blokkeert de bestelling niet.",
     "coteCm": 100,
-    "note": "Grand format ou rouleau : un supplément de poids du transporteur peut s’ajouter, au prix coûtant. Nous vous le confirmons avant l’envoi.",
+    "note": "Grand format ou rouleau : un supplément de poids du transporteur peut s’ajouter, au prix coûtant. Nous vous le confirmons avant l’envoi.",
     "en": {
       "note": "Large size or roll: a courier weight surcharge may apply, at cost. We confirm it with you before dispatch."
     }

@@ -64,7 +64,7 @@ const fiche = (L) => [
   [t.produit.champs.apprêt, L['apprêt']],
 ];
 
-const points = L => `<span class="pts" aria-label="${esc(remplir(U.niveau, { n: L.niveau }))}" style="--c:${L.couleur}">${[1, 2, 3].map(i => `<i class="${i <= L.niveau ? 'on' : ''}"></i>`).join('')}</span>`;
+const points = L => `<span class="pts" role="img" aria-label="${esc(remplir(U.niveau, { n: L.niveau }))}" style="--c:${L.couleur}">${[1, 2, 3].map(i => `<i class="${i <= L.niveau ? 'on' : ''}"></i>`).join('')}</span>`;
 const carav = (classe = '') => `<span class="caravaggio ${classe}">${site.caravaggio?.logo ? `<img src="${asset(site.caravaggio.logo)}" alt="Caravaggio" height="44" width="44">` : ''}<span>${esc(t.caravaggio)}</span></span>`;
 // Echte productfoto's (assets/img/produits/<naam>.jpg) gaan voor; zonder foto blijft de tekening.
 const photo = (nom, alt, sinon, lazy = true) => existsSync(join(RACINE, `assets/img/produits/${nom}.jpg`))
@@ -331,6 +331,7 @@ for (const r of rouleaux) {
   const aussi = `<p class="aussi"><a href="${lien(lienLigne)}">${esc(remplir(U.surChassisLien, { gamme: L.nom }))}</a></p>`;
   if (r.surDemande) {
     ajouter(r.url, {
+    classe: 'page-produit',
       titre: remplir(U.toileEnRouleau, { gamme: L.nom }), description: remplir(U.metaRouleauDemande, { accroche: L.accroche, l: dec(r.largeur) }),
       corps: `<div class="wrap">${fil([[t.rouleaux.titre, '/rouleaux/'], [L.nom]])}
 <div class="produit"><div class="galerie"><div class="scene">${visuelRol(L, false)}</div></div>
@@ -343,6 +344,7 @@ ${aussi}${specsRol}
     continue;
   }
   ajouter(r.url, {
+    classe: 'page-produit',
     titre: remplir(U.toileEnRouleau, { gamme: L.nom }), description: remplir(U.metaRouleau, { accroche: L.accroche, m: r.longueur, l: dec(r.largeur) }),
     corps: `<div class="wrap" data-rouleau="${r.sku}">${fil([[t.rouleaux.titre, '/rouleaux/'], [L.nom]])}
 <div class="produit"><div class="galerie"><div class="scene">${visuelRol(L, false)}</div></div>
@@ -464,7 +466,7 @@ const donnees = {
   lignes: Object.fromEntries(lignes.map(l => [l.id, { nom: l.nom, couleur: l.couleur, provisoire: !!l.provisoire }])),
   produits: Object.fromEntries([...toiles, ...rouleaux].map(p => [p.sku, p])),
   langue: LANGUE, prefixe: PREFIXE,
-  t: { panier: t.panier, commande: t.commande, merci: t.merci, whatsapp: t.whatsapp, produit: { ajoute: t.produit.ajoute, parPiece: t.produit.parPiece, confiance: t.produit.confiance, economie: t.produit.economie }, rouleaux: t.rouleaux, menu: t.menu, ui: U.app },
+  t: { panier: t.panier, commande: t.commande, merci: t.merci, whatsapp: t.whatsapp, produit: { ajoute: t.produit.ajoute, parPiece: t.produit.parPiece, confiance: t.produit.confiance, economie: t.produit.economie, ouWhatsapp: t.produit.ouWhatsapp }, rouleaux: t.rouleaux, menu: t.menu, ui: U.app },
 };
 mkdirSync(join(SORTIE, 'assets'), { recursive: true });
 writeFileSync(join(SORTIE, FICHIER_DONNEES.slice(1)), `/* Gegenereerd door tools/build.mjs uit config/ en content/. Niet met de hand aanpassen. */\nwindow.EDA=${JSON.stringify(donnees)};\n`);

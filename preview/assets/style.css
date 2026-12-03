@@ -370,3 +370,10 @@ body.merci .wa-flottant{display:none}
 .lp-qte .stepper input{flex:none}
 [data-merci]{padding-top:24px}
 .lp-qte .stepper.petit{height:auto;overflow:hidden}.lp-qte .stepper.petit button,.lp-qte .stepper.petit input{height:44px}
+
+/* ronde 5b */
+body.page-produit .wa-flottant,body.panier .wa-flottant,body.commande .wa-flottant,body.merci .wa-flottant{display:none}
+summary{list-style:none;gap:12px}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;font:400 22px/1 var(--f-texte);color:var(--bleu)}
+details[open]>summary::after{content:"−"}
+@media(max-width:760px){.page-produit .galerie .scene{max-width:62%;margin:0 auto}.hero-img{max-width:210px}}

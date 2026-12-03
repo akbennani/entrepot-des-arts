@@ -147,19 +147,21 @@
     "sousTotal": "Sous-total",
     "remises": "Remises",
     "livraison": "Livraison",
-    "livraisonCalculee": "selon la ville choisie",
+    "livraisonCalculee": "selon la ville",
     "total": "Total",
     "commander": "Commander en ligne",
     "whatsapp": "Commander sur WhatsApp",
     "supprimer": "Retirer",
     "encore": "Encore {n} toile{s} {gamme} pour le {palier} (−{pct} %)",
     "palierAtteint": "{palier} : −{pct} % sur vos {n} toiles {gamme}",
-    "livraisonInfo": "Livraison : Casablanca et Marrakech {frais} DH, gratuite dès {gratuitDes} DH · ailleurs au Maroc {fraisMin} à {fraisMax} DH, au prix coûtant.",
+    "livraisonInfo": "Livraison : Casablanca et Marrakech {frais} DH, gratuite dès {gratuitDes} DH · ailleurs au Maroc de {fraisMin} à {fraisMax} DH, au prix coûtant.",
     "encoreGratuit": "Encore {montant} pour la livraison gratuite à Casablanca et Marrakech.",
     "memePrix": "WhatsApp ou en ligne : même prix, paiement à la livraison.",
     "ville": "Ville de livraison",
     "resume": "{n} article{s} · Total {total}",
-    "versBoutons": "Commander"
+    "versBoutons": "Commander",
+    "totalHors": "Total hors livraison",
+    "resumeHors": "{n} article{s} · {total} hors livraison"
   },
   "commande": {
     "titre": "Commande",
@@ -186,13 +188,13 @@
     "requis": "Merci de remplir ce champ.",
     "telInvalide": "Numéro invalide. Exemples : 06 12 34 56 78 ou +33 6 12 34 56 78.",
     "cgvRequis": "Merci d’accepter les conditions générales.",
-    "iceAide": "15 chiffres, il figure sur vos factures.",
+    "iceAide": "Numéro à 15 chiffres, indiqué sur vos factures.",
     "iceInvalide": "L’ICE compte 15 chiffres.",
     "paiementMessage": "à la livraison (espèces)"
   },
   "merci": {
-    "titre": "Merci !",
-    "texte": "Votre commande <b>{numero}</b> est bien reçue. Envoyez aussi le message WhatsApp : nous la confirmons plus vite, avant l’envoi.",
+    "titre": "Merci, c’est noté.",
+    "texte": "Nous avons bien reçu votre commande <b>{numero}</b>. Envoyez aussi le message WhatsApp : nous pourrons la confirmer plus vite, avant l’envoi.",
     "texteWhatsapp": "Votre commande <b>{numero}</b> est prête dans WhatsApp. Appuyez sur Envoyer pour la confirmer. WhatsApp ne s’est pas ouvert ? Utilisez le bouton ci-dessous.",
     "suivre": "Suivre sur WhatsApp",
     "retour": "Retour à l’accueil",
@@ -205,7 +207,7 @@
     "intro": "Pour les écoles d’art, les lycées, les associations et les ateliers. Les mêmes prix pour tous : plus vous en prenez, plus le prix par toile baisse.",
     "points": [
       "<b>Pack classe 30</b> : 30 toiles Essentiel, formats mélangés si vous voulez, au prix classe (−{pct3} %).",
-      "<b>Facture</b> au nom de l’établissement, avec votre ICE si vous en avez un. Cochez simplement « J’ai besoin d’une facture ».",
+      "<b>Facture</b> au nom de l’établissement, avec votre ICE si vous en avez un. Cochez simplement « J’ai besoin d’une facture au nom d’un établissement » à la commande.",
       "<b>Livraison à l’école</b> par nos soins à Casablanca et à Marrakech ; ailleurs au Maroc par Ameex, au prix coûtant ({fraisMin} à {fraisMax} DH).",
       "<b>Une question ?</b> Écrivez-nous sur WhatsApp, nous répondons dans la journée."
     ],
@@ -285,7 +287,7 @@
   },
   "livraisonPage": {
     "titre": "Livraison et paiement",
-    "intro": "Nous livrons partout au Maroc. Hors Casablanca et Marrakech, la livraison est facturée au prix coûtant : nous ne gagnons rien dessus. Vous payez à la livraison, en espèces.",
+    "intro": "Nous livrons partout au Maroc. Hors Casablanca et Marrakech, la livraison est facturée au prix coûtant, sans marge. Vous payez à la livraison, en espèces.",
     "paiementTitre": "Paiement",
     "paiementTexte": "Paiement à la livraison, en espèces. Avant l’envoi, nous vous appelons ou vous écrivons sur WhatsApp pour confirmer la commande.",
     "retourTitre": "Retour",
@@ -329,7 +331,7 @@
     },
     {
       "q": "Combien coûte la livraison ?",
-      "r": "Casablanca et Marrakech : {frais} DH, livraison gratuite dès {gratuitDes} DH. Ailleurs au Maroc : par Ameex, au prix coûtant, de {fraisMin} à {fraisMax} DH selon la ville. Nous ne gagnons rien sur la livraison."
+      "r": "Casablanca et Marrakech : {frais} DH, livraison gratuite dès {gratuitDes} DH. Ailleurs au Maroc : par Ameex, au prix coûtant, de {fraisMin} à {fraisMax} DH selon la ville. Nous ne prenons aucune marge sur la livraison."
     },
     {
       "q": "Comment fonctionne le prix dégressif ?",
@@ -384,7 +386,7 @@
     "cgv": [
       [
         "1. Le vendeur",
-        "Le site entrepotdesarts.ma est exploité par **{raisonSociale}**, {formeJuridique} au capital de {capital} DH, {statut}.\nSiège : {adresse}.\nRC : {rc} · ICE : {ice} · IF : {if} · Patente : {patente}.\nContact : {email} · {telephone} (téléphone et WhatsApp), du lundi au vendredi de 9 h à 18 h, le samedi de 9 h à 13 h."
+        "Le site entrepotdesarts.ma est exploité par **{raisonSociale}**, {formeJuridique} au capital de {capital} DH, {statut}.\nSiège : {adresse}.\nRC : {rc} · ICE : {ice} · IF : {if} · Patente : {patente}.\nContact : {email} · {telephone} (téléphone et WhatsApp), du lundi au vendredi de 9 h à 18 h, le samedi de 9 h à 13 h."
       ],
       [
         "2. Champ d’application",
@@ -396,7 +398,7 @@
       ],
       [
         "4. Prix et remises",
-        "Les prix sont en dirhams (DH), toutes taxes comprises, hors frais de livraison. Les frais de livraison sont affichés avant la validation de la commande.\nLes remises par quantité s’appliquent automatiquement par gamme, formats mélangés : −{pct1} % dès {min1} toiles, −{pct2} % dès {min2}, −{pct3} % dès {min3}. Elles ne s’appliquent pas aux rouleaux.\nLe prix applicable est celui affiché au moment de la commande. Les prix sur mesure et les rouleaux sur demande font l’objet d’un devis."
+        "Les prix sont en dirhams (DH), toutes taxes comprises, hors frais de livraison. Les frais de livraison sont affichés avant la validation de la commande.\nLes remises par quantité s’appliquent automatiquement par gamme, formats mélangés : −{pct1} % dès {min1} toiles, −{pct2} % dès {min2}, −{pct3} % dès {min3}. Elles ne s’appliquent pas aux rouleaux.\nLe prix applicable est celui affiché au moment de la commande. Le prix des toiles sur mesure et des rouleaux sur demande vous est communiqué avant la commande."
       ],
       [
         "5. Commande",
@@ -408,7 +410,7 @@
       ],
       [
         "7. Livraison",
-        "Nous livrons uniquement à domicile ou à l’établissement, partout au Maroc. Il n’y a pas de retrait sur place.\n- **Casablanca et Marrakech** : livraison par nos soins sous 24 à 48 h, {frais} DH, offerte dès {gratuitDes} DH d’achat.\n- **Autres villes** : par transporteur partenaire, au prix coûtant ({fraisMin} à {fraisMax} DH selon la ville), sous 2 à 5 jours ouvrés.\n- **Grands formats et rouleaux hors Casablanca et Marrakech** : un supplément de poids du transporteur peut s’ajouter, au prix coûtant. Nous vous le confirmons avant l’envoi ; vous pouvez alors annuler sans frais.\nLes délais courent à partir de la confirmation de la commande ; ils sont indicatifs. Si la livraison a plus de 7 jours de retard sur le délai annoncé, vous pouvez annuler la commande sans frais.\n**À la réception**, vérifiez le colis en présence du livreur. En cas de colis abîmé, notez-le au livreur et envoyez-nous une photo sur WhatsApp dans les 48 heures.\n**Refus du colis** : si un colis confirmé est refusé sans motif valable, nous pouvons demander un paiement d’avance pour les commandes suivantes."
+        "Nous livrons uniquement à domicile ou à l’établissement, partout au Maroc. Il n’y a pas de retrait sur place.\n- **Casablanca et Marrakech** : livraison par nos soins sous 24 à 48 h, {frais} DH, offerte dès {gratuitDes} DH d’achat.\n- **Autres villes** : par transporteur partenaire, au prix coûtant ({fraisMin} à {fraisMax} DH selon la ville), sous 2 à 5 jours ouvrés.\n- **Grands formats et rouleaux hors Casablanca et Marrakech** : un supplément de poids du transporteur peut s’ajouter, au prix coûtant. Nous vous le confirmons avant l’envoi ; vous pouvez alors annuler sans frais.\nLes délais courent à partir de la confirmation de la commande ; ils sont indicatifs. Si la livraison a plus de 7 jours de retard sur le délai annoncé, vous pouvez annuler la commande sans frais.\n**À la réception**, vérifiez le colis en présence du livreur. En cas de colis abîmé, signalez-le au livreur et envoyez-nous une photo sur WhatsApp dans les 48 heures.\n**Refus du colis** : si un colis confirmé est refusé sans motif valable, nous pouvons demander un paiement d’avance pour les commandes suivantes."
       ],
       [
         "8. Droit de rétractation et retours",
@@ -420,7 +422,7 @@
       ],
       [
         "10. Clients professionnels",
-        "Pour les établissements et les professionnels, les articles 8 et 9 s’appliquent de la même façon. Les conditions particulières d’un devis (prix, délai, paiement) priment sur les présentes conditions."
+        "Pour les établissements et les professionnels, les articles 8 et 9 s’appliquent de la même façon. Les conditions particulières convenues par écrit (prix, délai, paiement) priment sur les présentes conditions."
       ],
       [
         "11. Données personnelles",

@@ -161,7 +161,9 @@
     "memePrix": "WhatsApp or online: same price, payment on delivery.",
     "ville": "Delivery city",
     "resume": "{n} item{s} · Total {total}",
-    "versBoutons": "Order"
+    "versBoutons": "Order",
+    "totalHors": "Total excl. delivery",
+    "resumeHors": "{n} item{s} · {total} excl. delivery"
   },
   "commande": {
     "titre": "Checkout",
@@ -287,7 +289,7 @@
   },
   "livraisonPage": {
     "titre": "Delivery and payment",
-    "intro": "We deliver everywhere in Morocco. Outside Casablanca and Marrakech, delivery is charged at cost: we make no money on it. You pay on delivery, in cash.",
+    "intro": "We deliver everywhere in Morocco. Outside Casablanca and Marrakech, delivery is charged at cost, with no margin. You pay on delivery, in cash.",
     "paiementTitre": "Payment",
     "paiementTexte": "Cash on delivery. Before dispatch, we call you or write on WhatsApp to confirm the order.",
     "retourTitre": "Returns",
@@ -331,7 +333,7 @@
     },
     {
       "q": "How much is delivery?",
-      "r": "Casablanca and Marrakech: {frais} DH, free delivery from {gratuitDes} DH. Elsewhere in Morocco: by Ameex courier, at cost, {fraisMin} to {fraisMax} DH depending on the city. We make no money on delivery."
+      "r": "Casablanca and Marrakech: {frais} DH, free delivery from {gratuitDes} DH. Elsewhere in Morocco: by Ameex courier, at cost, {fraisMin} to {fraisMax} DH depending on the city. We take no margin on delivery."
     },
     {
       "q": "How does volume pricing work?",
@@ -398,7 +400,7 @@
       ],
       [
         "4. Prices and discounts",
-        "Prices are in dirhams (DH), all taxes included, excluding delivery. Delivery costs are shown before you confirm the order.\nQuantity discounts apply automatically per range, sizes mixed: −{pct1}% from {min1} canvases, −{pct2}% from {min2}, −{pct3}% from {min3}. They do not apply to rolls.\nThe price that applies is the one shown when you order. Custom sizes and rolls on request are quoted separately."
+        "Prices are in dirhams (DH), all taxes included, excluding delivery. Delivery costs are shown before you confirm the order.\nQuantity discounts apply automatically per range, sizes mixed: −{pct1}% from {min1} canvases, −{pct2}% from {min2}, −{pct3}% from {min3}. They do not apply to rolls.\nThe price that applies is the one shown when you order. The price of custom sizes and rolls on request is given to you before you order."
       ],
       [
         "5. Order",
@@ -422,7 +424,7 @@
       ],
       [
         "10. Business customers",
-        "For institutions and professionals, articles 8 and 9 apply in the same way. The specific terms of a quote (price, lead time, payment) take precedence over these terms."
+        "For institutions and professionals, articles 8 and 9 apply in the same way. Specific terms agreed in writing (price, lead time, payment) take precedence over these terms."
       ],
       [
         "11. Personal data",

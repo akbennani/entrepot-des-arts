@@ -117,7 +117,8 @@ if (prodEl) {
     $('[data-prix-unit]', prodEl).textContent = dh(u);
     $('[data-total-ligne]', prodEl).innerHTML = q > 1 || pal ? `${q} × ${dh(u)} = <b>${dh(u * q)}</b>${pal ? ` · ${esc(pal.label)} ${pct(pal.pourcentage)}` : ''}${autres && pal ? ` <small>${esc(fill(UI.avecVos, { n: autres, s: autres > 1 ? UI.s : '', gamme: L.nom }))}</small>` : ''}` : '';
     const n = q;
-    $('[data-wa-produit]', prodEl).href = wa(texteCommande(calcul([{ sku: p.sku, qte: n }], { ville: store.get('eda-ville', '') })));
+    const items = panier.some(i => i.sku === p.sku) ? panier.map(i => i.sku === p.sku ? { ...i, qte: i.qte + n } : i) : [...panier, { sku: p.sku, qte: n }];
+    $('[data-wa-produit]', prodEl).href = wa(texteCommande(calcul(items, { ville: store.get('eda-ville', '') })));
     // knop die bij het aantal past oplichten
     $$('.choix', prodEl).forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === q));
     const k = $$('.choix', prodEl).find(b => +b.dataset.n === q)?.dataset.pack || (q >= 30 && $('[data-pack="30"]', prodEl) ? '30' : p.carton && q >= p.carton ? 'carton' : q >= 3 ? '3' : '1');
@@ -248,7 +249,7 @@ ${editable ? `<button type="button" class="lien retirer" data-suppr="${k}">${esc
 function totauxHTML(c) {
   return `<dl class="totaux"><div><dt>${esc(T.panier.sousTotal)}</dt><dd>${dh(c.brut)}</dd></div>${c.remise ? `<div class="remise"><dt>${esc(T.panier.remises)}</dt><dd>−${dh(c.remise)}</dd></div>` : ''}
 <div><dt>${esc(T.panier.livraison)}</dt><dd>${c.liv.frais == null ? `<small>${esc(c.liv.texte)}</small>` : c.liv.frais === 0 ? esc(UI.gratuite) : dh(c.liv.frais)}${c.liv.provisoire ? ` <small>${esc(UI.aConfirmer)}</small>` : ''}</dd></div>${c.liv.note ? `<p class="note">${esc(c.liv.note)}</p>` : ''}
-<div class="total"><dt>${esc(T.panier.total)}</dt><dd>${dh(c.total)}</dd></div></dl>`;
+<div class="total"><dt>${esc(c.liv.frais == null ? T.panier.totalHors : T.panier.total)}</dt><dd>${dh(c.total)}</dd></div></dl>`;
 }
 const panierEl = $('[data-panier]');
 function rendrePanier() {
@@ -259,7 +260,7 @@ function rendrePanier() {
   const n = panier.reduce((a, i) => a + i.qte, 0);
   const boutons = `<a class="btn large wa-plein" target="_blank" rel="noopener" href="${wa(texteCommande(c))}">${esc(T.panier.whatsapp)}</a><a class="btn large ghost" href="${url('/commande/')}">${esc(T.panier.commander)}</a>`;
   const r = (() => { const z = E.livraison.zones.find(x => x.gratuitDes != null); return z && (!c.ville || z.villes.includes(c.ville)) ? z.gratuitDes - c.sousTotal : 0; })();
-  panierEl.innerHTML = `<div class="panier-resume"><p><b>${esc(fill(T.panier.resume, { n, s: n > 1 ? UI.s : '', total: dh(c.total) }))}</b></p><a class="btn wa-plein" target="_blank" rel="noopener" href="${wa(texteCommande(c))}">${esc(T.panier.whatsapp)}</a></div>
+  panierEl.innerHTML = `<div class="panier-resume"><p><b>${esc(fill(c.liv.frais == null ? T.panier.resumeHors : T.panier.resume, { n, s: n > 1 ? UI.s : '', total: dh(c.total) }))}</b></p><a class="btn wa-plein" target="_blank" rel="noopener" href="${wa(texteCommande(c))}">${esc(T.panier.whatsapp)}</a></div>
 <div class="panier-grille"><div>${c.indices.map(x => `<p class="indice">${esc(x)}</p>`).join('')}${lignesHTML(c, true)}<p><a href="${url('/toiles/')}">← ${esc(T.panier.continuer)}</a></p></div>
 <aside class="recap"><label class="ville-panier">${esc(T.panier.ville)}<select data-ville-panier><option value="">—</option>${E.livraison.villes.map(v => `<option${v === c.ville ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></label>${totauxHTML(c)}<p class="note">${esc(T.panier.livraisonInfo)}${r > 0 ? `<br><b>${esc(fill(T.panier.encoreGratuit, { montant: dh(r) }))}</b>` : ''}</p>${boutons}<p class="note">${esc(T.panier.memePrix)}</p></aside></div>`;
 }
@@ -298,14 +299,14 @@ if (caisse) {
       if (['ville', 'mode'].includes(e.target.name)) { if (e.target.name === 'ville') store.set('eda-ville', e.target.value); majRecap(); }
     });
     majRecap();
-    const tel = v => { const x = v.replace(/[\s.\-()]/g, ''); return /^(\+212|00212|212|0)[5-7]\d{8}$/.test(x) || /^(\+|00)[1-9]\d{6,14}$/.test(x); };
+    const tel = v => { const x = v.replace(/[\s.\-()]/g, ''); return /^(\+212|00212|212|0)[5-7]\d{8}$/.test(x) || /^(\+|00)(?!212)[1-9]\d{6,14}$/.test(x); };
     caisse.addEventListener('submit', async e => {
       e.preventDefault();
       $$('.champ-erreur', caisse).forEach(x => x.remove());
       const err = (el, msg) => { const p = document.createElement('small'); p.className = 'champ-erreur'; p.textContent = msg; el.closest('label').append(p); return el; };
       const o = opts(), bad = [];
       if (!f.nom.value.trim()) bad.push(err(f.nom, T.commande.requis));
-      if (!tel(f.telephone.value)) bad.push(err(f.telephone, T.commande.telInvalide));
+      if (!f.telephone.value.trim()) bad.push(err(f.telephone, T.commande.requis)); else if (!tel(f.telephone.value)) bad.push(err(f.telephone, T.commande.telInvalide));
       if (!f.ville.value) bad.push(err(f.ville, T.commande.requis));
       if (o.mode !== 'retrait' && !f.adresse.value.trim()) bad.push(err(f.adresse, T.commande.requis));
       if (f.etablissement.checked) { if (!f.nomEtablissement.value.trim()) bad.push(err(f.nomEtablissement, T.commande.requis)); const ice = f.ice.value.replace(/\s/g, ''); if (ice && !/^\d{15}$/.test(ice)) bad.push(err(f.ice, T.commande.iceInvalide)); }
