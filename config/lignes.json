@@ -15,7 +15,7 @@
       "apprêt": "Apprêt universel, 2 couches (huile et acrylique)",
       "grain": "Grain fin",
       "etiquette": "Toile coton apprêtée",
-      "couleur": "#6E6B66",
+      "couleur": "#A4513A",
       "formats": "tous",
       "facteurPrix": 1,
       "prix": {},
@@ -89,8 +89,8 @@
       "apprêt": "Double apprêt universel (huile et acrylique)",
       "grain": "Grain moyen, régulier",
       "etiquette": "Lin pur, double apprêt",
-      "couleur": "#8C8577",
-      "_couleur": "PLACEHOLDER: de definitieve etiketkleur komt uit de huisstijl (Drive, 01 – Merk en huisstijl/etiketten).",
+      "couleur": "#8C826C",
+      "_couleur": "Kleur uit de huisstijl (3 dec, vijf-etiketten-overzicht).",
       "formats": "tous",
       "surDemande": true,
       "packClasse": false,
@@ -115,8 +115,8 @@
       "apprêt": "Double apprêt universel (huile et acrylique)",
       "grain": "Gros grain",
       "etiquette": "Jute, double apprêt",
-      "couleur": "#8A6A3B",
-      "_couleur": "PLACEHOLDER: de definitieve etiketkleur komt uit de huisstijl (Drive, 01 – Merk en huisstijl/etiketten).",
+      "couleur": "#6B5A48",
+      "_couleur": "Kleur uit de huisstijl (3 dec, vijf-etiketten-overzicht).",
       "formats": "tous",
       "surDemande": true,
       "packClasse": false,
@@ -127,5 +127,5 @@
       "niveau": 0
     }
   ],
-  "_kleuren": "couleur = lijnkleur voor de band op etiket en zijkant (huisstijl: Essentiel grijs, Atelier oker, Maître salie; Lin pur en Jute volgen). niveau = aantal stippen (alleen de reeks). Nooit als knop- of merkkleur."
+  "_kleuren": "couleur = lijnkleur voor de band op etiket en zijkant (huisstijl 3 dec: Essentiel terracotta, Atelier oker, Maître salie, Lin pur greige, Jute bruin). niveau = aantal stippen (alleen de reeks). Nooit als knop- of merkkleur."
 }
