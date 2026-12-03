@@ -264,3 +264,56 @@ details .caravaggio{margin-top:10px}
 .demande .wa-btn{display:inline-flex;align-items:center;justify-content:center}
 .sous-titre{margin-top:40px}
 .liens-matieres{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ---- Ronde 2: mobiel, wit scherm, nieuwe blokken ---- */
+.band.gris{background:#fff;border-top:1px solid var(--ligne)}
+.note-provisoire,.recap-texte{background:#fff}
+.btn.ghost:hover{background:#fff;border-color:var(--bleu-fonce);color:var(--bleu-fonce)}
+.choix[aria-pressed=true]{background:#fff}
+.choix{padding-top:10px}
+.choix em{position:static;align-self:flex-start;margin-top:4px}
+.formulaire .champ-erreur,.champ-erreur{display:block;color:var(--erreur);font-size:14px;font-weight:600;margin-top:4px}
+.formulaire label:has(.champ-erreur) input,.formulaire label:has(.champ-erreur) select,.formulaire label:has(.champ-erreur) textarea{border-color:var(--erreur)}
+.confiance{font-size:14px;color:var(--encre);margin:10px 0 0;padding:8px 0;border-block:1px solid var(--ligne)}
+.recap .note{font-size:14px;margin:10px 0}
+.par-toile{font-size:14px;color:var(--gris);margin-top:-4px}
+.info-remise a{display:inline-block;margin-top:4px}
+/* tikdoelen */
+.fil a{display:inline-block;padding:11px 0}
+.pied a{display:inline-block;padding:10px 0}
+.stepper.petit{height:44px}.stepper.petit button{width:44px}
+.retirer{padding:12px 0;min-height:44px}
+.radio,.check{min-height:44px;display:flex;align-items:center;gap:8px}
+.btn.petit{min-height:44px}
+/* WhatsApp-bol niet over inhoud op mobiel */
+@media(max-width:860px){
+  body.page-produit .wa-flottant,body.panier .wa-flottant,body.commande .wa-flottant{display:none}
+  body{padding-bottom:84px}
+  body.page-produit,body.panier,body.commande{padding-bottom:0}
+}
+/* Toiles per lijn */
+.sauts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 24px}
+.sauts a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--ligne);border-radius:var(--r);text-decoration:none;color:var(--encre)}
+.recherche-active{font-weight:600}
+.bloc-gamme{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;padding:32px 0;border-top:1px solid var(--ligne);scroll-margin-top:90px}
+.bloc-img{display:block;align-self:start}
+.bloc-img svg{width:100%;height:auto;display:block}
+.bloc-txt h2{margin:6px 0 8px}.bloc-txt h2 a{color:inherit;text-decoration:none}
+.bloc-txt .prix{font-size:20px;font-weight:700;color:var(--bleu);margin:8px 0 16px}
+.groupe-tailles{margin-bottom:14px}
+.groupe-tailles h3{font:600 14px var(--f-texte);color:var(--gris);margin:0 0 8px;text-transform:none}
+.groupe-tailles>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.taille{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:8px 10px;border:1px solid var(--ligne);border-radius:var(--r);text-decoration:none;color:var(--encre);font:500 15px var(--f-mono)}
+.taille b{font:700 15px var(--f-texte);color:var(--bleu)}
+.taille:hover,.taille:focus-visible{border-color:var(--bleu)}
+.titre-groupe{margin:32px 0 12px;font-size:24px}
+@media(max-width:760px){
+  .bloc-gamme{grid-template-columns:1fr;gap:8px;padding:24px 0}
+  .bloc-img{max-width:280px;margin:0 auto}
+  .groupe-tailles>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .taille{font-size:14px;padding:8px}
+}
+/* À propos: Caravaggio groot */
+.caravaggio.grand{font-size:15px;color:var(--encre);padding:10px 14px;border:1px solid var(--ligne);margin:4px 0 8px}
+.caravaggio.grand img{height:36px}
+.fil{align-items:center;padding:6px 0 4px}.fil a{padding:11px 0}

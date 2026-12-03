@@ -3,6 +3,9 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+// Franse typografie: vaste (niet-brekende) spatie vóór : ; ! ? % » en na «.
+export const typo = s => s.replace(/ ([:;!?%»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+const typographie = o => typeof o === 'string' ? typo(o) : Array.isArray(o) ? o.map(typographie) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, k.startsWith('_') ? v : typographie(v)])) : o;
 const lees = (racine, f) => JSON.parse(readFileSync(join(racine, f), 'utf8'));
 
 export function chargerDonnees(racine) {
@@ -11,7 +14,7 @@ export function chargerDonnees(racine) {
   const formatsCfg = lees(racine, 'config/formats.json');
   const { lignes } = lees(racine, 'config/lignes.json');
   const livraison = lees(racine, 'config/livraison.json');
-  const t = lees(racine, 'content/fr.json');
+  const t = typographie(lees(racine, 'content/fr.json'));
 
   const formats = formatsCfg.formats.map(f => ({
     ...f,
@@ -48,8 +51,8 @@ export function chargerDonnees(racine) {
     nom: `Rouleau ${l.nom}`,
     largeur: l.rouleau.largeurM,
     longueur: l.rouleau.longueurRouleauM,
-    prixMetre: l.rouleau.prixMetre ?? null,
-    surDemande: l.rouleau.prixMetre == null,
+    prixRouleau: l.rouleau.prixRouleau ?? null,
+    surDemande: l.rouleau.prixRouleau == null,
     provisoire: !!(l.rouleau.provisoire || l.provisoire),
     url: `/rouleaux/${l.id}/`,
   }));

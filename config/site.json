@@ -7,6 +7,7 @@
   "email": "contact@entrepotdesarts.ma",
   "horaires": "Lun–ven 9h00–18h00 · sam 9h00–13h00",
   "ville": "Casablanca",
+  "adresseAffichee": "154, boulevard Bir Anzarane, Casablanca, Maroc",
   "caravaggio": {
     "_uitleg": "Het doek is van Caravaggio (Italië). Logo of stempel mag (toestemming K, 3 dec), als kenmerk van het doek: vertrouwensbalk op de homepage, footer en fiche technique. Nooit op ons eigen etiket. Noem Entrepôt des Arts nooit distributeur. logo = pad naar het bestand in assets/ (leeg = alleen tekst).",
     "logo": ""
@@ -18,7 +19,7 @@
     "rc": "à compléter",
     "ice": "à compléter",
     "if": "à compléter",
-    "adresse": "à compléter",
+    "adresse": "154, boulevard Bir Anzarane, Casablanca, Maroc",
     "cndp": "à compléter",
     "directeurPublication": "à compléter",
     "hebergeur": "GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis)"

@@ -1,5 +1,5 @@
 {
-  "_uitleg": "Maten van de doeken op spieraam. prix = prijs per stuk in MAD incl. TVA voor de lijn Essentiel (websitebrief, 3 dec; de andere lijnen rekenen hiermee, zie lignes.json). carton = aantal stuks in een doos: 10 tot 50×50, 5 tot 80×90, 3 vanaf 100 cm.",
+  "_uitleg": "Maten van de doeken op spieraam. prix = prijs per stuk in MAD incl. TVA voor de lijn Essentiel (websitebrief, 3 dec; de andere lijnen rekenen hiermee, zie lignes.json). carton = aantal stuks in een doos (10 tot 50×50, 5 tot 80×90). VOORSTEL voor K: vanaf 100 cm geen doos (carton: null), die maten alleen per stuk of lot; de staffel telt wel gewoon mee.",
   "profondeurMm": 20,
   "traverseDesCm": 100,
   "formats": [
@@ -17,14 +17,16 @@
     { "l": 70, "h": 90, "prix": 165, "carton": 5 },
     { "l": 80, "h": 80, "prix": 155, "carton": 5 },
     { "l": 80, "h": 90, "prix": 175, "carton": 5 },
-    { "l": 50, "h": 100, "prix": 135, "carton": 3 },
-    { "l": 70, "h": 100, "prix": 180, "carton": 3 },
-    { "l": 80, "h": 100, "prix": 200, "carton": 3 },
-    { "l": 90, "h": 100, "prix": 215, "carton": 3 },
-    { "l": 100, "h": 100, "prix": 225, "carton": 3 },
-    { "l": 100, "h": 130, "prix": 310, "carton": 3 },
-    { "l": 100, "h": 150, "prix": 355, "carton": 3 },
-    { "l": 120, "h": 160, "prix": 445, "carton": 3 },
-    { "l": 150, "h": 200, "prix": 685, "carton": 3 }
-  ]
+    { "l": 50, "h": 100, "prix": 135, "carton": null },
+    { "l": 70, "h": 100, "prix": 180, "carton": null },
+    { "l": 80, "h": 100, "prix": 200, "carton": null },
+    { "l": 90, "h": 100, "prix": 215, "carton": null },
+    { "l": 100, "h": 100, "prix": 225, "carton": null },
+    { "l": 100, "h": 130, "prix": 310, "carton": null },
+    { "l": 100, "h": 150, "prix": 355, "carton": null },
+    { "l": 120, "h": 160, "prix": 445, "carton": null },
+    { "l": 150, "h": 200, "prix": 685, "carton": null }
+  ],
+  "packClasseJusquA": 50,
+  "_packClasse": "VOORSTEL voor K: knop 'Pack classe 30' alleen bij maten tot en met deze zijde in cm (de doos van 10)."
 }

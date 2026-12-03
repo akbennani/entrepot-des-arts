@@ -50,10 +50,8 @@ function calcul(items, { ville = '', mode = 'livraison' } = {}) {
       const u = pal ? unit(p.prix, pal.pourcentage) : p.prix;
       return { i, p, u, brut: p.prix * i.qte, total: Math.round(u * i.qte * 100) / 100, pal };
     }
-    const entier = i.mode === 'rouleau', pct = entier ? R.rouleauEntier.pourcentage : 0;
-    const base = entier ? p.prixMetre * p.longueur : p.prixMetre;
-    const u = Math.round(base * (1 - pct / 100) * 100) / 100;
-    return { i, p, u, brut: base * i.qte, total: Math.round(u * i.qte * 100) / 100, pal: entier ? { pourcentage: pct, label: R.rouleauEntier.label } : null };
+    const u = p.prixRouleau;
+    return { i, p, u, brut: u * i.qte, total: u * i.qte, pal: null };
   });
   const brut = lignes.reduce((a, l) => a + l.brut, 0), sousTotal = Math.round(lignes.reduce((a, l) => a + l.total, 0) * 100) / 100;
   let liv = { frais: null, texte: T.panier.livraisonCalculee };
@@ -62,7 +60,7 @@ function calcul(items, { ville = '', mode = 'livraison' } = {}) {
     const z = zone(ville);
     const grand = z.coteMaxCm && lignes.some(l => l.p.type === 'rouleau' || Math.max(l.p.l, l.p.h) > z.coteMaxCm);
     if (grand) liv = { frais: null, texte: z.messageGrandFormat, contact: true };
-    else { const g = z.gratuitDes != null && sousTotal >= z.gratuitDes; liv = { frais: g ? 0 : z.frais, texte: `${z.mode}${g ? ' · offerte' : ''}`, provisoire: z.provisoire }; }
+    else { const g = z.gratuitDes != null && sousTotal >= z.gratuitDes; liv = { frais: g ? 0 : z.frais, texte: `${z.mode}${g ? ' · gratuite' : ''}`, provisoire: z.provisoire }; }
   }
   const indices = Object.entries(parLigne).map(([g, n]) => {
     const nx = prochain(n), pal = palier(n), nom = E.lignes[g].nom;
@@ -113,10 +111,10 @@ if (prodEl) {
     $('[data-prix-unit]', prodEl).textContent = dh(u);
     $('[data-total-ligne]', prodEl).innerHTML = q > 1 || pal ? `${q} × ${dh(u)} = <b>${dh(u * q)}</b>${pal ? ` · ${esc(pal.label)} −${pal.pourcentage}&nbsp;%` : ''}${autres && pal ? ` <small>(avec vos ${autres} toile${autres > 1 ? 's' : ''} ${esc(L.nom)} du panier)</small>` : ''}` : '';
     const n = q;
-    $('[data-wa-produit]', prodEl).href = wa(fill(T.whatsapp.produit, { n, s: n > 1 ? 's' : '', gamme: L.nom, format: `${p.l}×${p.h}` }));
+    $('[data-wa-produit]', prodEl).href = wa(fill(T.whatsapp.produit, { n, s: n > 1 ? 's' : '', gamme: L.nom, format: `${p.l} × ${p.h} cm` }));
     // knop die bij het aantal past oplichten
     $$('.choix', prodEl).forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === q));
-    const k = $$('.choix', prodEl).find(b => +b.dataset.n === q)?.dataset.pack || (q >= 30 && $('[data-pack="30"]', prodEl) ? '30' : q >= p.carton ? 'carton' : q >= 3 ? '3' : '1');
+    const k = $$('.choix', prodEl).find(b => +b.dataset.n === q)?.dataset.pack || (q >= 30 && $('[data-pack="30"]', prodEl) ? '30' : p.carton && q >= p.carton ? 'carton' : q >= 3 ? '3' : '1');
     montrer(k);
   }
   function montrer(k) {
@@ -142,21 +140,13 @@ if (prodEl) {
   maj();
 }
 
-// ---------- rol ----------
+// ---------- rol (per hele rol) ----------
 const rolEl = $('[data-rouleau]');
 if (rolEl) {
   const p = E.produits[rolEl.dataset.rouleau];
-  let mode = 'metre';
   const st = stepper(rolEl, maj);
-  function maj() {
-    const q = st.get(), c = calcul([{ sku: p.sku, qte: q, mode }]).lignes[0];
-    $('[data-prix-unit]', rolEl).textContent = dh(c.u);
-    $('[data-unite]', rolEl).textContent = mode === 'metre' ? T.rouleaux.parMetre : '/ rouleau';
-    $('[data-label-qte]', rolEl).textContent = mode === 'metre' ? T.rouleaux.metres : T.rouleaux.rouleaux;
-    $('[data-total-ligne]', rolEl).innerHTML = `${q} × ${dh(c.u)} = <b>${dh(c.total)}</b>`;
-  }
-  $$('.choix', rolEl).forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; $$('.choix', rolEl).forEach(x => x.setAttribute('aria-pressed', x === b)); maj(); }));
-  $('[data-ajouter]', rolEl).addEventListener('click', () => { const q = st.get(); ajouter(p.sku, q, mode); toast(`${esc(T.produit.ajoute)} <a href="${url('/panier/')}">${esc(T.panier.titre)} →</a>`); });
+  function maj() { const q = st.get(); $('[data-total-ligne]', rolEl).innerHTML = q > 1 ? `${q} × ${dh(p.prixRouleau)} = <b>${dh(p.prixRouleau * q)}</b>` : ''; }
+  $('[data-ajouter]', rolEl).addEventListener('click', () => { const q = st.get(); ajouter(p.sku, q); toast(`${esc(T.produit.ajoute)} · ${q} × ${esc(fmt(p))} <a href="${url('/panier/')}">${esc(T.panier.titre)} →</a>`); });
   maj();
 }
 
@@ -172,30 +162,22 @@ $$('[data-demande]').forEach(el => {
   maj();
 });
 
-// ---------- filters op /toiles/ ----------
-const filtresEl = $('[data-filtres]');
-const actifs = { gamme: new Set(), forme: new Set(), taille: new Set() };
-let formatCherche = '';
+// ---------- zoeken op maat (/toiles/) ----------
+const blocs = $$('[data-gamme-bloc]');
 function filtrer() {
-  if (!filtresEl) return;
+  if (!blocs.length) return;
   const h = decodeURIComponent(location.hash.slice(1));
-  if (h.startsWith('f-')) formatCherche = h.slice(2);
-  else if (E.lignes[h] && !actifs.gamme.size) actifs.gamme.add(h);
-  $$('button[data-f]', filtresEl).forEach(b => b.setAttribute('aria-pressed', actifs[b.dataset.f].has(b.dataset.v)));
-  let n = 0;
-  $$('[data-grille] .tuile').forEach(el => {
-    const ok = ['gamme', 'forme', 'taille'].every(k => !actifs[k].size || actifs[k].has(el.dataset[k]))
-      && (!formatCherche || el.dataset.format === formatCherche || el.dataset.format.startsWith(formatCherche) || el.dataset.format.split('x').reverse().join('x') === formatCherche);
-    el.hidden = !ok; n += ok;
+  const q = h.startsWith('f-') ? h.slice(2) : '';
+  const ok = f => !q || f === q || f.startsWith(q) || f.split('x').reverse().join('x') === q;
+  blocs.forEach(b => {
+    $$('[data-format]', b).forEach(el => { el.hidden = !ok(el.dataset.format); });
+    $$('[data-groupe]', b).forEach(g => { g.hidden = !$$('[data-format]', g).some(el => !el.hidden); });
   });
-  $('[data-nres]', filtresEl).textContent = n;
+  const r = $('[data-recherche]');
+  if (r) { r.hidden = !q; $('[data-recherche-txt]', r).textContent = q ? `« ${q.replace('x', ' × ')} »` : ''; }
 }
-if (filtresEl) {
-  filtresEl.addEventListener('click', e => {
-    const b = e.target.closest('button[data-f]');
-    if (b) { const s = actifs[b.dataset.f]; s.has(b.dataset.v) ? s.delete(b.dataset.v) : s.add(b.dataset.v); filtrer(); }
-    if (e.target.closest('[data-reset]')) { Object.values(actifs).forEach(s => s.clear()); formatCherche = ''; history.replaceState(null, '', location.pathname); filtrer(); }
-  });
+if (blocs.length) {
+  $('[data-reset]')?.addEventListener('click', () => { history.replaceState(null, '', location.pathname); filtrer(); });
   addEventListener('hashchange', filtrer);
   filtrer();
 }
@@ -210,10 +192,11 @@ $$('[data-pack-ecole]').forEach(b => b.addEventListener('click', () => {
 function texteCommande(c, numero, client) {
   const l = [numero ? fill(T.whatsapp.commande, { numero }) : T.whatsapp.panier];
   for (const x of c.lignes) {
-    const q = x.p.type === 'rouleau' ? `${x.i.qte} ${x.i.mode === 'rouleau' ? 'rouleau(x)' : 'm'}` : `${x.i.qte} ×`;
+    const q = `${x.i.qte} ×`;
     l.push(`- ${q} ${fmt(x.p)} (${x.p.sku}) à ${dh(x.u)} = ${dh(x.total)}${x.pal ? ` [${x.pal.label} −${x.pal.pourcentage} %]` : ''}`);
   }
-  l.push(`${T.panier.sousTotal} : ${dh(c.sousTotal)}${c.remise ? ` (${T.panier.remises} −${dh(c.remise)})` : ''}`);
+  l.push(`${T.panier.sousTotal} : ${dh(c.brut)}`);
+  if (c.remise) l.push(`${T.panier.remises} : −${dh(c.remise)}`);
   if (client) {
     l.push(`${T.panier.livraison} : ${c.liv.frais == null ? c.liv.texte : dh(c.liv.frais) + ' · ' + c.liv.texte}`);
     l.push(`${T.panier.total} : ${dh(c.total)}${c.liv.frais == null ? ' + livraison' : ''}`, '');
@@ -222,10 +205,10 @@ function texteCommande(c, numero, client) {
     if (client.remarque) l.push(`Remarque : ${client.remarque}`);
     l.push(`Paiement : ${client.paiement === 'virement' ? T.commande.paiementVirement : T.commande.paiementLivraison}`);
   }
-  return l.join('\n');
+  return l.join('\n').replace(/ ([:;!?%])/g, '\u00a0$1');
 }
 function lignesHTML(c, editable) {
-  return c.lignes.map((x, k) => `<div class="ligne-panier"><div><a href="${url(x.p.url)}"><b>${esc(fmt(x.p))}</b></a><span class="mono">${esc(x.p.sku)}${x.p.type === 'rouleau' ? ' · ' + (x.i.mode === 'rouleau' ? esc(T.rouleaux.rouleaux.toLowerCase()) : 'm') : ''}</span>
+  return c.lignes.map((x, k) => `<div class="ligne-panier"><div><a href="${url(x.p.url)}"><b>${esc(fmt(x.p))}</b></a><span class="mono">${esc(x.p.sku)}</span>
 ${x.pal ? `<span class="remise">−${x.pal.pourcentage}&nbsp;% ${esc(x.pal.label.split(' (')[0].toLowerCase())}</span>` : ''}</div>
 <div class="lp-qte">${editable ? `<div class="stepper petit"><button type="button" data-k="${k}" data-d="-1" aria-label="Moins">−</button><input type="number" min="0" value="${x.i.qte}" data-kq="${k}" aria-label="Quantité"><button type="button" data-k="${k}" data-d="1" aria-label="Plus">+</button></div>` : `${x.i.qte} ×`}</div>
 <div class="lp-prix">${x.pal ? `<s>${dh(x.p.type === 'toile' ? x.p.prix : x.brut / x.i.qte)}</s> ` : ''}${dh(x.u)}<b>${dh(x.total)}</b></div>
@@ -242,7 +225,7 @@ function rendrePanier() {
   if (!panier.length) { panierEl.innerHTML = `<div class="vide"><p>${esc(T.panier.vide)}</p><a class="btn" href="${url('/toiles/')}">${esc(T.panier.continuer)}</a></div>`; return; }
   const c = calcul(panier);
   panierEl.innerHTML = `<div class="panier-grille"><div>${c.indices.map(x => `<p class="indice">${esc(x)}</p>`).join('')}${lignesHTML(c, true)}<p><a href="${url('/toiles/')}">← ${esc(T.panier.continuer)}</a></p></div>
-<aside class="recap">${totauxHTML(c)}<a class="btn large" href="${url('/commande/')}">${esc(T.panier.commander)}</a><a class="btn wa-btn" target="_blank" rel="noopener" href="${wa(texteCommande(c))}">${esc(T.panier.whatsapp)}</a></aside></div>`;
+<aside class="recap">${totauxHTML(c)}<p class="note">${esc(T.panier.livraisonInfo)}${(() => { const z = E.livraison.zones.find(x => x.gratuitDes != null); const r = z ? z.gratuitDes - c.sousTotal : 0; return r > 0 ? `<br><b>${esc(fill(T.panier.encoreGratuit, { montant: dh(r) }))}</b>` : ''; })()}</p><a class="btn large" href="${url('/commande/')}">${esc(T.panier.commander)}</a><a class="btn wa-btn" target="_blank" rel="noopener" href="${wa(texteCommande(c))}">${esc(T.panier.whatsapp)}</a></aside></div>`;
 }
 panierEl?.addEventListener('click', e => {
   const b = e.target.closest('[data-k]'), s = e.target.closest('[data-suppr]');
@@ -269,7 +252,7 @@ if (caisse) {
     const opts = () => ({ ville: f.ville.value, mode: f.mode.value || 'livraison' });
     const majRecap = () => {
       const c = calcul(panier, opts());
-      recap.innerHTML = `<h2>${esc(T.panier.titre)}</h2>${lignesHTML(c, false)}${totauxHTML(c)}<button class="btn large" type="submit" data-confirmer>${esc(avecForm ? T.commande.confirmer : T.commande.confirmerWhatsapp)}</button><p class="erreur" data-erreur hidden></p>`;
+      recap.innerHTML = `<h2>${esc(T.panier.titre)}</h2>${lignesHTML(c, false)}${totauxHTML(c)}<button class="btn large" type="submit" data-confirmer>${esc(avecForm ? T.commande.confirmer : T.commande.confirmerWhatsapp)}</button><p class="confiance">${esc(T.produit.confiance)}</p><p class="erreur" data-erreur hidden></p>`;
       $('[data-adresse]', caisse).hidden = opts().mode === 'retrait';
     };
     caisse.addEventListener('change', e => {

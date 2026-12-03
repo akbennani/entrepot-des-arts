@@ -26,9 +26,5 @@
   "palierTuile": 10,
   "_palierTuile": "Welke staffel de tegels tonen als 'à partir de X MAD au prix carton'.",
   "indiceProchainPalier": 3,
-  "_indice": "Toon 'Encore N toiles pour…' als er N of minder doeken ontbreken tot de volgende staffel.",
-  "rouleauEntier": {
-    "pourcentage": 10,
-    "label": "Rouleau entier"
-  }
+  "_indice": "Toon 'Encore N toiles pour…' als er N of minder doeken ontbreken tot de volgende staffel."
 }

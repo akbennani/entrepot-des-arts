@@ -1,5 +1,5 @@
 {
-  "_uitleg": "De productlijnen. type 'gamme' = de reeks Essentiel / Atelier / Maître (menu Toiles, 1 tot 3 stippen); type 'matiere' = een materiaal met een eigen pagina onder Matières (Lin pur, Jute). Prijzen: 'prix' per maat (bijv. {\"40x50\": 75}) gaat voor; anders prijs van formats.json × facteurPrix, afgerond op hele dirhams. surDemande: true = geen prijs op de site, de knop 'Demander le prix' opent WhatsApp. provisoire: true = tijdelijke gegevens (melding op de site, niet in de catalogusfeed). rouleau.prixMetre: null = rol op aanvraag.",
+  "_uitleg": "De productlijnen. type 'gamme' = de reeks Essentiel / Atelier / Maître (menu Toiles, 1 tot 3 stippen); type 'matiere' = een materiaal met een eigen pagina onder Matières (Lin pur, Jute). Prijzen: 'prix' per maat (bijv. {\"40x50\": 75}) gaat voor; anders prijs van formats.json × facteurPrix, afgerond op hele dirhams. surDemande: true = geen prijs op de site, de knop 'Demander le prix' opent WhatsApp. provisoire: true = tijdelijke gegevens (melding op de site, niet in de catalogusfeed). rouleau.prixRouleau = prijs per hele rol (alleen per rol verkocht); null = op aanvraag (dan ook per meter mogelijk).",
   "lignes": [
     {
       "id": "essentiel",
@@ -22,7 +22,7 @@
       "packClasse": true,
       "surChassis": true,
       "provisoire": false,
-      "rouleau": { "largeurM": 2.1, "longueurRouleauM": 10, "prixMetre": 120, "provisoire": true, "_provisoire": "OPEN punt 4: meter- en rolprijs." },
+      "rouleau": { "largeurM": 2.1, "longueurRouleauM": 10, "prixRouleau": 2190, "provisoire": true, "_provisoire": "Prijs per rol van 10 m. 2 190 DH komt van de eerdere site; K bevestigt de echte verkoopprijs van de 531-rol." },
       "niveau": 1
     },
     {
@@ -47,7 +47,7 @@
       "surChassis": true,
       "provisoire": true,
       "_provisoire": "OPEN punt 2: prijzen zijn Essentiel × 1,25 als placeholder.",
-      "rouleau": { "largeurM": 2.1, "longueurRouleauM": 10, "prixMetre": 150, "provisoire": true, "_provisoire": "OPEN punt 4: meter- en rolprijs." },
+      "rouleau": { "largeurM": 2.1, "longueurRouleauM": 10, "prixRouleau": 2750, "provisoire": true, "_provisoire": "VOORSTEL: 531-rolprijs × 1,25 (zelfde verhouding als de doeken), afgerond. K beslist." },
       "niveau": 2
     },
     {
@@ -72,7 +72,7 @@
       "surChassis": true,
       "provisoire": true,
       "_provisoire": "OPEN punt 1 en 2: prijzen zijn Essentiel × 2 als placeholder.",
-      "rouleau": { "largeurM": 2.1, "longueurRouleauM": 10, "prixMetre": null },
+      "rouleau": { "largeurM": 2.1, "longueurRouleauM": 10, "prixRouleau": null },
       "niveau": 3
     },
     {
@@ -97,7 +97,7 @@
       "surChassis": true,
       "provisoire": true,
       "_provisoire": "OPEN punt 4: welke maten op spieraam en welke prijs. Tot dan 'Demander le prix' via WhatsApp.",
-      "rouleau": { "largeurM": 2.1, "longueurRouleauM": 10, "prixMetre": null },
+      "rouleau": { "largeurM": 2.1, "longueurRouleauM": 10, "prixRouleau": null },
       "niveau": 0
     },
     {
@@ -123,7 +123,7 @@
       "surChassis": true,
       "provisoire": true,
       "_provisoire": "OPEN punt 4: welke maten op spieraam en welke prijs. Tot dan 'Demander le prix' via WhatsApp.",
-      "rouleau": { "largeurM": 2.1, "longueurRouleauM": 10, "prixMetre": null },
+      "rouleau": { "largeurM": 2.1, "longueurRouleauM": 10, "prixRouleau": null },
       "niveau": 0
     }
   ],
