@@ -450,7 +450,7 @@
   },
   "surMesure": {
     "titre": "Toiles sur mesure",
-    "intro": "Toute dimension, montée à la main sur demande. Pour les très grands formats ou une mesure précise. Réponse sous 24 h.",
+    "intro": "Toute dimension, montée à la main dans notre atelier au Maroc. Choisissez la toile et la dimension : le prix s’affiche tout de suite.",
     "bloc": "Besoin d’une autre dimension ? Nous montons toute taille à la main, sur demande.",
     "lien": "Demander une toile sur mesure →",
     "largeur": "Largeur (cm)",
@@ -462,10 +462,25 @@
     "email": "ou par e-mail",
     "message": "Bonjour, je voudrais connaître le prix de {n} toile{s} sur mesure : {l} × {h} cm, toile {gamme}.",
     "points": [
-      "Prix sur demande, selon la dimension et la quantité.",
-      "Même châssis en pin nordique, avec traverses selon la taille.",
+      "Même châssis en pin nordique, avec traverse à partir de 100 cm.",
+      "Pour un format plus grand ou une demande particulière, écrivez-nous : réponse sous 24 h.",
       "Livraison partout au Maroc, paiement à la livraison."
-    ]
+    ],
+    "etapeToile": "1. La toile",
+    "etapeDimension": "2. La dimension (cm)",
+    "etapeNombre": "3. Le nombre de toiles",
+    "exemple": "ex. {n}",
+    "attente": "Entrez la largeur et la hauteur pour voir le prix.",
+    "indicatif": "Prix indicatif. Nous le confirmons sur WhatsApp avant de monter vos toiles.",
+    "standard": "Ce format existe en {gamme} standard, à {prix} la toile.",
+    "standardLien": "Voir le format standard →",
+    "tropPetit": "Minimum {min} cm de côté.",
+    "tropGrand": "Au-delà de {court} × {long} cm, nous calculons le prix pour vous.",
+    "demander": "Demander le prix sur WhatsApp",
+    "commanderWa": "Commander sur WhatsApp",
+    "messageCommande": "Bonjour, je voudrais commander {n} toile{s} sur mesure : {l} × {h} cm, toile {gamme}. Prix indicatif sur le site : {prix} la toile, {total} au total.",
+    "nomPanier": "{gamme} {l} × {h} cm, sur mesure",
+    "remise": "Même remise que nos formats standard : −{pct1} % dès {min1} toiles, −{pct2} % dès {min2}, −{pct3} % dès {min3} (même gamme, tous formats confondus)."
   },
   "locale": "fr_MA",
   "ui": {

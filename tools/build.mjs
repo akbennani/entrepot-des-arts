@@ -24,7 +24,7 @@ const SORTIE = PREVIEW ? args[args.indexOf('--preview') + 1] : RACINE;
 if (PREVIEW && !SORTIE) throw new Error('--preview heeft een map nodig');
 
 const D = chargerDonnees(RACINE, LANGUE);
-const { site, remises, formatsCfg, formats, formatsDe, lignes, livraison, t, toiles, rouleaux } = D;
+const { site, remises, formatsCfg, formats, formatsDe, lignes, livraison, surMesure, t, toiles, rouleaux } = D;
 const GAMMES = lignes.filter(l => l.type !== 'matiere' && l.surChassis);
 const MATIERES = lignes.filter(l => l.type === 'matiere');
 const LG = Object.fromEntries(lignes.map(l => [l.id, l]));
@@ -234,17 +234,38 @@ ${blocSurMesure()}
 function blocSurMesure() { return `<aside class="bloc-sur-mesure"><p><b>${esc(t.surMesure.bloc)}</b></p><a class="btn ghost" href="${lien('/sur-mesure/')}">${esc(t.surMesure.lien)}</a></aside>`; }
 ajouter('/sur-mesure/', {
   titre: t.surMesure.titre, description: t.surMesure.intro,
-  corps: `<div class="wrap etroit">${fil([[t.surMesure.titre]])}<h1>${esc(t.surMesure.titre)}</h1><p class="lead">${esc(t.surMesure.intro)}</p>
-<form class="formulaire sur-mesure" data-sur-mesure data-modele="${esc(t.surMesure.message)}" data-email="${esc(site.email)}" data-sujet="${esc(U.app.sujetSurMesure)}">
-<div class="deux"><label>${esc(t.surMesure.largeur)}<input name="l" type="number" inputmode="numeric" min="10" max="400" value="120" required></label>
-<label>${esc(t.surMesure.hauteur)}<input name="h" type="number" inputmode="numeric" min="10" max="400" value="180" required></label></div>
-<label>${esc(t.surMesure.gamme)}<select name="gamme">${lignes.map(L => `<option>${esc(L.nom)}</option>`).join('')}</select></label>
-<label>${esc(t.surMesure.nombre)}<input name="n" type="number" inputmode="numeric" min="1" max="999" value="1"></label>
-<label>${esc(t.surMesure.remarque)}<textarea name="remarque" rows="2"></textarea></label>
-<a class="btn large wa-btn" data-sm-wa target="_blank" rel="noopener" href="${waUrl(t.whatsapp.bonjour)}">${esc(t.surMesure.envoyer)}</a>
-<p><a data-sm-mail href="mailto:${esc(site.email)}">${esc(t.surMesure.email)}${t.langue === 'fr' ? '\u00a0' : ''}: ${esc(site.email)}</a></p>
+  corps: (() => {
+    const SM = t.surMesure, ex = n => esc(remplir(SM.exemple, { n }));
+    const stepperSM = `<div class="stepper"><button type="button" data-moins aria-label="${esc(U.moins)}">−</button><input id="sm-n" name="n" type="number" inputmode="numeric" min="1" max="999" value="1" data-qte><button type="button" data-plus aria-label="${esc(U.plus)}">+</button></div>`;
+    // Calculator alleen als config/sur-mesure.json actif is; anders het oude aanvraagformulier (WhatsApp/e-mail).
+    const calc = surMesure.actif !== false;
+    const pal = remises.paliers;
+    return `<div class="wrap etroit">${fil([[SM.titre]])}<h1>${esc(SM.titre)}</h1><p class="lead">${esc(SM.intro)}</p>
+<form class="formulaire sur-mesure${calc ? ' calc' : ''}" data-sur-mesure${calc ? ' data-calc' : ''} data-modele="${esc(SM.message)}" data-email="${esc(site.email)}" data-sujet="${esc(U.app.sujetSurMesure)}" novalidate>
+<fieldset class="sm-toiles"><legend>${esc(SM.etapeToile)}</legend>
+${lignes.filter(L => L.surChassis).map((L, i) => `<label class="sm-toile"><input type="radio" name="gamme" value="${esc(L.id)}" data-nom="${esc(L.nom)}"${i === 0 ? ' checked' : ''}>${pastille(L)}<small>${esc(L.toile)}${L.grammage ? ` · ${L.grammageEnviron ? '±' : ''}${L.grammage}\u00a0g/m²` : ''}</small></label>`).join('\n')}
+</fieldset>
+<fieldset class="sm-dim"><legend>${esc(SM.etapeDimension)}</legend>
+<div class="deux"><label>${esc(SM.largeur)}<input name="l" type="number" inputmode="numeric" min="${surMesure.minCm}" max="999" placeholder="${ex(120)}" autocomplete="off"></label>
+<label>${esc(SM.hauteur)}<input name="h" type="number" inputmode="numeric" min="${surMesure.minCm}" max="999" placeholder="${ex(180)}" autocomplete="off"></label></div>
+</fieldset>
+<div class="sm-nombre"><label for="sm-n">${esc(SM.etapeNombre)}</label>${stepperSM}</div>
+${calc ? `<div class="sm-resultat" aria-live="polite">
+<p class="sm-attente" data-sm-attente>${esc(SM.attente)}</p>
+<p class="sm-erreur" data-sm-erreur hidden></p>
+<div data-sm-prix hidden><p class="prix-grand"><span data-sm-unit></span> <small>${esc(t.produit.parPiece)}</small></p>
+<p class="total-ligne" data-sm-total></p>
+<p class="sm-indicatif">${esc(SM.indicatif)}</p></div>
+<p class="sm-standard" data-sm-standard hidden><span></span> <a href="#"></a></p>
+<button type="button" class="btn large" data-sm-ajouter hidden>${esc(t.produit.ajouter)}</button>
+</div>` : ''}
+<a class="btn large wa-btn" data-sm-wa target="_blank" rel="noopener" href="${waUrl(t.whatsapp.bonjour)}">${esc(calc ? SM.commanderWa : SM.envoyer)}</a>
+<details class="sm-remarque"><summary>${esc(SM.remarque)}</summary><textarea name="remarque" rows="2" aria-label="${esc(SM.remarque)}"></textarea></details>
+<p class="note">${esc(remplir(SM.remise, { pct1: pal[0]?.pourcentage, min1: pal[0]?.min, pct2: pal[1]?.pourcentage, min2: pal[1]?.min, pct3: pal[2]?.pourcentage, min3: pal[2]?.min }))}</p>
+<p class="note"><a data-sm-mail href="mailto:${esc(site.email)}">${esc(SM.email)}${t.langue === 'fr' ? '\u00a0' : ''}: ${esc(site.email)}</a></p>
 </form>
-<ul class="coches">${t.surMesure.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`,
+<ul class="coches">${SM.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  })(),
 });
 
 // Productpagina's
@@ -452,10 +473,11 @@ page('/404', { titre: t.page404.titre, corps: `<div class="wrap etroit"><h1>${es
 const donnees = {
   site: { nom: site.nom, whatsapp: site.whatsapp, telephone: site.telephone, email: site.email, commandes: site.commandes, paiement: site.paiement, mesure: site.mesure },
   remises, livraison,
-  lignes: Object.fromEntries(lignes.map(l => [l.id, { nom: l.nom, couleur: l.couleur, provisoire: !!l.provisoire }])),
+  lignes: Object.fromEntries(lignes.map(l => [l.id, { nom: l.nom, code: l.code, couleur: l.couleur, provisoire: !!l.provisoire }])),
+  surMesure,
   produits: Object.fromEntries([...toiles, ...rouleaux].map(p => [p.sku, p])),
   langue: LANGUE, prefixe: PREFIXE,
-  t: { panier: t.panier, commande: t.commande, merci: t.merci, whatsapp: t.whatsapp, produit: { ajoute: t.produit.ajoute, parPiece: t.produit.parPiece, confiance: t.produit.confiance, economie: t.produit.economie }, rouleaux: t.rouleaux, menu: t.menu, ui: U.app },
+  t: { panier: t.panier, commande: t.commande, merci: t.merci, whatsapp: t.whatsapp, produit: { ajoute: t.produit.ajoute, parPiece: t.produit.parPiece, confiance: t.produit.confiance, economie: t.produit.economie }, rouleaux: t.rouleaux, menu: t.menu, surMesure: t.surMesure, ui: U.app },
 };
 mkdirSync(join(SORTIE, 'assets'), { recursive: true });
 writeFileSync(join(SORTIE, FICHIER_DONNEES.slice(1)), `/* Gegenereerd door tools/build.mjs uit config/ en content/. Niet met de hand aanpassen. */\nwindow.EDA=${JSON.stringify(donnees)};\n`);

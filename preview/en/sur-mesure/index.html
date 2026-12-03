@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Custom-size canvases · Entrepôt des Arts</title>
-<meta name="description" content="Any size, stretched by hand on request. For very large formats or an exact measurement. Reply within 24 h.">
+<meta name="description" content="Any size, stretched by hand in our workshop in Morocco. Choose the canvas and the size: the price appears right away.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://entrepotdesarts.ma/en/sur-mesure/">
 <link rel="alternate" hreflang="fr" href="https://entrepotdesarts.ma/sur-mesure/"><link rel="alternate" hreflang="en" href="https://entrepotdesarts.ma/en/sur-mesure/"><link rel="alternate" hreflang="x-default" href="https://entrepotdesarts.ma/sur-mesure/">
-<meta property="og:title" content="Custom-size canvases"><meta property="og:description" content="Any size, stretched by hand on request. For very large formats or an exact measurement. Reply within 24 h."><meta property="og:image" content="https://entrepotdesarts.ma/assets/logo/avatar-social-blauw.png"><meta property="og:url" content="https://entrepotdesarts.ma/en/sur-mesure/"><meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Custom-size canvases"><meta property="og:description" content="Any size, stretched by hand in our workshop in Morocco. Choose the canvas and the size: the price appears right away."><meta property="og:image" content="https://entrepotdesarts.ma/assets/logo/avatar-social-blauw.png"><meta property="og:url" content="https://entrepotdesarts.ma/en/sur-mesure/"><meta property="og:locale" content="en_GB">
 <meta name="theme-color" content="#2C336F">
 <link rel="icon" href="../../favicon.ico" sizes="48x48"><link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="manifest" href="../../site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,17 +40,35 @@
 <button class="burger" type="button" aria-controls="menu" aria-expanded="false" data-burger><span class="vh">Menu</span><i></i><i></i><i></i></button>
 </div></header>
 <main id="contenu">
-<div class="wrap etroit"><nav class="fil" aria-label="Breadcrumb"><a href="../../en/index.html">Home</a><span>/</span><span aria-current="page">Custom-size canvases</span></nav><h1>Custom-size canvases</h1><p class="lead">Any size, stretched by hand on request. For very large formats or an exact measurement. Reply within 24 h.</p>
-<form class="formulaire sur-mesure" data-sur-mesure data-modele="Hello, I would like the price of {n} custom-size canvas{s}: {l} × {h} cm, {gamme} canvas." data-email="contact@entrepotdesarts.ma" data-sujet="Custom size">
-<div class="deux"><label>Width (cm)<input name="l" type="number" inputmode="numeric" min="10" max="400" value="120" required></label>
-<label>Height (cm)<input name="h" type="number" inputmode="numeric" min="10" max="400" value="180" required></label></div>
-<label>Canvas<select name="gamme"><option>Essentiel</option><option>Atelier</option><option>Maître</option><option>Pure linen</option><option>Jute</option></select></label>
-<label>Number of canvases<input name="n" type="number" inputmode="numeric" min="1" max="999" value="1"></label>
-<label>Note (optional)<textarea name="remarque" rows="2"></textarea></label>
-<a class="btn large wa-btn" data-sm-wa target="_blank" rel="noopener" href="https://wa.me/212633481636?text=Hello%20Entrep%C3%B4t%20des%20Arts">Send on WhatsApp</a>
-<p><a data-sm-mail href="mailto:contact@entrepotdesarts.ma">or by e-mail: contact@entrepotdesarts.ma</a></p>
+<div class="wrap etroit"><nav class="fil" aria-label="Breadcrumb"><a href="../../en/index.html">Home</a><span>/</span><span aria-current="page">Custom-size canvases</span></nav><h1>Custom-size canvases</h1><p class="lead">Any size, stretched by hand in our workshop in Morocco. Choose the canvas and the size: the price appears right away.</p>
+<form class="formulaire sur-mesure calc" data-sur-mesure data-calc data-modele="Hello, I would like the price of {n} custom-size canvas{s}: {l} × {h} cm, {gamme} canvas." data-email="contact@entrepotdesarts.ma" data-sujet="Custom size" novalidate>
+<fieldset class="sm-toiles"><legend>1. The canvas</legend>
+<label class="sm-toile"><input type="radio" name="gamme" value="essentiel" data-nom="Essentiel" checked><span class="pastille"><span class="pts" aria-label="level 1 of 3" style="--c:#A4513A"><i class="on"></i><i class=""></i><i class=""></i></span>Essentiel</span><small>Cotton · 280 g/m²</small></label>
+<label class="sm-toile"><input type="radio" name="gamme" value="atelier" data-nom="Atelier"><span class="pastille"><span class="pts" aria-label="level 2 of 3" style="--c:#A8792A"><i class="on"></i><i class="on"></i><i class=""></i></span>Atelier</span><small>Cotton · 330 g/m²</small></label>
+<label class="sm-toile"><input type="radio" name="gamme" value="maitre" data-nom="Maître"><span class="pastille"><span class="pts" aria-label="level 3 of 3" style="--c:#6F7F5E"><i class="on"></i><i class="on"></i><i class="on"></i></span>Maître</span><small>Linen blend · 390 g/m²</small></label>
+<label class="sm-toile"><input type="radio" name="gamme" value="lin-pur" data-nom="Pure linen"><span class="pastille"><i class="carre" style="background:#8C826C"></i>Pure linen</span><small>Linen · 390 g/m²</small></label>
+<label class="sm-toile"><input type="radio" name="gamme" value="jute" data-nom="Jute"><span class="pastille"><i class="carre" style="background:#6B5A48"></i>Jute</span><small>Jute · ±500 g/m²</small></label>
+</fieldset>
+<fieldset class="sm-dim"><legend>2. The size (cm)</legend>
+<div class="deux"><label>Width (cm)<input name="l" type="number" inputmode="numeric" min="15" max="999" placeholder="e.g. 120" autocomplete="off"></label>
+<label>Height (cm)<input name="h" type="number" inputmode="numeric" min="15" max="999" placeholder="e.g. 180" autocomplete="off"></label></div>
+</fieldset>
+<div class="sm-nombre"><label for="sm-n">3. Number of canvases</label><div class="stepper"><button type="button" data-moins aria-label="Less">−</button><input id="sm-n" name="n" type="number" inputmode="numeric" min="1" max="999" value="1" data-qte><button type="button" data-plus aria-label="More">+</button></div></div>
+<div class="sm-resultat" aria-live="polite">
+<p class="sm-attente" data-sm-attente>Enter the width and height to see the price.</p>
+<p class="sm-erreur" data-sm-erreur hidden></p>
+<div data-sm-prix hidden><p class="prix-grand"><span data-sm-unit></span> <small>/ canvas</small></p>
+<p class="total-ligne" data-sm-total></p>
+<p class="sm-indicatif">Indicative price. We confirm it on WhatsApp before we stretch your canvases.</p></div>
+<p class="sm-standard" data-sm-standard hidden><span></span> <a href="#"></a></p>
+<button type="button" class="btn large" data-sm-ajouter hidden>Add to basket</button>
+</div>
+<a class="btn large wa-btn" data-sm-wa target="_blank" rel="noopener" href="https://wa.me/212633481636?text=Hello%20Entrep%C3%B4t%20des%20Arts">Order on WhatsApp</a>
+<details class="sm-remarque"><summary>Note (optional)</summary><textarea name="remarque" rows="2" aria-label="Note (optional)"></textarea></details>
+<p class="note">The same discount as our standard sizes: −7% from 3 canvases, −15% from 10, −20% from 30 (same range, all sizes combined).</p>
+<p class="note"><a data-sm-mail href="mailto:contact@entrepotdesarts.ma">or by e-mail: contact@entrepotdesarts.ma</a></p>
 </form>
-<ul class="coches"><li>Price on request, depending on size and quantity.</li><li>The same Nordic pine stretcher, with crossbars depending on the size.</li><li>Delivery across Morocco, cash on delivery.</li></ul></div>
+<ul class="coches"><li>The same Nordic pine stretcher, with a crossbar from 100 cm.</li><li>For a larger size or a special request, write to us: reply within 24 h.</li><li>Delivery across Morocco, cash on delivery.</li></ul></div>
 </main>
 <footer class="pied"><div class="wrap pied-in">
 <div><img src="../../assets/logo/logo-liggend-wit.svg" alt="Entrepôt des Arts" width="260" height="30" class="pied-logo"><p>Morocco’s canvas specialist. Painting canvases stretched by hand.</p>

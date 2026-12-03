@@ -452,7 +452,7 @@
   },
   "surMesure": {
     "titre": "Custom-size canvases",
-    "intro": "Any size, stretched by hand on request. For very large formats or an exact measurement. Reply within 24 h.",
+    "intro": "Any size, stretched by hand in our workshop in Morocco. Choose the canvas and the size: the price appears right away.",
     "bloc": "Need another size? We stretch any size by hand, on request.",
     "lien": "Ask for a custom-size canvas →",
     "largeur": "Width (cm)",
@@ -464,10 +464,25 @@
     "email": "or by e-mail",
     "message": "Hello, I would like the price of {n} custom-size canvas{s}: {l} × {h} cm, {gamme} canvas.",
     "points": [
-      "Price on request, depending on size and quantity.",
-      "The same Nordic pine stretcher, with crossbars depending on the size.",
+      "The same Nordic pine stretcher, with a crossbar from 100 cm.",
+      "For a larger size or a special request, write to us: reply within 24 h.",
       "Delivery across Morocco, cash on delivery."
-    ]
+    ],
+    "etapeToile": "1. The canvas",
+    "etapeDimension": "2. The size (cm)",
+    "etapeNombre": "3. Number of canvases",
+    "exemple": "e.g. {n}",
+    "attente": "Enter the width and height to see the price.",
+    "indicatif": "Indicative price. We confirm it on WhatsApp before we stretch your canvases.",
+    "standard": "This size exists as a standard {gamme} canvas, at {prix} per canvas.",
+    "standardLien": "See the standard size →",
+    "tropPetit": "Minimum {min} cm per side.",
+    "tropGrand": "Above {court} × {long} cm, we work out the price for you.",
+    "demander": "Ask for the price on WhatsApp",
+    "commanderWa": "Order on WhatsApp",
+    "messageCommande": "Hello, I would like to order {n} custom-size canvas{s}: {l} × {h} cm, {gamme} canvas. Indicative price on the website: {prix} per canvas, {total} in total.",
+    "nomPanier": "{gamme} {l} × {h} cm, custom size",
+    "remise": "The same discount as our standard sizes: −{pct1}% from {min1} canvases, −{pct2}% from {min2}, −{pct3}% from {min3} (same range, all sizes combined)."
   },
   "ui": {
     "_uitleg": "Short texts used by the build (menu, tables, basket buttons). {braces} are filled in.",

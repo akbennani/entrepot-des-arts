@@ -11,7 +11,7 @@ const RACINE = document.body.dataset.racine || '/', PREVIEW = document.body.data
 const url = p0 => { const p = (E.prefixe || '') + p0; return PREVIEW ? RACINE + p.replace(/^\//, '') + (p.endsWith('/') || p === '' ? 'index.html' : '') : p; };
 const pct = n => esc(fill(T.produit.economie, { pct: n })).replace(' %', '&nbsp;%');
 const deux = k => `${UI[k]}${FR ? ' ' : ''}: `;
-const fmt = p => p.type === 'toile' ? `${E.lignes[p.ligne].nom} ${p.l} × ${p.h} cm` : `${p.nom}`;
+const fmt = p => p.surMesure ? p.nom : p.type === 'toile' ? `${E.lignes[p.ligne].nom} ${p.l} × ${p.h} cm` : `${p.nom}`;
 
 // ---------- opslag ----------
 const store = {
@@ -20,11 +20,31 @@ const store = {
   sget(k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch { return null; } },
   sset(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch {} },
 };
+// ---------- sur mesure: prijs (zelfde regel als config/sur-mesure.json) ----------
+const SMC = E.surMesure || {};
+function prixSurMesure(ligne, l, h) {
+  const b = SMC.base, idx = SMC.indices?.[ligne] ?? 1, r = SMC.rabatCm || 0;
+  const ess = b.fixe + b.parCm2 * l * h;
+  const plus = idx > 1 ? Math.max((idx - 1) * SMC.prixToileCm2 * (l + r) * (h + r), SMC.plusValueMin || 0) : 0;
+  const net = ess + plus, opslag = Math.max(net * (SMC.opslagPct || 0) / 100, SMC.opslagMin || 0);
+  const a = SMC.arrondi || 1;
+  return Math.ceil((net + opslag) / a) * a;
+}
+const smDansLimites = (l, h) => Math.min(l, h) >= SMC.minCm && Math.min(l, h) <= SMC.maxCoteCourtCm && Math.max(l, h) <= SMC.maxCoteLongCm;
+const smSku = (ligne, l, h) => `EDA-SM-${E.lignes[ligne].code}-${l}x${h}`;
+// Maatwerk in de winkelwagen wordt een gewoon doek (type toile): staffel, bezorging en bestelbericht werken zo vanzelf.
+function produitSurMesure(ligne, l, h) {
+  const sku = smSku(ligne, l, h);
+  if (!E.produits[sku]) E.produits[sku] = { type: 'toile', surMesure: true, sku, ligne, format: `${l}x${h}`, l, h, prix: prixSurMesure(ligne, l, h), url: '/sur-mesure/', nom: fill(T.surMesure.nomPanier, { gamme: E.lignes[ligne].nom, l, h }) };
+  return E.produits[sku];
+}
+store.get('eda-panier', []).forEach(i => { const m = i.sm; if (m && E.lignes[m.ligne] && SMC.base && smDansLimites(m.l, m.h)) produitSurMesure(m.ligne, m.l, m.h); });
 let panier = store.get('eda-panier', []).filter(i => E.produits[i.sku] && i.qte > 0);
 const sauver = () => { store.set('eda-panier', panier); compte(); };
 function ajouter(sku, qte, mode) {
   const ex = panier.find(i => i.sku === sku && (i.mode || '') === (mode || ''));
-  if (ex) ex.qte += qte; else panier.push(mode ? { sku, qte, mode } : { sku, qte });
+  const p = E.produits[sku], sm = p?.surMesure ? { ligne: p.ligne, l: p.l, h: p.h } : null;
+  if (ex) ex.qte += qte; else panier.push({ sku, qte, ...(mode ? { mode } : {}), ...(sm ? { sm } : {}) });
   sauver();
   suivi('AddToCart', { content_ids: [sku], value: 0, currency: 'MAD' });
 }
@@ -188,15 +208,53 @@ if (blocs.length) {
   filtrer();
 }
 
-// ---------- sur mesure ----------
+// ---------- sur mesure: calculator ----------
 $$('[data-sur-mesure]').forEach(f => {
-  const maj = () => {
-    const n = Math.max(1, parseInt(f.n.value, 10) || 1);
-    let txt = fill(f.dataset.modele, { n, s: n > 1 ? UI.s : '', l: f.l.value || '?', h: f.h.value || '?', gamme: f.gamme.value });
+  const SM = T.surMesure, calc = f.hasAttribute('data-calc') && SMC.base;
+  const st = $('[data-qte]', f) ? stepper(f, () => maj()) : { get: () => Math.max(1, parseInt(f.n.value, 10) || 1) };
+  const ligne = () => (f.querySelector('input[name=gamme]:checked') || f.querySelector('input[name=gamme]'));
+  const entier = v => { const n = parseInt(v, 10); return Number.isFinite(n) && n > 0 ? n : 0; };
+  const voir = (sel, on) => { const el = $(sel, f); if (el) el.hidden = !on; return el; };
+  let courant = null;
+  function maj() {
+    const n = st.get(), L = ligne(), id = L.value, nom = L.dataset.nom || E.lignes[id]?.nom || L.value;
+    const l = entier(f.l.value), h = entier(f.h.value);
+    const base = { n, s: n > 1 ? UI.s : '', l: l || '?', h: h || '?', gamme: nom };
+    let txt = fill(f.dataset.modele, base);
+    courant = null;
+    if (calc) {
+      const ok = l && h && smDansLimites(l, h), petit = l && h && Math.min(l, h) < SMC.minCm;
+      voir('[data-sm-attente]', !(l && h));
+      const er = voir('[data-sm-erreur]', l && h && !ok);
+      if (er && l && h && !ok) er.textContent = petit ? fill(SM.tropPetit, { min: SMC.minCm }) : fill(SM.tropGrand, { court: SMC.maxCoteCourtCm, long: SMC.maxCoteLongCm });
+      voir('[data-sm-prix]', ok); voir('[data-sm-ajouter]', ok);
+      const std = voir('[data-sm-standard]', false);
+      if (ok) {
+        const p = produitSurMesure(id, l, h);
+        // staffel telt ook de doeken van dezelfde lijn die al in de winkelwagen zitten (zoals op de productpagina)
+        const autres = panier.filter(i => { const x = E.produits[i.sku]; return x.type === 'toile' && x.ligne === id && x.sku !== p.sku; }).reduce((a, i) => a + i.qte, 0);
+        const pal = palier(n + (R.compterParLigne ? autres : 0)), u = pal ? unit(p.prix, pal.pourcentage) : p.prix;
+        $('[data-sm-unit]', f).textContent = dh(u);
+        $('[data-sm-total]', f).innerHTML = n > 1 || pal ? `${n} × ${dh(u)} = <b>${dh(u * n)}</b>${pal ? ` · ${esc(pal.label)} ${pct(pal.pourcentage)}` : ''}${autres && pal ? ` <small>${esc(fill(UI.avecVos, { n: autres, s: autres > 1 ? UI.s : '', gamme: E.lignes[id].nom }))}</small>` : ''}` : '';
+        txt = fill(SM.messageCommande, { ...base, prix: dh(u), total: dh(u * n) });
+        courant = p;
+        // bestaat deze maat al als vast formaat? Dan tonen we die (goedkoper en direct leverbaar).
+        const s = [`EDA-${E.lignes[id].code}-${l}x${h}`, `EDA-${E.lignes[id].code}-${h}x${l}`].map(k => E.produits[k]).find(Boolean);
+        if (s && std) { std.hidden = false; $('span', std).textContent = fill(SM.standard, { gamme: nom, prix: dh(s.prix) }); const a = $('a', std); a.href = url(s.url); a.textContent = SM.standardLien; }
+      }
+      $('[data-sm-wa]', f).textContent = ok ? SM.commanderWa : l && h ? SM.demander : SM.commanderWa;
+    }
     if (f.remarque.value.trim()) txt += '\n' + f.remarque.value.trim();
     $('[data-sm-wa]', f).href = wa(txt);
     $('[data-sm-mail]', f).href = `mailto:${f.dataset.email}?subject=${encodeURIComponent(f.dataset.sujet || UI.sujetSurMesure)}&body=${encodeURIComponent(txt)}`;
-  };
+  }
+  $('[data-sm-ajouter]', f)?.addEventListener('click', () => {
+    if (!courant) return;
+    const q = st.get(); ajouter(courant.sku, q);
+    toast(`${esc(T.produit.ajoute)} · ${q} × ${esc(fmt(courant))} <a href="${url('/panier/')}">${esc(T.panier.titre)} →</a>`);
+    maj();
+  });
+  f.addEventListener('submit', e => e.preventDefault());
   f.addEventListener('input', maj); f.addEventListener('change', maj); maj();
 });
 
