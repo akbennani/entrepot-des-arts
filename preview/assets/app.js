@@ -182,6 +182,18 @@ if (blocs.length) {
   filtrer();
 }
 
+// ---------- sur mesure ----------
+$$('[data-sur-mesure]').forEach(f => {
+  const maj = () => {
+    const n = Math.max(1, parseInt(f.n.value, 10) || 1);
+    let txt = fill(f.dataset.modele, { n, s: n > 1 ? 's' : '', l: f.l.value || '?', h: f.h.value || '?', gamme: f.gamme.value });
+    if (f.remarque.value.trim()) txt += '\n' + f.remarque.value.trim();
+    $('[data-sm-wa]', f).href = wa(txt);
+    $('[data-sm-mail]', f).href = `mailto:${f.dataset.email}?subject=${encodeURIComponent(f.dataset.sujet || 'Sur mesure')}&body=${encodeURIComponent(txt)}`;
+  };
+  f.addEventListener('input', maj); f.addEventListener('change', maj); maj();
+});
+
 // ---------- scholenpakketten ----------
 $$('[data-pack-ecole]').forEach(b => b.addEventListener('click', () => {
   JSON.parse(b.dataset.packEcole).forEach(([sku, q]) => ajouter(sku, q));
