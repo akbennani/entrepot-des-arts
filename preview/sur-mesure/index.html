@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Toiles sur mesure · Entrepôt des Arts</title>
-<meta name="description" content="Toute dimension, montée à la main sur demande. Pour les très grands formats ou une mesure précise. Réponse sous 24 h.">
+<meta name="description" content="Toute dimension, montée à la main dans notre atelier au Maroc. Choisissez la toile et la dimension : le prix s’affiche tout de suite.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://entrepotdesarts.ma/sur-mesure/">
 <link rel="alternate" hreflang="fr" href="https://entrepotdesarts.ma/sur-mesure/"><link rel="alternate" hreflang="en" href="https://entrepotdesarts.ma/en/sur-mesure/"><link rel="alternate" hreflang="x-default" href="https://entrepotdesarts.ma/sur-mesure/">
-<meta property="og:title" content="Toiles sur mesure"><meta property="og:description" content="Toute dimension, montée à la main sur demande. Pour les très grands formats ou une mesure précise. Réponse sous 24 h."><meta property="og:image" content="https://entrepotdesarts.ma/assets/logo/avatar-social-blauw.png"><meta property="og:url" content="https://entrepotdesarts.ma/sur-mesure/"><meta property="og:locale" content="fr_MA">
+<meta property="og:title" content="Toiles sur mesure"><meta property="og:description" content="Toute dimension, montée à la main dans notre atelier au Maroc. Choisissez la toile et la dimension : le prix s’affiche tout de suite."><meta property="og:image" content="https://entrepotdesarts.ma/assets/logo/avatar-social-blauw.png"><meta property="og:url" content="https://entrepotdesarts.ma/sur-mesure/"><meta property="og:locale" content="fr_MA">
 <meta name="theme-color" content="#2C336F">
 <link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="manifest" href="../site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,17 +40,35 @@
 <button class="burger" type="button" aria-controls="menu" aria-expanded="false" data-burger><span class="vh">Menu</span><i></i><i></i><i></i></button>
 </div></header>
 <main id="contenu">
-<div class="wrap etroit"><nav class="fil" aria-label="Fil d’Ariane"><a href="../index.html">Accueil</a><span>/</span><span aria-current="page">Toiles sur mesure</span></nav><h1>Toiles sur mesure</h1><p class="lead">Toute dimension, montée à la main sur demande. Pour les très grands formats ou une mesure précise. Réponse sous 24 h.</p>
-<form class="formulaire sur-mesure" data-sur-mesure data-modele="Bonjour, je voudrais connaître le prix de {n} toile{s} sur mesure : {l} × {h} cm, toile {gamme}." data-email="contact@entrepotdesarts.ma" data-sujet="Sur mesure">
-<div class="deux"><label>Largeur (cm)<input name="l" type="number" inputmode="numeric" min="10" max="400" value="120" required></label>
-<label>Hauteur (cm)<input name="h" type="number" inputmode="numeric" min="10" max="400" value="180" required></label></div>
-<label>Toile<select name="gamme"><option>Essentiel</option><option>Atelier</option><option>Maître</option><option>Lin pur</option><option>Jute</option></select></label>
-<label>Nombre de toiles<input name="n" type="number" inputmode="numeric" min="1" max="999" value="1"></label>
-<label>Remarque (facultatif)<textarea name="remarque" rows="2"></textarea></label>
-<a class="btn large wa-btn" data-sm-wa target="_blank" rel="noopener" href="https://wa.me/212633481636?text=Bonjour%20Entrep%C3%B4t%20des%20Arts">Envoyer sur WhatsApp</a>
-<p><a data-sm-mail href="mailto:contact@entrepotdesarts.ma">ou par e-mail : contact@entrepotdesarts.ma</a></p>
+<div class="wrap etroit"><nav class="fil" aria-label="Fil d’Ariane"><a href="../index.html">Accueil</a><span>/</span><span aria-current="page">Toiles sur mesure</span></nav><h1>Toiles sur mesure</h1><p class="lead">Toute dimension, montée à la main dans notre atelier au Maroc. Choisissez la toile et la dimension : le prix s’affiche tout de suite.</p>
+<form class="formulaire sur-mesure calc" data-sur-mesure data-calc data-modele="Bonjour, je voudrais connaître le prix de {n} toile{s} sur mesure : {l} × {h} cm, toile {gamme}." data-email="contact@entrepotdesarts.ma" data-sujet="Sur mesure" novalidate>
+<fieldset class="sm-toiles"><legend>1. La toile</legend>
+<label class="sm-toile"><input type="radio" name="gamme" value="essentiel" data-nom="Essentiel" checked><span class="pastille"><span class="pts" role="img" aria-label="niveau 1 sur 3" style="--c:#A4513A"><i class="on"></i><i class=""></i><i class=""></i></span>Essentiel</span><small>Coton · 280 g/m²</small></label>
+<label class="sm-toile"><input type="radio" name="gamme" value="atelier" data-nom="Atelier"><span class="pastille"><span class="pts" role="img" aria-label="niveau 2 sur 3" style="--c:#A8792A"><i class="on"></i><i class="on"></i><i class=""></i></span>Atelier</span><small>Coton · 330 g/m²</small></label>
+<label class="sm-toile"><input type="radio" name="gamme" value="maitre" data-nom="Maître"><span class="pastille"><span class="pts" role="img" aria-label="niveau 3 sur 3" style="--c:#6F7F5E"><i class="on"></i><i class="on"></i><i class="on"></i></span>Maître</span><small>Lin mêlé · 390 g/m²</small></label>
+<label class="sm-toile"><input type="radio" name="gamme" value="lin-pur" data-nom="Lin pur"><span class="pastille"><i class="carre" style="background:#8C826C"></i>Lin pur</span><small>Lin · 390 g/m²</small></label>
+<label class="sm-toile"><input type="radio" name="gamme" value="jute" data-nom="Jute"><span class="pastille"><i class="carre" style="background:#6B5A48"></i>Jute</span><small>Jute · ±500 g/m²</small></label>
+</fieldset>
+<fieldset class="sm-dim"><legend>2. La dimension (cm)</legend>
+<div class="deux"><label>Largeur (cm)<input name="l" type="number" inputmode="numeric" min="15" max="999" placeholder="ex. 120" autocomplete="off"></label>
+<label>Hauteur (cm)<input name="h" type="number" inputmode="numeric" min="15" max="999" placeholder="ex. 180" autocomplete="off"></label></div>
+</fieldset>
+<div class="sm-nombre"><label for="sm-n">3. Le nombre de toiles</label><div class="stepper"><button type="button" data-moins aria-label="Moins">−</button><input id="sm-n" name="n" type="number" inputmode="numeric" min="1" max="999" value="1" data-qte><button type="button" data-plus aria-label="Plus">+</button></div></div>
+<div class="sm-resultat" aria-live="polite">
+<p class="sm-attente" data-sm-attente>Entrez la largeur et la hauteur pour voir le prix.</p>
+<p class="sm-erreur" data-sm-erreur hidden></p>
+<div data-sm-prix hidden><p class="prix-grand"><span data-sm-unit></span> <small>/ toile</small></p>
+<p class="total-ligne" data-sm-total></p>
+<p class="sm-indicatif">Prix indicatif. Nous le confirmons sur WhatsApp avant de monter vos toiles.</p></div>
+<p class="sm-standard" data-sm-standard hidden><span></span> <a href="#"></a></p>
+<button type="button" class="btn large" data-sm-ajouter hidden>Ajouter au panier</button>
+</div>
+<a class="btn large wa-btn" data-sm-wa target="_blank" rel="noopener" href="https://wa.me/212633481636?text=Bonjour%20Entrep%C3%B4t%20des%20Arts">Commander sur WhatsApp</a>
+<details class="sm-remarque"><summary>Remarque (facultatif)</summary><textarea name="remarque" rows="2" aria-label="Remarque (facultatif)"></textarea></details>
+<p class="note">Même remise que nos formats standard : −7 % dès 3 toiles, −15 % dès 10, −20 % dès 30 (même gamme, tous formats confondus).</p>
+<p class="note"><a data-sm-mail href="mailto:contact@entrepotdesarts.ma">ou par e-mail : contact@entrepotdesarts.ma</a></p>
 </form>
-<ul class="coches"><li>Prix sur demande, selon la dimension et la quantité.</li><li>Même châssis en pin nordique, avec traverses selon la taille.</li><li>Livraison partout au Maroc, paiement à la livraison.</li></ul></div>
+<ul class="coches"><li>Même châssis en pin nordique, avec traverse à partir de 100 cm.</li><li>Pour un format plus grand ou une demande particulière, écrivez-nous : réponse sous 24 h.</li><li>Livraison partout au Maroc, paiement à la livraison.</li></ul></div>
 </main>
 <footer class="pied"><div class="wrap pied-in">
 <div><img src="../assets/logo/logo-liggend-wit.svg" alt="Entrepôt des Arts" width="260" height="30" class="pied-logo"><p>Le spécialiste de la toile au Maroc. Toiles à peindre montées à la main.</p>

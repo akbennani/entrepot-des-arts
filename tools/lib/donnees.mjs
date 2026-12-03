@@ -30,6 +30,7 @@ export function chargerDonnees(racine, langue = 'fr') {
   const formatsCfg = cfg('config/formats.json');
   const { lignes } = cfg('config/lignes.json');
   const livraison = cfg('config/livraison.json');
+  const surMesure = cfg('config/sur-mesure.json');
   // Getallen in teksten komen uit config: {prixMin}, {frais}, {fraisMin}, {fraisMax}, {gratuitDes}, {nFormats}, {pct1}…{pct3}, {min1}…{min3}, {jours}.
   const ess = lignes.find(l => l.id === 'essentiel') || lignes[0];
   const zoneP = livraison.zones.find(z => Array.isArray(z.villes)) || livraison.zones[0];
@@ -83,7 +84,7 @@ export function chargerDonnees(racine, langue = 'fr') {
   // Lijnen zonder prijs op spieraam (matières): één pagina met maatkeuze en 'Demander le prix'.
   const formatsDe = l => l.formats === 'tous' ? formats : formats.filter(f => l.formats.includes(f.id));
 
-  return { langue, site, remises, formatsCfg, formats, formatsDe, lignes, livraison, t, toiles, rouleaux };
+  return { langue, site, remises, formatsCfg, formats, formatsDe, lignes, livraison, surMesure, t, toiles, rouleaux };
 }
 
 // Zelfde rekenregel als in assets/app.js (prixUnitaire): korting volgens staffel.
