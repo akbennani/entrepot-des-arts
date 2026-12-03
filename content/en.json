@@ -34,7 +34,7 @@
     "livraisonTitre": "Delivered to you, paid on delivery",
     "livraisonPoints": [
       "Casablanca and Marrakech: we deliver ourselves, {frais} DH, free delivery from {gratuitDes} DH.",
-      "Everywhere else in Morocco by courier.",
+      "Everywhere else in Morocco by Ameex courier, at cost: {fraisMin} to {fraisMax} DH depending on the city.",
       "Pay cash on delivery. No account needed.",
       "Returns within {jours} days if the canvas has not been used."
     ]
@@ -151,7 +151,7 @@
     "supprimer": "Remove",
     "encore": "{n} more {gamme} canvas{s} for the {palier} (−{pct}%)",
     "palierAtteint": "{palier}: −{pct}% on your {n} {gamme} canvases",
-    "livraisonInfo": "Delivery: Casablanca and Marrakech {frais} DH, free from {gratuitDes} DH · elsewhere in Morocco by courier.",
+    "livraisonInfo": "Delivery: Casablanca and Marrakech {frais} DH, free from {gratuitDes} DH · elsewhere in Morocco {fraisMin} to {fraisMax} DH, at cost.",
     "encoreGratuit": "{montant} more for free delivery in Casablanca and Marrakech."
   },
   "commande": {
@@ -271,7 +271,7 @@
   },
   "livraisonPage": {
     "titre": "Delivery and payment",
-    "intro": "We deliver everywhere in Morocco. You pay cash on delivery.",
+    "intro": "We deliver everywhere in Morocco. Outside Casablanca and Marrakech, delivery is charged at cost: we make no money on it. You pay on delivery, in cash.",
     "paiementTitre": "Payment",
     "paiementTexte": "Cash on delivery. Before dispatch, we call you or write on WhatsApp to confirm the order.",
     "retourTitre": "Returns",
@@ -315,7 +315,7 @@
     },
     {
       "q": "How much is delivery?",
-      "r": "Casablanca and Marrakech: {frais} DH, free delivery from {gratuitDes} DH. Elsewhere in Morocco: by courier, see the Delivery page."
+      "r": "Casablanca and Marrakech: {frais} DH, free delivery from {gratuitDes} DH. Elsewhere in Morocco: by Ameex courier, at cost, {fraisMin} to {fraisMax} DH depending on the city. We make no money on delivery."
     },
     {
       "q": "How does volume pricing work?",
@@ -531,7 +531,8 @@
       "aConfirmer": "(to be confirmed)",
       "retraitComment": "You come to us",
       "retraitDelai": "By appointment",
-      "gratuit": "Free"
+      "gratuit": "Free",
+      "virgule": ", "
     },
     "faqTitre": "Frequently asked questions",
     "email": "E-mail",

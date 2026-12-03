@@ -65,7 +65,7 @@ const fiche = (L) => [
 ];
 
 const points = L => `<span class="pts" aria-label="${esc(remplir(U.niveau, { n: L.niveau }))}" style="--c:${L.couleur}">${[1, 2, 3].map(i => `<i class="${i <= L.niveau ? 'on' : ''}"></i>`).join('')}</span>`;
-const carav = (classe = '') => `<span class="caravaggio ${classe}">${site.caravaggio?.logo ? `<img src="${asset(site.caravaggio.logo)}" alt="Caravaggio" height="22">` : ''}<span>${esc(t.caravaggio)}</span></span>`;
+const carav = (classe = '') => `<span class="caravaggio ${classe}">${site.caravaggio?.logo ? `<img src="${asset(site.caravaggio.logo)}" alt="Caravaggio" height="44" width="44">` : ''}<span>${esc(t.caravaggio)}</span></span>`;
 // Echte productfoto's (assets/img/produits/<naam>.jpg) gaan voor; zonder foto blijft de tekening.
 const photo = (nom, alt, sinon, lazy = true) => existsSync(join(RACINE, `assets/img/produits/${nom}.jpg`))
   ? `<img class="visuel photo" src="${asset(`/assets/img/produits/${nom}.jpg`)}" alt="${esc(alt)}" width="1000" height="1000"${lazy ? ' loading="lazy"' : ''}>` : sinon();
@@ -391,9 +391,9 @@ ajouter('/livraison/', {
   titre: t.livraisonPage.titre, description: t.livraisonPage.intro,
   corps: `<div class="wrap etroit">${fil([[t.livraisonPage.titre]])}<h1>${esc(t.livraisonPage.titre)}</h1><p class="lead">${esc(t.livraisonPage.intro)}</p>
 <table class="specs large"><thead><tr><th>${esc(LV.ou)}</th><th>${esc(LV.comment)}</th><th>${esc(LV.delai)}</th><th>${esc(LV.frais)}</th></tr></thead><tbody>
-${livraison.zones.map(z => `<tr><td>${Array.isArray(z.villes) ? esc(z.villes.join(LV.et)) : esc(LV.resteMaroc)}</td><td>${esc(z.mode)}</td><td>${esc(z.delai)}</td><td>${dh(z.frais)}${z.gratuitDes != null ? esc(remplir(LV.gratuitDes, { prix: dh(z.gratuitDes) })) : ''}${z.provisoire ? ` <small>${esc(LV.aConfirmer)}</small>` : ''}</td></tr>`).join('')}
+${livraison.zones.map(z => `<tr><td>${Array.isArray(z.villes) ? esc(z.villes.length > 2 ? z.villes.slice(0, -1).join(LV.virgule) + LV.et + z.villes.at(-1) : z.villes.join(LV.et)) : esc(LV.resteMaroc)}</td><td>${esc(z.mode)}</td><td>${esc(z.delai)}</td><td>${dh(z.frais)}${z.gratuitDes != null ? esc(remplir(LV.gratuitDes, { prix: dh(z.gratuitDes) })) : ''}${z.provisoire ? ` <small>${esc(LV.aConfirmer)}</small>` : ''}</td></tr>`).join('')}
 ${livraison.retrait.actif ? `<tr><td>${esc(livraison.retrait.nom)}</td><td>${esc(LV.retraitComment)}</td><td>${esc(LV.retraitDelai)}</td><td>${esc(LV.gratuit)}</td></tr>` : ''}</tbody></table>
-${livraison.zones.filter(z => z.messageGrandFormat).map(z => `<p class="note">${esc(z.messageGrandFormat)}</p>`).join('')}
+${livraison.poids?.note ? `<p class="note">${esc(livraison.poids.note)}</p>` : ''}
 <h2>${esc(t.livraisonPage.paiementTitre)}</h2><p>${esc(t.livraisonPage.paiementTexte)}</p>
 <h2>${esc(t.livraisonPage.retourTitre)}</h2><p>${esc(remplir(t.livraisonPage.retourTexte, vars))}</p></div>`,
 });

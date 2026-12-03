@@ -61,9 +61,9 @@ function calcul(items, { ville = '', mode = 'livraison' } = {}) {
   if (mode === 'retrait') liv = { frais: 0, texte: E.livraison.retrait.nom };
   else if (ville) {
     const z = zone(ville);
-    const grand = z.coteMaxCm && lignes.some(l => l.p.type === 'rouleau' || Math.max(l.p.l, l.p.h) > z.coteMaxCm);
-    if (grand) liv = { frais: null, texte: z.messageGrandFormat, contact: true };
-    else { const g = z.gratuitDes != null && sousTotal >= z.gratuitDes; liv = { frais: g ? 0 : z.frais, texte: `${z.mode}${g ? UI.gratuiteSuffixe : ''}`, provisoire: z.provisoire }; }
+    const P = E.livraison.poids, lourd = P && z.gratuitDes == null && lignes.some(l => l.p.type === 'rouleau' || Math.max(l.p.l, l.p.h) >= P.coteCm);
+    const g = z.gratuitDes != null && sousTotal >= z.gratuitDes;
+    liv = { frais: g ? 0 : z.frais, texte: `${z.mode}${g ? UI.gratuiteSuffixe : ''}`, provisoire: z.provisoire, note: lourd ? P.note : '' };
   }
   const indices = Object.entries(parLigne).map(([g, n]) => {
     const nx = prochain(n), pal = palier(n), nom = E.lignes[g].nom;
@@ -221,6 +221,7 @@ function texteCommande(c, numero, client) {
   if (!client) l.push(`*${d2(T.panier.total)}${dh(c.sousTotal)}*${UI.plusLivraison}`);
   else {
     l.push(`${d2(T.panier.livraison)}${c.liv.frais == null ? c.liv.texte : c.liv.frais === 0 ? `${UI.gratuite} (${c.liv.texte.replace(UI.gratuiteSuffixe, '')})` : `${dh(c.liv.frais)} (${c.liv.texte})`}`);
+    if (c.liv.note) l.push(`_${c.liv.note}_`);
     l.push(`*${d2(T.panier.total)}${dh(c.total)}*${c.liv.frais == null ? UI.plusLivraison : ''}`, '');
     l.push(`*${UI.client}*`, `${deux('nom')}${client.nom}`, `${deux('telephone')}${client.telephone}`, `${deux('ville')}${client.ville}`, client.mode === 'retrait' ? `${deux('retrait')}${E.livraison.retrait.nom}` : `${deux('adresse')}${client.adresse}`);
     if (client.etablissement) l.push(`${deux('etablissement')}${client.nomEtablissement}${client.ice ? ` · ICE ${client.ice}` : ''}`);
@@ -239,7 +240,7 @@ ${editable ? `<button type="button" class="lien retirer" data-suppr="${k}">${esc
 }
 function totauxHTML(c) {
   return `<dl class="totaux"><div><dt>${esc(T.panier.sousTotal)}</dt><dd>${dh(c.brut)}</dd></div>${c.remise ? `<div class="remise"><dt>${esc(T.panier.remises)}</dt><dd>−${dh(c.remise)}</dd></div>` : ''}
-<div><dt>${esc(T.panier.livraison)}</dt><dd>${c.liv.frais == null ? `<small>${esc(c.liv.texte)}</small>` : c.liv.frais === 0 ? esc(UI.gratuite) : dh(c.liv.frais)}${c.liv.provisoire ? ` <small>${esc(UI.aConfirmer)}</small>` : ''}</dd></div>
+<div><dt>${esc(T.panier.livraison)}</dt><dd>${c.liv.frais == null ? `<small>${esc(c.liv.texte)}</small>` : c.liv.frais === 0 ? esc(UI.gratuite) : dh(c.liv.frais)}${c.liv.provisoire ? ` <small>${esc(UI.aConfirmer)}</small>` : ''}</dd></div>${c.liv.note ? `<p class="note">${esc(c.liv.note)}</p>` : ''}
 <div class="total"><dt>${esc(T.panier.total)}</dt><dd>${dh(c.total)}</dd></div></dl>`;
 }
 const panierEl = $('[data-panier]');

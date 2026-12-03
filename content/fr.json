@@ -32,7 +32,7 @@
     "livraisonTitre": "Livrée chez vous, payée à la livraison",
     "livraisonPoints": [
       "Casablanca et Marrakech : nous livrons nous-mêmes, {frais} DH, livraison gratuite dès {gratuitDes} DH.",
-      "Partout ailleurs au Maroc par transporteur.",
+      "Ailleurs au Maroc par Ameex, au prix coûtant : de {fraisMin} à {fraisMax} DH selon la ville.",
       "Paiement en espèces à la livraison. Pas de compte à créer.",
       "Retour sous {jours} jours si la toile n’a pas servi."
     ]
@@ -149,7 +149,7 @@
     "supprimer": "Retirer",
     "encore": "Encore {n} toile{s} {gamme} pour le {palier} (−{pct} %)",
     "palierAtteint": "{palier} : −{pct} % sur vos {n} toiles {gamme}",
-    "livraisonInfo": "Livraison : Casablanca et Marrakech {frais} DH, gratuite dès {gratuitDes} DH · ailleurs au Maroc par transporteur.",
+    "livraisonInfo": "Livraison : Casablanca et Marrakech {frais} DH, gratuite dès {gratuitDes} DH · ailleurs au Maroc {fraisMin} à {fraisMax} DH, au prix coûtant.",
     "encoreGratuit": "Encore {montant} pour la livraison gratuite à Casablanca et Marrakech."
   },
   "commande": {
@@ -269,7 +269,7 @@
   },
   "livraisonPage": {
     "titre": "Livraison et paiement",
-    "intro": "Nous livrons partout au Maroc. Vous payez à la livraison, en espèces.",
+    "intro": "Nous livrons partout au Maroc. Hors Casablanca et Marrakech, la livraison est facturée au prix coûtant : nous ne gagnons rien dessus. Vous payez à la livraison, en espèces.",
     "paiementTitre": "Paiement",
     "paiementTexte": "Paiement à la livraison, en espèces. Avant l’envoi, nous vous appelons ou vous écrivons sur WhatsApp pour confirmer la commande.",
     "retourTitre": "Retour",
@@ -313,7 +313,7 @@
     },
     {
       "q": "Combien coûte la livraison ?",
-      "r": "Casablanca et Marrakech : {frais} DH, livraison gratuite dès {gratuitDes} DH. Ailleurs au Maroc : par transporteur, voir la page Livraison."
+      "r": "Casablanca et Marrakech : {frais} DH, livraison gratuite dès {gratuitDes} DH. Ailleurs au Maroc : par Ameex, au prix coûtant, de {fraisMin} à {fraisMax} DH selon la ville. Nous ne gagnons rien sur la livraison."
     },
     {
       "q": "Comment fonctionne le prix dégressif ?",
@@ -529,7 +529,8 @@
       "aConfirmer": "(à confirmer)",
       "retraitComment": "Vous passez nous voir",
       "retraitDelai": "Sur rendez-vous",
-      "gratuit": "Gratuit"
+      "gratuit": "Gratuit",
+      "virgule": ", "
     },
     "faqTitre": "Questions fréquentes",
     "email": "E-mail",

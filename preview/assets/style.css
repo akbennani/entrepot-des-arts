@@ -252,7 +252,7 @@ legend{font-weight:600;margin-bottom:8px}
 
 /* Caravaggio als kenmerk van het doek (geen distributeurstekst) */
 .caravaggio{display:inline-flex;align-items:center;gap:8px;font:500 13px/1.2 var(--f-mono);font-style:normal;letter-spacing:.02em;color:var(--gris);vertical-align:middle}
-.caravaggio img{height:22px;width:auto}
+.caravaggio img{height:44px;width:auto}
 .origine .caravaggio{display:flex;justify-content:center;margin-top:6px}
 details .caravaggio{margin-top:10px}
 .caravaggio.sur-bleu{color:#fff;opacity:.85}.caravaggio.sur-bleu img{filter:brightness(0) invert(1)}
@@ -315,7 +315,7 @@ details .caravaggio{margin-top:10px}
 }
 /* À propos: Caravaggio groot */
 .caravaggio.grand{font-size:15px;color:var(--encre);padding:10px 14px;border:1px solid var(--ligne);margin:4px 0 8px}
-.caravaggio.grand img{height:36px}
+.caravaggio.grand img{height:96px}
 .fil{align-items:center;padding:6px 0 4px}.fil a{padding:11px 0}
 .bloc-sur-mesure{border:1px solid var(--ligne);padding:20px;margin:24px 0;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
 .bloc-sur-mesure p{margin:0}

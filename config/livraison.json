@@ -1,5 +1,5 @@
 {
-  "_uitleg": "Bezorging. frais in MAD; gratuitDes = gratis vanaf dit bedrag (null = nooit gratis). OPEN punt 5: kosten buiten Casablanca en Marrakech.",
+  "_uitleg": "Bezorging. frais in MAD; gratuitDes = gratis vanaf dit bedrag (null = nooit gratis). Buiten Casablanca en Marrakech: Ameex tegen kostprijs (besluit K, 3 dec: geen winst op bezorging). Tarieven van ameex.ma/fr/tarifs (3 dec 2026): 35/40/45 MAD per stad. Ameex heeft geen maximale maat, alleen gewichtsklassen tot 30 kg; de toeslag boven 5 kg is niet gepubliceerd, daarom notePoids. Zones met een lijst gaan voor 'autres'.",
   "zones": [
     {
       "id": "propre",
@@ -17,19 +17,57 @@
       }
     },
     {
-      "id": "transporteur",
-      "villes": "autres",
-      "mode": "Transporteur (Sendit ou Ameex)",
+      "id": "ameex-35",
+      "villes": [
+        "Rabat",
+        "Kénitra",
+        "Fès",
+        "Tanger",
+        "Agadir"
+      ],
+      "mode": "Ameex, au prix coûtant",
+      "delai": "2 à 4 jours",
+      "frais": 35,
+      "gratuitDes": null,
+      "provisoire": true,
+      "en": {
+        "mode": "Ameex courier, at cost",
+        "delai": "2 to 4 days"
+      }
+    },
+    {
+      "id": "ameex-40",
+      "villes": [
+        "Mohammédia",
+        "El Jadida",
+        "Settat",
+        "Safi",
+        "Khouribga",
+        "Tétouan",
+        "Oujda",
+        "Taza"
+      ],
+      "mode": "Ameex, au prix coûtant",
       "delai": "2 à 4 jours",
       "frais": 40,
       "gratuitDes": null,
       "provisoire": true,
-      "coteMaxCm": 40,
-      "messageGrandFormat": "Grand format hors Casablanca et Marrakech : nous vous contactons pour la livraison.",
       "en": {
-        "mode": "Courier (Sendit or Ameex)",
-        "delai": "2 to 4 days",
-        "messageGrandFormat": "Large size outside Casablanca and Marrakech: we will contact you about delivery."
+        "mode": "Ameex courier, at cost",
+        "delai": "2 to 4 days"
+      }
+    },
+    {
+      "id": "ameex-45",
+      "villes": "autres",
+      "mode": "Ameex, au prix coûtant",
+      "delai": "2 à 5 jours",
+      "frais": 45,
+      "gratuitDes": null,
+      "provisoire": true,
+      "en": {
+        "mode": "Ameex courier, at cost",
+        "delai": "2 to 5 days"
       }
     }
   ],
@@ -64,6 +102,7 @@
     "Béni Mellal",
     "Khouribga",
     "Oujda",
+    "Taza",
     "Nador",
     "Al Hoceïma",
     "Ifrane",
@@ -95,6 +134,7 @@
       "Béni Mellal",
       "Khouribga",
       "Oujda",
+      "Taza",
       "Nador",
       "Al Hoceïma",
       "Ifrane",
@@ -104,5 +144,13 @@
       "Dakhla",
       "Other city"
     ]
+  },
+  "poids": {
+    "_uitleg": "Ameex rekent een toeslag boven 5 kg (bedrag niet gepubliceerd). Geldt alleen buiten de eigen zone, voor rollen en doeken met een zijde vanaf coteCm. Blokkeert de bestelling niet.",
+    "coteCm": 100,
+    "note": "Grand format ou rouleau : un supplément de poids du transporteur peut s’ajouter, au prix coûtant. Nous vous le confirmons avant l’envoi.",
+    "en": {
+      "note": "Large size or roll: a courier weight surcharge may apply, at cost. We confirm it with you before dispatch."
+    }
   }
 }
