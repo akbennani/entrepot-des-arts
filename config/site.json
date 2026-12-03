@@ -1,0 +1,48 @@
+{
+  "_uitleg": "Algemene gegevens van de winkel. Pas hier contact, bedrijfsgegevens en koppelingen aan. Na een wijziging bouwt GitHub de site automatisch opnieuw.",
+  "nom": "Entrepôt des Arts",
+  "domaine": "https://entrepotdesarts.ma",
+  "whatsapp": "212633481636",
+  "telephone": "+212 633 481 636",
+  "email": "contact@entrepotdesarts.ma",
+  "horaires": "Lun–ven 9h00–18h00 · sam 9h00–13h00",
+  "ville": "Casablanca",
+  "societe": {
+    "_uitleg": "OPEN punt 6: gegevens van de nieuwe vennootschap. Zolang hier 'à compléter' staat, mag de site niet live.",
+    "raisonSociale": "Entrepôt des Arts (société en cours de constitution)",
+    "formeJuridique": "à compléter",
+    "rc": "à compléter",
+    "ice": "à compléter",
+    "if": "à compléter",
+    "adresse": "à compléter",
+    "cndp": "à compléter",
+    "directeurPublication": "à compléter",
+    "hebergeur": "GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis)"
+  },
+  "commandes": {
+    "_uitleg": "formulaireUrl: adres van een bestelformulier-dienst (bijv. Formspree) die elke bestelling naar het e-mailadres stuurt. Leeg = de bestelling wordt als WhatsApp-bericht verstuurd.",
+    "formulaireUrl": "",
+    "prefixeNumero": "EDA",
+    "statuts": ["Nouvelle", "Confirmée", "Expédiée", "Livrée", "Refusée"]
+  },
+  "paiement": {
+    "_uitleg": "virementEcoles: true zet voor scholen de keuze 'virement sur facture' aan (OPEN, K beslist).",
+    "livraison": true,
+    "virementEcoles": false
+  },
+  "mesure": {
+    "_uitleg": "Vul de ID's in om de Meta-pixel en Google Analytics aan te zetten. Ze laden pas na toestemming in de cookiemelding.",
+    "metaPixelId": "",
+    "googleAnalyticsId": ""
+  },
+  "banniere": {
+    "_uitleg": "Lanceringsaanbieding of mededeling bovenaan. actif: true om te tonen.",
+    "actif": false,
+    "texte": "",
+    "jusquAu": ""
+  },
+  "indexation": {
+    "_uitleg": "Zet op true zodra de site live gaat, dan mogen Google en anderen de pagina's opnemen.",
+    "autoriser": false
+  }
+}

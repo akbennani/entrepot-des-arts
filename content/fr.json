@@ -1,0 +1,239 @@
+{
+  "_uitleg": "Alle teksten van de site in het Frans. Later komt hier een ar.json naast (Arabisch). Tekst tussen {accolades} wordt ingevuld uit config (bijv. {email}). Kleine HTML (<b>, <a>) mag.",
+  "langue": "fr",
+  "direction": "ltr",
+
+  "barreHaut": "Livraison partout au Maroc · Paiement à la livraison",
+  "menu": { "toiles": "Toiles", "rouleaux": "Rouleaux", "ecoles": "Écoles et ateliers", "panier": "Panier", "recherche": "Rechercher une taille, ex. 40x50" },
+  "origine": "Montées à la main au Maroc, avec du bois nordique et des toiles italiennes.",
+
+  "accueil": {
+    "titre": "Une toile. Bien faite. En quantité.",
+    "intro": "Toiles sur châssis en 23 formats, de 20 × 20 à 150 × 200 cm. Commandez en ligne, payez à la livraison. Plus vous en prenez, moins vous payez la toile.",
+    "cta": "Voir les toiles",
+    "ctaEcoles": "Écoles et ateliers",
+    "staffelTitre": "Prix dégressif, toutes tailles confondues",
+    "staffelTexte": "La remise compte toutes les toiles d’une même gamme dans votre panier. Mélangez les formats comme vous voulez : 15 × 30×40 et 15 × 40×50, c’est le prix classe.",
+    "gammesTitre": "Trois toiles, les mêmes formats",
+    "gammesTexte": "Choisissez la qualité, le format suit.",
+    "ecolesTitre": "Pour les écoles et les ateliers",
+    "ecolesTexte": "Packs classe de 30 toiles, formats mélangés, facture au nom de l’établissement. Vous commandez directement, comme tout le monde.",
+    "livraisonTitre": "Livrée chez vous, payée à la porte",
+    "livraisonPoints": [
+      "Casablanca et Marrakech : nous livrons nous-mêmes, 30 DH, gratuit dès 600 DH.",
+      "Partout ailleurs au Maroc par transporteur.",
+      "Paiement en espèces à la livraison. Pas de compte à créer.",
+      "Retour sous 7 jours si la toile n’a pas servi."
+    ]
+  },
+
+  "toiles": {
+    "titre": "Toiles sur châssis",
+    "intro": "Toutes nos toiles sont tendues à la main sur un châssis en pin nordique de 20 mm, agrafées au dos, avec une traverse à partir de 100 cm.",
+    "filtres": { "gamme": "Gamme", "forme": "Forme", "taille": "Taille", "profondeur": "Profondeur", "tout": "Tout", "portrait": "Portrait", "carre": "Carré", "petit": "Jusqu’à 50 cm", "moyen": "51 à 90 cm", "grand": "100 cm et plus", "reinitialiser": "Tout afficher", "resultats": "toiles" },
+    "aPartirDe": "à partir de {prix} au prix carton",
+    "parPiece": "la toile"
+  },
+
+  "produit": {
+    "choix": { "1": "1 toile", "3": "Lot de 3", "carton": "Carton de {n}", "30": "Pack classe 30" },
+    "parPiece": "/ toile",
+    "economie": "−{pct} %",
+    "quantite": "Quantité",
+    "ajouter": "Ajouter au panier",
+    "ajoute": "Ajouté au panier",
+    "aussiEn": "Aussi en",
+    "specs": "Fiche technique",
+    "livraison": "Livraison et paiement",
+    "faq": "Questions fréquentes",
+    "whatsapp": "Commander sur WhatsApp",
+    "remiseInfo": "La remise compte toutes vos toiles {gamme}, tous formats confondus.",
+    "champs": { "gamme": "Gamme", "format": "Format", "toile": "Toile", "composition": "Composition", "grammage": "Grammage", "apprêt": "Apprêt", "grain": "Grain", "chassis": "Châssis", "profondeur": "Profondeur", "traverse": "Traverse", "origine": "Origine", "reference": "Référence", "carton": "Carton" },
+    "origineFiche": "Toile : italienne · Châssis : pin nordique · Montage : à la main, dans notre atelier au Maroc",
+    "chassisTexte": "Pin nordique, séché et droit",
+    "traverseOui": "Oui",
+    "traverseNon": "Non (à partir de 100 cm)",
+    "galerie": { "trame": "Le grain de la toile", "cote": "Le chant : 20 mm", "dos": "Le dos : agrafes et traverse", "cotes": "Les dimensions", "contenu": "Ce que contient le carton" },
+    "contenuCarton": "{n} toiles {gamme} {format} cm, emballées dans un carton kraft fermé.",
+    "provisoire": "Gamme en préparation : les informations et les prix de cette page sont provisoires."
+  },
+
+  "rouleaux": {
+    "titre": "Toile en rouleau",
+    "intro": "Pour tendre vous-même ou couper sur mesure. Vendue au mètre (largeur 2,10 m) ou au rouleau entier de 10 m, 10 % moins cher que le mètre.",
+    "auMetre": "Au mètre",
+    "rouleauEntier": "Rouleau entier ({m} m)",
+    "metres": "Mètres",
+    "rouleaux": "Rouleaux",
+    "parMetre": "/ m",
+    "largeur": "Largeur"
+  },
+
+  "panier": {
+    "titre": "Votre panier",
+    "vide": "Votre panier est vide.",
+    "continuer": "Continuer les achats",
+    "sousTotal": "Sous-total",
+    "remises": "Remises",
+    "livraison": "Livraison",
+    "livraisonCalculee": "calculée à l’étape suivante",
+    "total": "Total",
+    "commander": "Commander · paiement à la livraison",
+    "whatsapp": "Envoyer ce panier sur WhatsApp",
+    "supprimer": "Retirer",
+    "encore": "Encore {n} toile{s} {gamme} pour le {palier} (−{pct} %)",
+    "palierAtteint": "{palier} : −{pct} % sur vos {n} toiles {gamme}"
+  },
+
+  "commande": {
+    "titre": "Commande",
+    "intro": "Une seule page, sans compte. Nous vous appelons ou vous écrivons sur WhatsApp pour confirmer avant l’envoi.",
+    "nom": "Nom et prénom",
+    "telephone": "Téléphone",
+    "telephoneAide": "Pour confirmer la commande et la livraison.",
+    "ville": "Ville",
+    "adresse": "Adresse",
+    "remarque": "Remarque (facultatif)",
+    "mode": "Livraison",
+    "etablissement": "Je commande pour un établissement (école, atelier, entreprise)",
+    "nomEtablissement": "Nom de l’établissement",
+    "ice": "ICE",
+    "factureInfo": "La facture sera établie au nom de l’établissement.",
+    "paiement": "Paiement",
+    "paiementLivraison": "Paiement à la livraison (espèces)",
+    "paiementVirement": "Virement sur facture (établissements)",
+    "cgv": "J’accepte les <a href=\"{cgv}\">conditions générales de vente</a>.",
+    "confirmer": "Confirmer la commande · paiement à la livraison",
+    "confirmerWhatsapp": "Confirmer la commande sur WhatsApp",
+    "envoi": "Envoi en cours…",
+    "erreur": "La commande n’a pas pu être envoyée. Réessayez ou envoyez-la sur WhatsApp.",
+    "requis": "Merci de remplir ce champ.",
+    "telInvalide": "Numéro marocain attendu, ex. 06 12 34 56 78.",
+    "cgvRequis": "Merci d’accepter les conditions générales."
+  },
+
+  "merci": {
+    "titre": "Merci, c’est noté.",
+    "texte": "Votre commande <b>{numero}</b> est enregistrée. Nous vous contactons rapidement pour la confirmer avant l’envoi.",
+    "texteWhatsapp": "Votre commande <b>{numero}</b> est prête dans WhatsApp. Envoyez le message pour la confirmer ; nous vous répondons rapidement.",
+    "suivre": "Suivre sur WhatsApp",
+    "retour": "Retour à l’accueil"
+  },
+
+  "ecoles": {
+    "titre": "Écoles et ateliers",
+    "intro": "Pour les écoles d’art, les lycées, les associations et les ateliers. Même prix pour tout le monde, mais plus vous prenez, plus la toile baisse.",
+    "points": [
+      "<b>Pack classe 30</b> : 30 toiles Essentiel, formats mélangés si vous voulez, au prix classe (−20 %).",
+      "<b>Facture</b> au nom de l’établissement, avec votre ICE. Cochez simplement « Je commande pour un établissement ».",
+      "<b>Livraison à l’école</b> à Casablanca et Marrakech par nos soins.",
+      "<b>Une question ?</b> Écrivez-nous sur WhatsApp, nous répondons dans la journée."
+    ],
+    "packsTitre": "Packs prêts à commander",
+    "packs": [
+      { "nom": "Pack classe mixte", "texte": "10 × 30×40, 10 × 40×50, 10 × 50×70", "lignes": [["essentiel","30x40",10],["essentiel","40x50",10],["essentiel","50x70",10]] },
+      { "nom": "Pack classe 40×50", "texte": "30 × 40×50", "lignes": [["essentiel","40x50",30]] },
+      { "nom": "Pack débutants", "texte": "15 × 24×30, 15 × 30×40", "lignes": [["essentiel","24x30",15],["essentiel","30x40",15]] }
+    ],
+    "ajouterPack": "Ajouter le pack"
+  },
+
+  "quelleToile": {
+    "titre": "Quelle toile choisir ?",
+    "intro": "Trois toiles, les mêmes formats, le même châssis. Ce qui change : le poids et la matière de la toile.",
+    "conseil": [
+      "<b>Vous débutez, vous enseignez, vous peignez beaucoup ?</b> Essentiel.",
+      "<b>Vous travaillez en couches épaisses ou au couteau ?</b> Atelier, plus lourde.",
+      "<b>Portrait, huile, une pièce qui doit durer ?</b> Lin."
+    ]
+  },
+
+  "livraisonPage": {
+    "titre": "Livraison et paiement",
+    "intro": "Nous livrons partout au Maroc. Vous payez à la livraison, en espèces.",
+    "paiementTitre": "Paiement",
+    "paiementTexte": "Paiement à la livraison, en espèces. Avant l’envoi, nous vous appelons ou vous écrivons sur WhatsApp pour confirmer la commande.",
+    "retourTitre": "Retour",
+    "retourTexte": "Retour possible sous {jours} jours si la toile n’a pas servi et est dans son emballage. Écrivez-nous sur WhatsApp ou par e-mail."
+  },
+
+  "aPropos": {
+    "titre": "À propos",
+    "texte": [
+      "Nos toiles sont montées à la main dans notre atelier au Maroc. Le bois des châssis est un pin nordique, séché et droit, qui ne travaille pas. Les toiles, coton et lin, viennent d’Italie, apprêtées et prêtes à peindre. Nous les tendons, les agrafons au dos et les contrôlons une par une.",
+      "Nous faisons une chose : la toile sur châssis. Toujours la même qualité, en 23 formats, à l’unité ou au carton. Pour les écoles, les ateliers et tous ceux qui peignent souvent."
+    ]
+  },
+
+  "contact": {
+    "titre": "Contact",
+    "intro": "Le plus rapide : WhatsApp. Nous répondons dans la journée.",
+    "formTitre": "Écrire un message",
+    "nom": "Nom",
+    "message": "Message",
+    "envoyer": "Envoyer sur WhatsApp"
+  },
+
+  "faq": [
+    { "q": "Comment je paie ?", "r": "À la livraison, en espèces. Pas de carte, pas de compte à créer." },
+    { "q": "Combien coûte la livraison ?", "r": "Casablanca et Marrakech : 30 DH, gratuite dès 600 DH. Ailleurs au Maroc : par transporteur, voir la page Livraison." },
+    { "q": "Comment marche le prix dégressif ?", "r": "On compte toutes les toiles d’une même gamme dans le panier, tous formats confondus. Dès 3 toiles : −7 %. Dès 10 : −15 %. Dès 30 : −20 %." },
+    { "q": "Je peux mélanger les formats ?", "r": "Oui. 5 × 30×40 et 5 × 40×50 font 10 toiles Essentiel, donc le prix carton." },
+    { "q": "Quelle est la différence entre les gammes ?", "r": "Le poids et la matière de la toile. Essentiel : coton 280 g/m². Atelier : coton 330 g/m², plus dense. Lin : toile de lin. Même châssis pour toutes." },
+    { "q": "Les toiles sont-elles prêtes à peindre ?", "r": "Oui. Elles sont apprêtées (2 couches), pour l’huile et l’acrylique." },
+    { "q": "Je peux retourner une toile ?", "r": "Oui, sous 7 jours, si elle n’a pas servi et est dans son emballage." },
+    { "q": "Vous faites des factures pour les écoles ?", "r": "Oui. Cochez « Je commande pour un établissement » et indiquez le nom et l’ICE." }
+  ],
+
+  "pied": {
+    "texte": "Toiles sur châssis montées à la main au Maroc.",
+    "liens": "Informations",
+    "aide": "Aide",
+    "cgv": "Conditions générales de vente",
+    "mentions": "Mentions légales",
+    "confidentialite": "Confidentialité",
+    "copyright": "© {annee} Entrepôt des Arts"
+  },
+
+  "cookies": {
+    "texte": "Nous utilisons des cookies de mesure d’audience pour améliorer le site. Vous pouvez refuser.",
+    "accepter": "Accepter",
+    "refuser": "Refuser"
+  },
+
+  "whatsapp": {
+    "bouton": "WhatsApp",
+    "bonjour": "Bonjour Entrepôt des Arts",
+    "produit": "Bonjour, je voudrais {n} toile{s} {gamme} {format}",
+    "panier": "Bonjour Entrepôt des Arts, je voudrais commander :",
+    "commande": "Nouvelle commande {numero}"
+  },
+
+  "legal": {
+    "avertissement": "Projet de texte, à faire relire par un juriste avant la mise en ligne.",
+    "cgv": [
+      ["Vendeur", "Les ventes sur entrepotdesarts.ma sont conclues avec {raisonSociale}, {formeJuridique}, RC {rc}, ICE {ice}, IF {if}, siège : {adresse}. Contact : {email}, {telephone}."],
+      ["Produits et prix", "Les prix sont indiqués en dirhams (MAD), toutes taxes comprises. Les remises par quantité s’appliquent automatiquement dans le panier, selon le nombre de toiles d’une même gamme. Les photos et dessins des produits sont indicatifs."],
+      ["Commande", "La commande est passée sur le site, sans création de compte. Elle n’est définitive qu’après confirmation par téléphone ou WhatsApp par nos soins."],
+      ["Paiement", "Le paiement se fait à la livraison, en espèces. Pour les établissements, le paiement peut se faire sur facture lorsque cette option est proposée."],
+      ["Livraison", "Nous livrons au Maroc. Les frais et délais sont indiqués sur la page Livraison et au moment de la commande. En cas de refus du colis sans motif valable, nous pouvons refuser les commandes suivantes avec paiement à la livraison."],
+      ["Rétractation et retour", "Conformément à la loi 31-08 édictant des mesures de protection du consommateur, vous disposez de {jours} jours à compter de la livraison pour retourner une toile non utilisée, dans son emballage. Contactez-nous avant tout retour."],
+      ["Garantie", "Les produits bénéficient de la garantie légale des défauts de la chose vendue. En cas de défaut (toile déchirée, châssis cassé), contactez-nous dans les 48 heures avec une photo."],
+      ["Données personnelles", "Voir la page Confidentialité."],
+      ["Droit applicable", "Les présentes conditions sont soumises au droit marocain."]
+    ],
+    "mentions": [
+      ["Éditeur", "{raisonSociale}, {formeJuridique}, RC {rc}, ICE {ice}, IF {if}. Siège : {adresse}. E-mail : {email}. Téléphone : {telephone}."],
+      ["Directeur de la publication", "{directeurPublication}"],
+      ["Hébergement", "{hebergeur}"],
+      ["Propriété intellectuelle", "Les textes, logos, dessins et photos du site appartiennent à Entrepôt des Arts. Toute reproduction sans accord écrit est interdite."]
+    ],
+    "confidentialite": [
+      ["Responsable du traitement", "{raisonSociale}, {adresse}. Déclaration CNDP n° {cndp}."],
+      ["Données collectées", "Pour traiter votre commande : nom, téléphone, ville, adresse, remarque, et pour les établissements le nom et l’ICE. Ces données servent uniquement à confirmer, livrer et facturer la commande."],
+      ["Durée de conservation", "Les données de commande sont conservées pendant la durée légale de conservation des documents comptables."],
+      ["Cookies", "Le panier est conservé dans votre navigateur. Les cookies de mesure d’audience (Meta, Google) ne sont déposés qu’avec votre accord."],
+      ["Vos droits", "Conformément à la loi 09-08, vous disposez d’un droit d’accès, de rectification et d’opposition. Écrivez à {email}."]
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "_uitleg": "Bezorging. frais in MAD; gratuitDes = gratis vanaf dit bedrag (null = nooit gratis). OPEN punt 5: kosten buiten Casablanca en Marrakech.",
+  "zones": [
+    { "id": "propre", "villes": ["Casablanca", "Marrakech"], "mode": "Livraison par nos soins", "delai": "24 à 48 h", "frais": 30, "gratuitDes": 600 },
+    { "id": "transporteur", "villes": "autres", "mode": "Transporteur (Sendit ou Ameex)", "delai": "2 à 4 jours", "frais": 40, "gratuitDes": null, "provisoire": true,
+      "coteMaxCm": 40, "messageGrandFormat": "Grand format hors Casablanca et Marrakech : nous vous contactons pour la livraison." }
+  ],
+  "retrait": { "actif": true, "nom": "Retrait à l’entrepôt, Casablanca", "frais": 0 },
+  "retourJours": 7,
+  "villes": ["Casablanca", "Marrakech", "Rabat", "Salé", "Témara", "Mohammédia", "Kénitra", "Tanger", "Tétouan", "Fès", "Meknès", "Agadir", "Essaouira", "El Jadida", "Settat", "Berrechid", "Safi", "Béni Mellal", "Khouribga", "Oujda", "Nador", "Al Hoceïma", "Ifrane", "Errachidia", "Ouarzazate", "Laâyoune", "Dakhla", "Autre ville"]
+}
