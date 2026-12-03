@@ -17,6 +17,9 @@ export function sprite(racine) {
 <linearGradient id="gv-haut" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F6F6F3"/><stop offset="1" stop-color="#EDEDE9"/></linearGradient>
 <linearGradient id="gv-kraft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CDA97E"/><stop offset="1" stop-color="#BF9A6C"/></linearGradient>
 <linearGradient id="gv-rol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F2EC"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#DAD7CF"/></linearGradient>
+<filter id="gv-toile" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1 .9" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .25  0 0 0 0 .24  0 0 0 0 .21  0 0 0 -.9 .42" result="g"/><feComposite in="g" in2="SourceAlpha" operator="in"/></filter>
+<radialGradient id="gv-lumiere" cx=".22" cy=".18" r="1.05"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#8C877C" stop-opacity=".05"/><stop offset="1" stop-color="#6E6A60" stop-opacity=".12"/></radialGradient>
+<filter id="gv-doux"><feGaussianBlur stdDeviation=".35"/></filter>
 <filter id="gv-ombre" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
 <filter id="gv-ombre2" x="-10%" y="-10%" width="120%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feOffset dx="1" dy="2"/><feComponentTransfer><feFuncA type="linear" slope=".14"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <g id="gv-lettres">${paths}</g>
@@ -64,6 +67,9 @@ function toile(x, y, W, H, D, L, fmt, u) {
 <polygon points="${S}" fill="url(#gv-cote)"/>
 <polygon points="${T}" fill="url(#gv-haut)"/>
 <polygon points="${F}" fill="url(#gv-face)"/>
+<polygon points="${F}" fill="#fff" filter="url(#gv-toile)" opacity=".3"/>
+<polygon points="${F}" fill="url(#gv-lumiere)"/>
+<polygon points="${F}" fill="none" stroke="#D8D5CC" stroke-width="1.2" filter="url(#gv-doux)"/>
 <g transform="matrix(${dx / D},${dy / D},0,1,${x + W},${y})">
 <rect x="0" y="${H * .04}" width="${D}" height="${bandH}" fill="${L.couleur}"/>
 <g transform="translate(${D * .68},${H * .07}) rotate(90)"><text font-family="Archivo,sans-serif" font-stretch="75%" font-weight="800" font-size="${D * .46}" fill="#fff">${esc(L.nom.toUpperCase())}<tspan font-family="'IBM Plex Mono',monospace" font-weight="500" font-stretch="100%" font-size="${D * .34}" dx="${D * .6}">${esc(fmt)} cm</tspan></text></g>
