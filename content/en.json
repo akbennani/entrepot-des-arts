@@ -37,7 +37,8 @@
       "Everywhere else in Morocco by Ameex courier, at cost: {fraisMin} to {fraisMax} DH depending on the city.",
       "Pay cash on delivery. No account needed.",
       "Returns within {jours} days if the canvas has not been used."
-    ]
+    ],
+    "commentCommander": "Order online or on {whatsapp} · payment on delivery"
   },
   "matieres": {
     "titre": "Linen & jute",
@@ -68,7 +69,8 @@
       "grand": "Large sizes"
     },
     "voirGamme": "See the whole {gamme} range",
-    "des": "from {prix} a canvas"
+    "des": "from {prix} a canvas",
+    "tousFormatsTitre": "All sizes"
   },
   "produit": {
     "choix": {
@@ -125,7 +127,10 @@
     "prixProvisoireLong": "Provisional price: the roll price may still change.",
     "confiance": "Cash on delivery · Returns within {jours} days · Same-day reply on WhatsApp",
     "ecolesLien": "Ordering for a school? See the class packs →",
-    "traverseCourt": "centre crossbar"
+    "traverseCourt": "centre crossbar",
+    "autresFormats": "Other sizes",
+    "tousFormats": "all sizes",
+    "ouWhatsapp": "or on WhatsApp"
   },
   "rouleaux": {
     "titre": "Canvas on the roll",
@@ -144,56 +149,66 @@
     "sousTotal": "Subtotal",
     "remises": "Discounts",
     "livraison": "Delivery",
-    "livraisonCalculee": "calculated at the next step",
+    "livraisonCalculee": "depends on the city",
     "total": "Total",
-    "commander": "Order · cash on delivery",
-    "whatsapp": "Send this basket on WhatsApp",
+    "commander": "Order online",
+    "whatsapp": "Order on WhatsApp",
     "supprimer": "Remove",
     "encore": "{n} more {gamme} canvas{s} for the {palier} (−{pct}%)",
     "palierAtteint": "{palier}: −{pct}% on your {n} {gamme} canvases",
     "livraisonInfo": "Delivery: Casablanca and Marrakech {frais} DH, free from {gratuitDes} DH · elsewhere in Morocco {fraisMin} to {fraisMax} DH, at cost.",
-    "encoreGratuit": "{montant} more for free delivery in Casablanca and Marrakech."
+    "encoreGratuit": "{montant} more for free delivery in Casablanca and Marrakech.",
+    "memePrix": "WhatsApp or online: same price, payment on delivery.",
+    "ville": "Delivery city",
+    "resume": "{n} item{s} · Total {total}",
+    "versBoutons": "Order"
   },
   "commande": {
     "titre": "Checkout",
     "intro": "One page, no account. We call you or write on WhatsApp to confirm before dispatch.",
     "nom": "Full name",
     "telephone": "Phone",
-    "telephoneAide": "To confirm the order and the delivery.",
+    "telephoneAide": "To confirm the order and the delivery. Foreign number: with the country code, e.g. +44 7700 900123.",
     "ville": "City",
     "adresse": "Address",
     "remarque": "Note (optional)",
     "mode": "Delivery",
-    "etablissement": "I am ordering for an institution (school, studio, company)",
+    "etablissement": "I need an invoice in the name of an institution (ICE)",
     "nomEtablissement": "Name of the institution",
-    "ice": "ICE",
+    "ice": "ICE (if you have one)",
     "factureInfo": "The invoice will be made out to the institution.",
     "paiement": "Payment",
     "paiementLivraison": "Cash on delivery",
     "paiementVirement": "Bank transfer on invoice (institutions)",
-    "cgv": "I accept the <a href=\"{cgv}\">terms and conditions of sale</a>.",
-    "confirmer": "Confirm the order · cash on delivery",
+    "cgv": "By confirming, you accept our <a href=\"{cgv}\">terms and conditions of sale</a>.",
+    "confirmer": "Confirm the order on WhatsApp",
     "confirmerWhatsapp": "Confirm the order on WhatsApp",
     "envoi": "Sending…",
     "erreur": "The order could not be sent. Try again or send it on WhatsApp.",
     "requis": "Please fill in this field.",
-    "telInvalide": "Moroccan number expected, e.g. 06 12 34 56 78.",
-    "cgvRequis": "Please accept the terms and conditions."
+    "telInvalide": "Invalid number. Examples: 06 12 34 56 78 or +44 7700 900123.",
+    "cgvRequis": "Please accept the terms and conditions.",
+    "iceAide": "15 digits, shown on your invoices.",
+    "iceInvalide": "The ICE has 15 digits.",
+    "paiementMessage": "cash on delivery"
   },
   "merci": {
-    "titre": "Thank you, we have it.",
-    "texte": "Your order <b>{numero}</b> is registered. We will contact you shortly to confirm it before dispatch.",
-    "texteWhatsapp": "Your order <b>{numero}</b> is ready in WhatsApp. Send the message to confirm it; we will reply shortly.",
+    "titre": "Thank you!",
+    "texte": "We have received your order <b>{numero}</b>. Send the WhatsApp message as well: we confirm it faster, before dispatch.",
+    "texteWhatsapp": "Your order <b>{numero}</b> is ready in WhatsApp. Tap Send to confirm it. WhatsApp did not open? Use the button below.",
     "suivre": "Follow up on WhatsApp",
-    "retour": "Back to the home page"
+    "retour": "Back to the home page",
+    "titreWhatsapp": "Last step: send the WhatsApp message",
+    "voirMessage": "Show the message",
+    "envoyer": "Send on WhatsApp"
   },
   "ecoles": {
     "titre": "Schools and studios",
     "intro": "For art schools, high schools, associations and studios. The same prices for everyone: the more you take, the lower the price per canvas.",
     "points": [
       "<b>Class pack 30</b>: 30 Essentiel canvases, mixed sizes if you like, at the class price (−{pct3}%).",
-      "<b>Invoice</b> in the name of your institution, with your ICE. Simply tick “I am ordering for an institution”.",
-      "<b>Delivery to the school</b> by our own team, in Casablanca and Marrakech.",
+      "<b>Invoice</b> in the name of your institution, with your ICE if you have one. Simply tick “I need an invoice”.",
+      "<b>Delivery to the school</b> by our own team in Casablanca and Marrakech; elsewhere in Morocco by Ameex courier, at cost ({fraisMin} to {fraisMax} DH).",
       "<b>A question?</b> Write to us on WhatsApp, we reply the same day."
     ],
     "packsTitre": "Packs ready to order",
@@ -267,7 +282,8 @@
       "<b>Working in thick layers or with a knife?</b> Atelier, heavier.",
       "<b>Portrait, oil, a piece that has to last?</b> Maître, in linen blend.",
       "<b>Looking for a specific texture?</b> Pure linen or jute, under <a href=\"/en/matieres/\">linen &amp; jute</a>."
-    ]
+    ],
+    "glisser": "Swipe the table to compare the three ranges →"
   },
   "livraisonPage": {
     "titre": "Delivery and payment",
@@ -430,7 +446,7 @@
       ],
       [
         "Data collected",
-        "To process your order: name, phone, city, address, note, and for institutions the name and ICE. This data is used only to confirm, deliver and invoice the order."
+        "To process your order: name, phone, city, address, note, and for institutions the name and ICE. This data is used only to confirm, deliver and invoice the order. They reach us by WhatsApp and by e-mail (form delivery service FormSubmit)."
       ],
       [
         "Retention period",
@@ -515,7 +531,7 @@
       "chassisValeur": "Nordic pine {mm} mm",
       "formats": "Sizes",
       "prix4050": "Price 40 × 50",
-      "packClasse": "Class pack 30",
+      "packClasse": "Class price (from 30)",
       "oui": "Yes",
       "voir": "See {gamme}",
       "provisoire": "(provisional)"

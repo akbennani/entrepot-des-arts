@@ -35,7 +35,8 @@
       "Ailleurs au Maroc par Ameex, au prix coûtant : de {fraisMin} à {fraisMax} DH selon la ville.",
       "Paiement en espèces à la livraison. Pas de compte à créer.",
       "Retour sous {jours} jours si la toile n’a pas servi."
-    ]
+    ],
+    "commentCommander": "Commandez en ligne ou sur {whatsapp} · paiement à la livraison"
   },
   "matieres": {
     "titre": "Matières",
@@ -66,7 +67,8 @@
       "grand": "Grands formats"
     },
     "voirGamme": "Voir toute la gamme {gamme}",
-    "des": "dès {prix} la toile"
+    "des": "dès {prix} la toile",
+    "tousFormatsTitre": "Tous les formats"
   },
   "produit": {
     "choix": {
@@ -123,7 +125,10 @@
     "prixProvisoireLong": "Prix provisoire : le prix du rouleau peut encore changer.",
     "confiance": "Paiement à la livraison · Retour sous {jours} jours · Réponse sur WhatsApp dans la journée",
     "ecolesLien": "Vous commandez pour une école ? Voir les packs classe →",
-    "traverseCourt": "traverse centrale"
+    "traverseCourt": "traverse centrale",
+    "autresFormats": "Autres formats",
+    "tousFormats": "tous les formats",
+    "ouWhatsapp": "ou sur WhatsApp"
   },
   "rouleaux": {
     "titre": "Toile en rouleau",
@@ -142,56 +147,66 @@
     "sousTotal": "Sous-total",
     "remises": "Remises",
     "livraison": "Livraison",
-    "livraisonCalculee": "calculée à l’étape suivante",
+    "livraisonCalculee": "selon la ville choisie",
     "total": "Total",
-    "commander": "Commander · paiement à la livraison",
-    "whatsapp": "Envoyer ce panier sur WhatsApp",
+    "commander": "Commander en ligne",
+    "whatsapp": "Commander sur WhatsApp",
     "supprimer": "Retirer",
     "encore": "Encore {n} toile{s} {gamme} pour le {palier} (−{pct} %)",
     "palierAtteint": "{palier} : −{pct} % sur vos {n} toiles {gamme}",
     "livraisonInfo": "Livraison : Casablanca et Marrakech {frais} DH, gratuite dès {gratuitDes} DH · ailleurs au Maroc {fraisMin} à {fraisMax} DH, au prix coûtant.",
-    "encoreGratuit": "Encore {montant} pour la livraison gratuite à Casablanca et Marrakech."
+    "encoreGratuit": "Encore {montant} pour la livraison gratuite à Casablanca et Marrakech.",
+    "memePrix": "WhatsApp ou en ligne : même prix, paiement à la livraison.",
+    "ville": "Ville de livraison",
+    "resume": "{n} article{s} · Total {total}",
+    "versBoutons": "Commander"
   },
   "commande": {
     "titre": "Commande",
     "intro": "Une seule page, sans compte. Nous vous appelons ou vous écrivons sur WhatsApp pour confirmer avant l’envoi.",
     "nom": "Nom et prénom",
     "telephone": "Téléphone",
-    "telephoneAide": "Pour confirmer la commande et la livraison.",
+    "telephoneAide": "Pour confirmer la commande et la livraison. Numéro étranger : avec l’indicatif, ex. +33 6 12 34 56 78.",
     "ville": "Ville",
     "adresse": "Adresse",
     "remarque": "Remarque (facultatif)",
     "mode": "Livraison",
-    "etablissement": "Je commande pour un établissement (école, atelier, entreprise)",
+    "etablissement": "J’ai besoin d’une facture au nom d’un établissement (ICE)",
     "nomEtablissement": "Nom de l’établissement",
-    "ice": "ICE",
+    "ice": "ICE (si vous en avez un)",
     "factureInfo": "La facture sera établie au nom de l’établissement.",
     "paiement": "Paiement",
     "paiementLivraison": "Paiement à la livraison (espèces)",
     "paiementVirement": "Virement sur facture (établissements)",
-    "cgv": "J’accepte les <a href=\"{cgv}\">conditions générales de vente</a>.",
-    "confirmer": "Confirmer la commande · paiement à la livraison",
+    "cgv": "En confirmant, vous acceptez nos <a href=\"{cgv}\">conditions générales de vente</a>.",
+    "confirmer": "Confirmer la commande sur WhatsApp",
     "confirmerWhatsapp": "Confirmer la commande sur WhatsApp",
     "envoi": "Envoi en cours…",
     "erreur": "La commande n’a pas pu être envoyée. Réessayez ou envoyez-la sur WhatsApp.",
     "requis": "Merci de remplir ce champ.",
-    "telInvalide": "Numéro marocain attendu, ex. 06 12 34 56 78.",
-    "cgvRequis": "Merci d’accepter les conditions générales."
+    "telInvalide": "Numéro invalide. Exemples : 06 12 34 56 78 ou +33 6 12 34 56 78.",
+    "cgvRequis": "Merci d’accepter les conditions générales.",
+    "iceAide": "15 chiffres, il figure sur vos factures.",
+    "iceInvalide": "L’ICE compte 15 chiffres.",
+    "paiementMessage": "à la livraison (espèces)"
   },
   "merci": {
-    "titre": "Merci, c’est noté.",
-    "texte": "Votre commande <b>{numero}</b> est enregistrée. Nous vous contactons rapidement pour la confirmer avant l’envoi.",
-    "texteWhatsapp": "Votre commande <b>{numero}</b> est prête dans WhatsApp. Envoyez le message pour la confirmer ; nous vous répondons rapidement.",
+    "titre": "Merci !",
+    "texte": "Votre commande <b>{numero}</b> est bien reçue. Envoyez aussi le message WhatsApp : nous la confirmons plus vite, avant l’envoi.",
+    "texteWhatsapp": "Votre commande <b>{numero}</b> est prête dans WhatsApp. Appuyez sur Envoyer pour la confirmer. WhatsApp ne s’est pas ouvert ? Utilisez le bouton ci-dessous.",
     "suivre": "Suivre sur WhatsApp",
-    "retour": "Retour à l’accueil"
+    "retour": "Retour à l’accueil",
+    "titreWhatsapp": "Dernière étape : envoyez le message WhatsApp",
+    "voirMessage": "Voir le message",
+    "envoyer": "Envoyer sur WhatsApp"
   },
   "ecoles": {
     "titre": "Écoles et ateliers",
     "intro": "Pour les écoles d’art, les lycées, les associations et les ateliers. Les mêmes prix pour tous : plus vous en prenez, plus le prix par toile baisse.",
     "points": [
       "<b>Pack classe 30</b> : 30 toiles Essentiel, formats mélangés si vous voulez, au prix classe (−{pct3} %).",
-      "<b>Facture</b> au nom de l’établissement, avec votre ICE. Cochez simplement « Je commande pour un établissement ».",
-      "<b>Livraison à l’école</b> par nos soins, à Casablanca et à Marrakech.",
+      "<b>Facture</b> au nom de l’établissement, avec votre ICE si vous en avez un. Cochez simplement « J’ai besoin d’une facture ».",
+      "<b>Livraison à l’école</b> par nos soins à Casablanca et à Marrakech ; ailleurs au Maroc par Ameex, au prix coûtant ({fraisMin} à {fraisMax} DH).",
       "<b>Une question ?</b> Écrivez-nous sur WhatsApp, nous répondons dans la journée."
     ],
     "packsTitre": "Packs prêts à commander",
@@ -265,7 +280,8 @@
       "<b>Vous travaillez en couches épaisses ou au couteau ?</b> Atelier, plus lourde.",
       "<b>Portrait, huile, une pièce qui doit durer ?</b> Maître, en lin mêlé.",
       "<b>Vous cherchez une matière précise ?</b> Lin pur ou jute, dans nos <a href=\"/matieres/\">matières</a>."
-    ]
+    ],
+    "glisser": "Faites glisser le tableau pour comparer les trois gammes →"
   },
   "livraisonPage": {
     "titre": "Livraison et paiement",
@@ -428,7 +444,7 @@
       ],
       [
         "Données collectées",
-        "Pour traiter votre commande : nom, téléphone, ville, adresse, remarque, et pour les établissements le nom et l’ICE. Ces données servent uniquement à confirmer, livrer et facturer la commande."
+        "Pour traiter votre commande : nom, téléphone, ville, adresse, remarque, et pour les établissements le nom et l’ICE. Ces données servent uniquement à confirmer, livrer et facturer la commande. Elles nous parviennent par WhatsApp et par e-mail (service d’envoi de formulaires FormSubmit)."
       ],
       [
         "Durée de conservation",
@@ -513,7 +529,7 @@
       "chassisValeur": "Pin nordique {mm} mm",
       "formats": "Formats",
       "prix4050": "Prix 40 × 50",
-      "packClasse": "Pack classe 30",
+      "packClasse": "Prix classe (dès 30)",
       "oui": "Oui",
       "voir": "Voir {gamme}",
       "provisoire": "(provisoire)"

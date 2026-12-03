@@ -35,8 +35,8 @@
     }
   },
   "commandes": {
-    "_uitleg": "formulaireUrl: adres van een bestelformulier-dienst (bijv. Formspree) die elke bestelling naar het e-mailadres stuurt. Leeg = de bestelling wordt als WhatsApp-bericht verstuurd.",
-    "formulaireUrl": "",
+    "_uitleg": "formulaireUrl: elke bestelling gaat ook per e-mail (naast WhatsApp), via FormSubmit (formsubmit.co, gratis, geen account). De eerste bestelling stuurt een activatiemail naar het adres; pas na een klik op 'Activate' komen bestellingen binnen. Leeg = alleen WhatsApp.",
+    "formulaireUrl": "https://formsubmit.co/ajax/contact@entrepotdesarts.ma",
     "prefixeNumero": "EDA",
     "statuts": [
       "Nouvelle",

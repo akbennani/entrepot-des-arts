@@ -101,7 +101,7 @@ function pied() {
 <div><h2>${esc(t.menu.toiles)}</h2>${GAMMES.map(l => `<a href="${lien(`/toiles/${l.id}/`)}">${esc(l.nom)}</a>`).join('')}${MATIERES.map(l => `<a href="${lien(`/matieres/${l.id}/`)}">${esc(l.nom)}</a>`).join('')}<a href="${lien('/rouleaux/')}">${esc(t.menu.rouleaux)}</a><a href="${lien('/quelle-toile/')}">${esc(t.quelleToile.titre)}</a></div>
 <div><h2>${esc(t.pied.aide)}</h2><a href="${lien('/ecoles/')}">${esc(t.menu.ecoles)}</a><a href="${lien('/livraison/')}">${esc(t.livraisonPage.titre)}</a><a href="${lien('/faq/')}">${esc(U.faqCourt ?? 'FAQ')}</a><a href="${lien('/a-propos/')}">${esc(t.aPropos.titre)}</a><a href="${lien('/contact/')}">${esc(t.contact.titre)}</a></div>
 <div><h2>${esc(t.pied.liens)}</h2><a href="${lien('/cgv/')}">${esc(t.pied.cgv)}</a><a href="${lien('/mentions-legales/')}">${esc(t.pied.mentions)}</a><a href="${lien('/confidentialite/')}">${esc(t.pied.confidentialite)}</a></div>
-</div><div class="wrap pied-bas"><span>${esc(remplir(t.pied.copyright, vars))}</span><span>${esc(s.raisonSociale)} · RC ${esc(s.rc)} · ICE ${esc(s.ice)}</span></div></footer>
+</div><div class="wrap pied-bas"><span>${esc(remplir(t.pied.copyright, vars))}</span><span>${esc([s.raisonSociale, ...[['RC', s.rc], ['ICE', s.ice]].filter(([, v]) => v && !/compl/i.test(v)).map(([k, v]) => `${k} ${v}`)].join(' · '))}</span></div></footer>
 <a class="wa-flottant" aria-label="WhatsApp" href="${waUrl(t.whatsapp.bonjour)}" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5l-.1-.4z"/></svg><span>${esc(t.whatsapp.bouton)}</span></a>
 <div class="toast" role="status" aria-live="polite" data-toast></div>
 <div class="cookies" hidden data-cookies><p>${esc(t.cookies.texte)} <a href="${lien('/confidentialite/')}">${esc(t.pied.confidentialite)}</a></p><div><button type="button" class="btn" data-cookie="oui">${esc(t.cookies.accepter)}</button><button type="button" class="btn ghost" data-cookie="non">${esc(t.cookies.refuser)}</button></div></div>`;
@@ -174,10 +174,12 @@ const FICHIER_DONNEES = LANGUE === 'fr' ? '/assets/donnees.js' : `/assets/donnee
     classe: 'accueil', description: t.accueil.description,
     corps: `<section class="hero"><div class="wrap hero-in">
 <div class="hero-txt"><h1>${esc(t.accueil.titre)}</h1><p class="lead">${esc(t.accueil.intro)}</p>
-<div class="actions"><a class="btn" href="${lien('/toiles/')}">${esc(t.accueil.cta)}</a><a class="btn ghost" href="${lien('/ecoles/')}">${esc(t.accueil.ctaEcoles)}</a></div></div>
+<div class="actions"><a class="btn" href="${lien('/toiles/')}">${esc(t.accueil.cta)}</a><a class="btn ghost" href="${lien('/ecoles/')}">${esc(t.accueil.ctaEcoles)}</a></div>
+<p class="comment-commander">${esc(t.accueil.commentCommander).replace('{whatsapp}', `<a href="${waUrl(t.whatsapp.bonjour)}" target="_blank" rel="noopener">WhatsApp</a>`)}</p></div>
 <div class="hero-img">${visuelGammes(GAMMES)}</div></div></section>
 <div class="origine"><div class="wrap">${esc(t.origine)}</div></div>
 <section class="band bleu"><div class="wrap"><h2>${esc(t.accueil.staffelTitre)}</h2><p class="lead">${esc(t.accueil.staffelTexte)}</p>${staffelBloc()}</div></section>
+<section class="band photo"><div class="wrap duo"><img src="${asset('/assets/img/atelier.jpg')}" alt="${esc(U.altAtelier)}" loading="lazy" width="1400" height="921"><div><h2>${esc(t.aPropos.titre)}</h2><p>${esc(t.aPropos.intro)}</p><a class="btn ghost" href="${lien('/a-propos/')}">${esc(t.aPropos.titre)}</a></div></div></section>
 <section class="band"><div class="wrap"><h2>${esc(t.accueil.gammesTitre)}</h2><p class="lead">${esc(t.accueil.gammesTexte)}</p>
 <div class="gammes">${GAMMES.map(L => { const p = toiles.find(x => x.ligne === L.id && x.format === '40x50'); return `<a class="gamme" href="${lien(`/toiles/${L.id}/`)}"><div class="gamme-img">${visuelToile(L, { l: 40, h: 50, id: '40x50' }, '1', 1)}</div>${pastille(L)}<h3>${esc(L.nom)}</h3><p>${esc(L.accroche)}</p><p class="mono">${esc(L.toile)}${L.grammage ? ` ${L.grammage} g/m²` : ''} · 40 × 50 : ${dh(p.prix)}</p>${L.provisoire ? `<p class="mini-prov">${esc(U.prixProvisoires)}</p>` : ''}</a>`; }).join('')}</div>
 <p class="plus"><a href="${lien('/quelle-toile/')}">${esc(t.quelleToile.titre)} →</a></p>
@@ -185,13 +187,14 @@ const FICHIER_DONNEES = LANGUE === 'fr' ? '/assets/donnees.js' : `/assets/donnee
 <p class="liens-matieres">${MATIERES.map(L => `<a class="btn ghost" href="${lien(`/matieres/${L.id}/`)}">${esc(L.nom)}</a>`).join('')}</p></div></section>
 <section class="band gris"><div class="wrap"><h2>${esc(U.populaires)}</h2><div class="grille">${populaires.map(tuile).join('')}</div><p class="plus"><a class="btn" href="${lien('/toiles/')}">${esc(remplir(U.tousFormats, { n: formats.length }))}</a></p></div></section>
 <section class="band"><div class="wrap duo"><div><h2>${esc(t.accueil.ecolesTitre)}</h2><p class="lead">${esc(t.accueil.ecolesTexte)}</p><a class="btn" href="${lien('/ecoles/')}">${esc(t.menu.ecoles)}</a></div>
-<div><h2>${esc(t.accueil.livraisonTitre)}</h2><ul class="coches">${t.accueil.livraisonPoints.map(x => `<li>${esc(x)}</li>`).join('')}</ul><a class="btn ghost" href="${lien('/livraison/')}">${esc(t.livraisonPage.titre)}</a></div></div></section>
-<section class="band photo"><div class="wrap duo"><img src="${asset('/assets/img/atelier.jpg')}" alt="${esc(U.altAtelier)}" loading="lazy" width="1400" height="921"><div><h2>${esc(t.aPropos.titre)}</h2><p>${esc(t.aPropos.intro)}</p><a class="btn ghost" href="${lien('/a-propos/')}">${esc(t.aPropos.titre)}</a></div></div></section>`,
+<div><h2>${esc(t.accueil.livraisonTitre)}</h2><ul class="coches">${t.accueil.livraisonPoints.map(x => `<li>${esc(x)}</li>`).join('')}</ul><a class="btn ghost" href="${lien('/livraison/')}">${esc(t.livraisonPage.titre)}</a></div></div></section>`,
   });
 }
 
-// Toiles: per lijn één blok met beeld van drie doeken en maatkiezer per groep
 const GROUPES = ['petit', 'moyen', 'grand'];
+// Compact raster van formaten met prijs (snel kiezen op mobiel)
+const rasterFormats = (items, actuel) => `<div class="tailles compact">${GROUPES.map(g => { const gi = items.filter(p => p.taille === g); return gi.length ? `<div class="groupe-tailles"><h3>${esc(t.toiles.groupes[g])}</h3><div>${gi.map(p => `<a class="taille" href="${lien(p.url)}"${p.format === actuel ? ' aria-current="page"' : ''}>${p.l} × ${p.h}<b>${dh(p.prix)}</b></a>`).join('')}</div></div>` : ''; }).join('')}</div>`;
+// Toiles: per lijn één blok met beeld van drie doeken en maatkiezer per groep
 function blocGamme(L) {
   const items = toiles.filter(p => p.ligne === L.id);
   const min = Math.min(...items.map(p => p.prix));
@@ -224,6 +227,7 @@ for (const L of [...GAMMES, ...MATIERES]) {
     corps: `<div class="wrap">${fil([[rubNom, rub], [L.nom]])}
 <div class="ligne-tete"><div>${pastille(L)}<h1>${esc(remplir(U.toilesDe, { gamme: L.nom }))}</h1><p class="lead">${esc(L.accroche)}</p>${provisoireNote(L)}
 <dl class="mini-fiche">${fiche(L).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>${staffelBloc()}</div>
+<section class="raster-formats"><h2 class="titre-groupe">${esc(t.toiles.tousFormatsTitre)}</h2>${rasterFormats(items)}</section>
 ${GROUPES.map(g => { const gi = items.filter(p => p.taille === g); return gi.length ? `<h2 class="titre-groupe">${esc(t.toiles.groupes[g])}</h2><div class="grille">${gi.map(tuile).join('')}</div>` : ''; }).join('')}
 ${blocSurMesure()}
 <p class="plus"><a href="${lien(`/rouleaux/${L.id}/`)}">${esc(remplir(U.enRouleauLien, { gamme: L.nom }))}</a></p></div>`,
@@ -252,7 +256,7 @@ for (const p of toiles) {
   const L = LG[p.ligne];
   const f = { l: p.l, h: p.h, id: p.format };
   const packs = [['1', 1], ['3', 3], ...(p.carton ? [['carton', p.carton]] : [])];
-  if (L.packClasse && Math.max(p.l, p.h) <= (formatsCfg.packClasseJusquA ?? 999)) packs.push(['30', 30]);
+  if (Math.max(p.l, p.h) <= (formatsCfg.packClasseJusquA ?? 999)) packs.push(['30', 30]);
   const choix = packs.map(([k, n], i) => {
     const pal = palierPour(remises, n);
     const u = pal ? prixRemise(remises, p.prix, pal.pourcentage) : p.prix;
@@ -293,6 +297,7 @@ ${pastille(L)}<h1>${esc(L.nom)} ${p.l} × ${p.h}<small> cm</small></h1>
 ${provisoireNote(L)}
 <p class="info-remise">${esc(remplir(t.produit.remiseInfo, { gamme: L.nom }))}${L.packClasse ? ` <a href="${lien('/ecoles/')}">${esc(t.produit.ecolesLien)}</a>` : ''}</p>
 <a class="btn wa-btn" data-wa-produit target="_blank" rel="noopener" href="${waUrl(remplir(t.whatsapp.produit, { n: 1, s: '', gamme: L.nom, format: `${p.l} × ${p.h} cm` }))}">${esc(t.produit.whatsapp)}</a>
+<details class="autres-formats"><summary>${esc(t.produit.autresFormats)} ${esc(L.nom)}</summary>${rasterFormats(toiles.filter(q => q.ligne === L.id), p.format)}</details>
 ${autres.length ? `<p class="aussi">${esc(t.produit.aussiEn)} ${autres.map(q => `<a href="${lien(q.url)}">${esc(LG[q.ligne].nom)}</a>`).join(' · ')}</p>` : ''}
 <details open><summary>${esc(t.produit.specs)}</summary><table class="specs">${specs.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>${carav()}</details>
 <details><summary>${esc(t.produit.livraison)}</summary><ul class="coches">${t.accueil.livraisonPoints.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>
@@ -377,10 +382,10 @@ ajouter('/ecoles/', {
   ajouter('/quelle-toile/', {
     titre: t.quelleToile.titre, description: t.quelleToile.intro,
     corps: `<div class="wrap">${fil([[t.quelleToile.titre]])}<h1>${esc(t.quelleToile.titre)}</h1><p class="lead">${esc(t.quelleToile.intro)}</p>
-<div class="table-scroll"><table class="compare"><thead><tr><th></th>${ls.map(L => `<th scope="col">${pastille(L)}</th>`).join('')}</tr></thead><tbody>
+<p class="tableau-hint">${esc(t.quelleToile.glisser)}</p><div class="table-scroll"><table class="compare"><thead><tr><th></th>${ls.map(L => `<th scope="col">${pastille(L)}</th>`).join('')}</tr></thead><tbody>
 ${rij(C.pourQui, L => esc(L.pourQui))}${rij(C.toile, L => esc(L.toile))}${rij(C.composition, L => esc(L.composition))}${rij(C.grammage, L => L.grammage ? `${L.grammage} g/m²` : '—')}${rij(C['apprêt'], L => esc(L['apprêt']))}${rij(C.grain, L => esc(L.grain))}
 ${rij(C.chassis, () => esc(remplir(C.chassisValeur, { mm: formatsCfg.profondeurMm })))}${rij(C.formats, L => `${toiles.filter(p => p.ligne === L.id).length}`)}${rij(C.prix4050, L => { const p = toiles.find(x => x.ligne === L.id && x.format === '40x50'); return p ? dh(p.prix) + (L.provisoire ? ` <small>${esc(C.provisoire)}</small>` : '') : '—'; })}
-${rij(C.packClasse, L => L.packClasse ? esc(C.oui) : '—')}${rij('', L => `<a class="btn petit" href="${lien(`/toiles/${L.id}/`)}">${esc(remplir(C.voir, { gamme: L.nom }))}</a>`)}
+${rij(C.packClasse, () => `−${remises.paliers.at(-1).pourcentage}&nbsp;%`)}${rij('', L => `<a class="btn petit" href="${lien(`/toiles/${L.id}/`)}">${esc(remplir(C.voir, { gamme: L.nom }))}</a>`)}
 </tbody></table></div><ul class="coches grand">${t.quelleToile.conseil.map(x => `<li>${x}</li>`).join('')}</ul></div>`,
   });
 }
@@ -440,17 +445,16 @@ ${livraison.retrait.actif ? `<fieldset class="modes"><legend>${esc(t.commande.mo
 <label data-adresse>${esc(t.commande.adresse)} *<textarea name="adresse" rows="2" required autocomplete="street-address"></textarea></label>
 <label>${esc(t.commande.remarque)}<textarea name="remarque" rows="2"></textarea></label>
 <label class="check"><input type="checkbox" name="etablissement" data-etab> ${esc(t.commande.etablissement)}</label>
-<div class="etab" data-etab-champs hidden><label>${esc(t.commande.nomEtablissement)} *<input name="nomEtablissement"></label><label>${esc(t.commande.ice)} *<input name="ice" inputmode="numeric"></label><p class="note">${esc(t.commande.factureInfo)}</p>
+<div class="etab" data-etab-champs hidden><label>${esc(t.commande.nomEtablissement)} *<input name="nomEtablissement"></label><label>${esc(t.commande.ice)}<input name="ice" inputmode="numeric" autocomplete="off"><small>${esc(t.commande.iceAide)}</small></label><p class="note">${esc(t.commande.factureInfo)}</p>
 ${site.paiement.virementEcoles ? `<fieldset><legend>${esc(t.commande.paiement)}</legend><label class="radio"><input type="radio" name="paiement" value="livraison" checked> ${esc(t.commande.paiementLivraison)}</label><label class="radio"><input type="radio" name="paiement" value="virement"> ${esc(t.commande.paiementVirement)}</label></fieldset>` : ''}</div>
-<label class="check"><input type="checkbox" name="cgv" required> <span>${remplir(t.commande.cgv, { cgv: lien('/cgv/') })}</span></label>
 </div><aside class="recap" data-recap></aside></form></div>`,
 });
-page('/merci/', { titre: t.merci.titre, corps: `<div class="wrap etroit" data-merci></div>` });
+page('/merci/', { titre: t.merci.titre, classe: 'merci', corps: `<div class="wrap etroit" data-merci></div>` });
 page('/404', { titre: t.page404.titre, corps: `<div class="wrap etroit"><h1>${esc(t.page404.titre)}</h1><p class="lead">${esc(t.page404.texte)}</p><p><a class="btn" href="${lien('/toiles/')}">${esc(t.accueil.cta)}</a></p></div>` });
 
 // ---------- gegevens voor app.js ----------
 const donnees = {
-  site: { nom: site.nom, whatsapp: site.whatsapp, telephone: site.telephone, email: site.email, commandes: site.commandes, paiement: site.paiement, mesure: site.mesure },
+  cgv: remplir(t.commande.cgv, { cgv: lien('/cgv/') }), site: { nom: site.nom, whatsapp: site.whatsapp, telephone: site.telephone, email: site.email, commandes: site.commandes, paiement: site.paiement, mesure: site.mesure },
   remises, livraison,
   lignes: Object.fromEntries(lignes.map(l => [l.id, { nom: l.nom, couleur: l.couleur, provisoire: !!l.provisoire }])),
   produits: Object.fromEntries([...toiles, ...rouleaux].map(p => [p.sku, p])),
@@ -463,18 +467,26 @@ writeFileSync(join(SORTIE, FICHIER_DONNEES.slice(1)), `/* Gegenereerd door tools
 // ---------- catalogusfeed (Meta / WhatsApp / Facebook) ----------
 if (LANGUE === 'fr') {
   const csv = v => { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
-  const kop = ['id', 'title', 'description', 'availability', 'condition', 'price', 'link', 'image_link', 'brand', 'size', 'material', 'product_type', 'additional_image_link', 'custom_label_0', 'custom_label_1'];
+  const kop = ['id', 'title', 'description', 'availability', 'condition', 'price', 'link', 'image_link', 'additional_image_link', 'brand', 'size', 'material', 'product_type', 'custom_label_0', 'custom_label_1'];
   // Geen item_group_id: daarmee maakt Commerce Manager varianten en blijft de WhatsApp-catalogus leeg.
   const sel = formatsCfg.feedFormats?.length ? new Set(formatsCfg.feedFormats) : null;
-  const beeld = p => existsSync(join(RACINE, `feed/img/${p.ligne}-${p.format}-1.jpg`)) ? `${site.domaine}/feed/img/${p.ligne}-${p.format}-1.jpg` : `${site.domaine}/assets/img/catalogue/${p.ligne}-${p.format}.png`;
+  const img = n => existsSync(join(RACINE, `feed/img/${n}.jpg`)) ? `${site.domaine}/feed/img/${n}.jpg` : '';
   const lignesFeed = formatsCfg.feedLignes?.length ? new Set(formatsCfg.feedLignes) : null;
+  const sp = n => dh(n).replace(/[\u00a0\u202f]/g, ' ');
+  const fin = 'Livraison partout au Maroc, paiement à la livraison.';
   const rijen = toiles.filter(p => !LG[p.ligne].provisoire && (!lignesFeed || lignesFeed.has(p.ligne)) && (!sel || sel.has(p.format))).map(p => {
     const L = LG[p.ligne];
-    const pc = prixRemise(remises, p.prix, palierTuile.pourcentage);
+    const paliers = remises.paliers.map((x, i) => `${sp(prixRemise(remises, p.prix, x.pourcentage))}${i ? '' : ` ${U.parToile ?? 'la toile'}`} dès ${x.min}`).join(', ');
     return [p.sku, `Toile ${L.nom} ${p.l} × ${p.h} cm`,
-      `Toile ${L.toile.toLowerCase()} ${L.grammage ? L.grammage + ' g/m², ' : ''}${L['apprêt'].toLowerCase()}, tendue à la main sur châssis en pin nordique ${formatsCfg.profondeurMm} mm dans notre atelier au Maroc. Format ${p.l} × ${p.h} cm. ${palierTuile.label} : ${dh(pc).replace('\u00a0', ' ')} la toile. Livraison partout au Maroc, paiement à la livraison.`,
-      'in stock', 'new', `${p.prix.toFixed(2)} MAD`, site.domaine + p.url, beeld(p), site.nom, `${p.l} × ${p.h} cm`, L.toile, `Toiles > ${L.nom}`, existsSync(join(RACINE, `feed/img/${p.ligne}-${p.format}-3.jpg`)) ? `${site.domaine}/feed/img/${p.ligne}-${p.format}-3.jpg` : '', formatsCfg.feedLabelTaille?.[p.taille] ?? '', L.type === 'matiere' ? 'Matières' : L.nom].map(csv).join(',');
+      `${L.feedDescription ?? L.accroche} Montée à la main au Maroc sur châssis en pin nordique de ${formatsCfg.profondeurMm}\u00a0mm${Math.max(p.l, p.h) >= formatsCfg.traverseDesCm ? ', avec traverse' : ''}. Prix dégressif sur les toiles ${L.nom}, formats mélangés\u00a0: ${paliers}. ${fin}`,
+      'in stock', 'new', `${p.prix.toFixed(2)} MAD`, site.domaine + p.url, img(`${p.ligne}-${p.format}-1`) || `${site.domaine}/assets/img/catalogue/${p.ligne}-${p.format}.png`, img(`${p.ligne}-${p.format}-3`), site.nom, `${p.l} × ${p.h} cm`, L.toile, `Toiles > ${L.nom}`, formatsCfg.feedLabelTaille?.[p.taille] ?? '', L.nom].map(csv).join(',');
   });
+  for (const r of rouleaux.filter(r => r.prixRouleau != null && !r.provisoire && (!lignesFeed || lignesFeed.has(r.ligne)))) {
+    const L = LG[r.ligne], taille = `${dec(r.largeur)} × ${r.longueur} m`;
+    rijen.push([r.sku, `Rouleau toile ${L.nom} ${taille}`,
+      `Rouleau entier de ${r.longueur} m, largeur ${dec(r.largeur)} m (${Math.round(r.largeur * r.longueur)} m²). ${L.feedDescription ?? L.accroche} Pour tendre vous-même vos grands formats. ${fin}`,
+      'in stock', 'new', `${r.prixRouleau.toFixed(2)} MAD`, site.domaine + r.url, img(`rouleau-${L.id}`), '', site.nom, taille, L.toile, 'Rouleaux', 'Rouleaux', 'Rouleaux'].map(csv).join(','));
+  }
   mkdirSync(join(SORTIE, 'feed'), { recursive: true });
   writeFileSync(join(SORTIE, 'feed/catalogus.csv'), [kop.join(','), ...rijen].join('\n') + '\n');
 }

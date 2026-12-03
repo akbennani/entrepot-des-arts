@@ -343,3 +343,30 @@ summary{min-height:44px;display:flex;align-items:center}
 .stepper.petit button,.stepper.petit input{min-height:44px}
 .pied a{padding:11px 0}
 @media(max-width:860px){.accueil:not(.defile) .wa-flottant{opacity:0;pointer-events:none}.wa-flottant{transition:opacity .2s}}
+
+/* ronde 5: goedgekeurde UX-voorstellen (3 dec) */
+.btn.wa-plein{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.btn.wa-plein::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--wa);flex:none}
+.recap .btn.large+.btn.large{margin-top:10px}
+.panier-resume{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;border:1px solid var(--ligne);padding:14px 16px;margin:0 0 18px}
+.panier-resume p{margin:0}
+@media(min-width:861px){.panier-resume{display:none}}
+.ville-panier{display:flex;flex-direction:column;gap:6px;font-weight:600;margin-bottom:12px}
+.ville-panier select{min-height:48px}
+.cgv-ligne{font-size:14px;color:var(--gris);margin:14px 0 10px}
+.comment-commander{margin:14px 0 0;font-size:15px;color:var(--gris)}
+.comment-commander a{color:var(--bleu);font-weight:700}
+.raster-formats{margin:8px 0 28px}
+.tailles.compact .groupe-tailles h3{font-size:14px;margin:12px 0 6px}
+.taille[aria-current=page]{border-color:var(--bleu);box-shadow:inset 0 0 0 1px var(--bleu)}
+.autres-formats .tailles{margin-top:8px}
+.message-wa{margin:18px 0}
+body.merci .wa-flottant{display:none}
+@media(max-width:860px){main{padding-bottom:72px}}
+@media(max-width:760px){.hero-img{max-width:300px}}
+.tableau-hint{font-size:13px;color:var(--gris);margin:-10px 0 16px}
+@media(min-width:761px){.tableau-hint{display:none}}
+.lp-qte .stepper{display:inline-flex;width:auto}
+.lp-qte .stepper input{flex:none}
+[data-merci]{padding-top:24px}
+.lp-qte .stepper.petit{height:auto;overflow:hidden}.lp-qte .stepper.petit button,.lp-qte .stepper.petit input{height:44px}

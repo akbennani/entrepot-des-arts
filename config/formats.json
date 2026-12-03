@@ -152,8 +152,6 @@
     "moyen": "Moyens formats",
     "grand": "Grands formats"
   },
-  "_feedLignes": "Welke lijnen in de catalogusfeed komen (WhatsApp-catalogus). Leeg = alle lijnen.",
-  "feedLignes": [
-    "essentiel"
-  ]
+  "_feedLignes": "Leeg = alle lijnen in de catalogusfeed. Rollen met een prijs komen er ook in (custom_label 'Rouleaux').",
+  "feedLignes": []
 }

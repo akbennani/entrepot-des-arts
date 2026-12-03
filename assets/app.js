@@ -71,7 +71,7 @@ function calcul(items, { ville = '', mode = 'livraison' } = {}) {
     if (pal) return fill(T.panier.palierAtteint, { palier: pal.nom, pct: pal.pourcentage, n, gamme: nom });
     return null;
   }).filter(Boolean);
-  return { lignes, brut, remise: Math.round((brut - sousTotal) * 100) / 100, sousTotal, liv, total: sousTotal + (liv.frais || 0), indices };
+  return { ville: mode === 'retrait' ? '' : ville, lignes, brut, remise: Math.round((brut - sousTotal) * 100) / 100, sousTotal, liv, total: sousTotal + (liv.frais || 0), indices };
 }
 
 // ---------- kleine UI ----------
@@ -117,7 +117,7 @@ if (prodEl) {
     $('[data-prix-unit]', prodEl).textContent = dh(u);
     $('[data-total-ligne]', prodEl).innerHTML = q > 1 || pal ? `${q} × ${dh(u)} = <b>${dh(u * q)}</b>${pal ? ` · ${esc(pal.label)} ${pct(pal.pourcentage)}` : ''}${autres && pal ? ` <small>${esc(fill(UI.avecVos, { n: autres, s: autres > 1 ? UI.s : '', gamme: L.nom }))}</small>` : ''}` : '';
     const n = q;
-    $('[data-wa-produit]', prodEl).href = wa(fill(T.whatsapp.produit, { n, s: n > 1 ? UI.s : '', gamme: L.nom, format: `${p.l} × ${p.h} cm` }));
+    $('[data-wa-produit]', prodEl).href = wa(texteCommande(calcul([{ sku: p.sku, qte: n }], { ville: store.get('eda-ville', '') })));
     // knop die bij het aantal past oplichten
     $$('.choix', prodEl).forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === q));
     const k = $$('.choix', prodEl).find(b => +b.dataset.n === q)?.dataset.pack || (q >= 30 && $('[data-pack="30"]', prodEl) ? '30' : p.carton && q >= p.carton ? 'carton' : q >= 3 ? '3' : '1');
@@ -141,7 +141,7 @@ if (prodEl) {
   $('[data-ajouter]', prodEl).addEventListener('click', () => {
     const q = st.get(); ajouter(p.sku, q);
     toast(`${esc(T.produit.ajoute)} · ${q} × ${esc(fmt(p))} <a href="${url('/panier/')}">${esc(T.panier.titre)} →</a>`);
-    maj();
+    st.set(1);
   });
   maj();
 }
@@ -203,7 +203,7 @@ $$('[data-sur-mesure]').forEach(f => {
 // ---------- scholenpakketten ----------
 $$('[data-pack-ecole]').forEach(b => b.addEventListener('click', () => {
   JSON.parse(b.dataset.packEcole).forEach(([sku, q]) => ajouter(sku, q));
-  toast(`${esc(T.produit.ajoute)} <a href="${url('/panier/')}">${esc(T.panier.titre)} →</a>`);
+  toast(`${esc(T.produit.ajoute)} <a href="${url('/panier/')}">${esc(T.panier.titre)} →</a> <a target="_blank" rel="noopener" href="${wa(texteCommande(calcul(panier, { ville: store.get('eda-ville', '') })))}">${esc(T.produit.ouWhatsapp)}</a>`);
 }));
 
 // ---------- winkelwagen ----------
@@ -218,17 +218,24 @@ function texteCommande(c, numero, client) {
     l.push(`_${UI.ref} ${x.p.sku}_`, '');
   }
   if (c.remise) { l.push(`${d2(T.panier.sousTotal)}${dh(c.brut)}`); l.push(`${d2(T.panier.remises)}−${dh(c.remise)}`); }
-  if (!client) l.push(`*${d2(T.panier.total)}${dh(c.sousTotal)}*${UI.plusLivraison}`);
-  else {
+  if (!client) {
+    // Zonder kassa (winkelwagen, productpagina): stad als die gekozen is, en lege regels die de klant in WhatsApp invult.
+    if (c.ville) {
+      l.push(`${d2(T.panier.livraison)}${c.liv.frais === 0 ? `${UI.gratuite} (${c.liv.texte.replace(UI.gratuiteSuffixe, '')})` : `${dh(c.liv.frais)} (${c.liv.texte})`}`);
+      if (c.liv.note) l.push(`_${c.liv.note}_`);
+      l.push(`*${d2(T.panier.total)}${dh(c.total)}*`, '');
+    } else l.push(`*${d2(T.panier.total)}${dh(c.sousTotal)}*${UI.plusLivraison}`, '');
+    l.push(`*${UI.client}*`, deux('nom'), `${deux('ville')}${c.ville || ''}`, deux('adresse'));
+  } else {
     l.push(`${d2(T.panier.livraison)}${c.liv.frais == null ? c.liv.texte : c.liv.frais === 0 ? `${UI.gratuite} (${c.liv.texte.replace(UI.gratuiteSuffixe, '')})` : `${dh(c.liv.frais)} (${c.liv.texte})`}`);
     if (c.liv.note) l.push(`_${c.liv.note}_`);
     l.push(`*${d2(T.panier.total)}${dh(c.total)}*${c.liv.frais == null ? UI.plusLivraison : ''}`, '');
     l.push(`*${UI.client}*`, `${deux('nom')}${client.nom}`, `${deux('telephone')}${client.telephone}`, `${deux('ville')}${client.ville}`, client.mode === 'retrait' ? `${deux('retrait')}${E.livraison.retrait.nom}` : `${deux('adresse')}${client.adresse}`);
     if (client.etablissement) l.push(`${deux('etablissement')}${client.nomEtablissement}${client.ice ? ` · ICE ${client.ice}` : ''}`);
     if (client.remarque) l.push(`${deux('remarque')}${client.remarque}`);
-    l.push(`${deux('paiement')}${client.paiement === 'virement' ? T.commande.paiementVirement : T.commande.paiementLivraison}`);
+    l.push(`${deux('paiement')}${client.paiement === 'virement' ? T.commande.paiementVirement : T.commande.paiementMessage}`);
   }
-  const txt = l.join('\n').trim();
+  const txt = l.join('\n').replace(/ +$/gm, ' ').trim();
   return FR ? txt.replace(/ ([:;!?%])/g, ' $1') : txt;
 }
 function lignesHTML(c, editable) {
@@ -247,9 +254,14 @@ const panierEl = $('[data-panier]');
 function rendrePanier() {
   if (!panierEl) return;
   if (!panier.length) { panierEl.innerHTML = `<div class="vide"><p>${esc(T.panier.vide)}</p><a class="btn" href="${url('/toiles/')}">${esc(T.panier.continuer)}</a></div>`; return; }
-  const c = calcul(panier);
-  panierEl.innerHTML = `<div class="panier-grille"><div>${c.indices.map(x => `<p class="indice">${esc(x)}</p>`).join('')}${lignesHTML(c, true)}<p><a href="${url('/toiles/')}">← ${esc(T.panier.continuer)}</a></p></div>
-<aside class="recap">${totauxHTML(c)}<p class="note">${esc(T.panier.livraisonInfo)}${(() => { const z = E.livraison.zones.find(x => x.gratuitDes != null); const r = z ? z.gratuitDes - c.sousTotal : 0; return r > 0 ? `<br><b>${esc(fill(T.panier.encoreGratuit, { montant: dh(r) }))}</b>` : ''; })()}</p><a class="btn large" href="${url('/commande/')}">${esc(T.panier.commander)}</a><a class="btn wa-btn" target="_blank" rel="noopener" href="${wa(texteCommande(c))}">${esc(T.panier.whatsapp)}</a></aside></div>`;
+  const ville = store.get('eda-ville', '');
+  const c = calcul(panier, { ville: E.livraison.villes.includes(ville) ? ville : '' });
+  const n = panier.reduce((a, i) => a + i.qte, 0);
+  const boutons = `<a class="btn large wa-plein" target="_blank" rel="noopener" href="${wa(texteCommande(c))}">${esc(T.panier.whatsapp)}</a><a class="btn large ghost" href="${url('/commande/')}">${esc(T.panier.commander)}</a>`;
+  const r = (() => { const z = E.livraison.zones.find(x => x.gratuitDes != null); return z && (!c.ville || z.villes.includes(c.ville)) ? z.gratuitDes - c.sousTotal : 0; })();
+  panierEl.innerHTML = `<div class="panier-resume"><p><b>${esc(fill(T.panier.resume, { n, s: n > 1 ? UI.s : '', total: dh(c.total) }))}</b></p><a class="btn wa-plein" target="_blank" rel="noopener" href="${wa(texteCommande(c))}">${esc(T.panier.whatsapp)}</a></div>
+<div class="panier-grille"><div>${c.indices.map(x => `<p class="indice">${esc(x)}</p>`).join('')}${lignesHTML(c, true)}<p><a href="${url('/toiles/')}">← ${esc(T.panier.continuer)}</a></p></div>
+<aside class="recap"><label class="ville-panier">${esc(T.panier.ville)}<select data-ville-panier><option value="">—</option>${E.livraison.villes.map(v => `<option${v === c.ville ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></label>${totauxHTML(c)}<p class="note">${esc(T.panier.livraisonInfo)}${r > 0 ? `<br><b>${esc(fill(T.panier.encoreGratuit, { montant: dh(r) }))}</b>` : ''}</p>${boutons}<p class="note">${esc(T.panier.memePrix)}</p></aside></div>`;
 }
 panierEl?.addEventListener('click', e => {
   const b = e.target.closest('[data-k]'), s = e.target.closest('[data-suppr]');
@@ -259,6 +271,7 @@ panierEl?.addEventListener('click', e => {
   panier = panier.filter(i => i.qte > 0); sauver(); rendrePanier();
 });
 panierEl?.addEventListener('change', e => {
+  if (e.target.matches('[data-ville-panier]')) { store.set('eda-ville', e.target.value); rendrePanier(); return; }
   const q = e.target.closest('[data-kq]'); if (!q) return;
   panier[+q.dataset.kq].qte = Math.max(0, parseInt(q.value, 10) || 0);
   panier = panier.filter(i => i.qte > 0); sauver(); rendrePanier();
@@ -274,17 +287,18 @@ if (caisse) {
   else {
     suivi('InitiateCheckout', {});
     const opts = () => ({ ville: f.ville.value, mode: f.mode?.value || 'livraison' });
+    if (f.ville && !f.ville.value) { const v = store.get('eda-ville', ''); if (E.livraison.villes.includes(v)) f.ville.value = v; }
     const majRecap = () => {
       const c = calcul(panier, opts());
-      recap.innerHTML = `<h2>${esc(T.panier.titre)}</h2>${lignesHTML(c, false)}${totauxHTML(c)}<button class="btn large" type="submit" data-confirmer>${esc(avecForm ? T.commande.confirmer : T.commande.confirmerWhatsapp)}</button><p class="confiance">${esc(T.produit.confiance)}</p><p class="erreur" data-erreur hidden></p>`;
+      recap.innerHTML = `<h2>${esc(T.panier.titre)}</h2>${lignesHTML(c, false)}${totauxHTML(c)}<p class="cgv-ligne">${E.cgv}</p><button class="btn large wa-plein" type="submit" data-confirmer>${esc(T.commande.confirmerWhatsapp)}</button><p class="confiance">${esc(T.produit.confiance)}</p><p class="erreur" data-erreur hidden></p>`;
       $('[data-adresse]', caisse).hidden = opts().mode === 'retrait';
     };
     caisse.addEventListener('change', e => {
       if (e.target.matches('[data-etab]')) $('[data-etab-champs]', caisse).hidden = !e.target.checked;
-      if (['ville', 'mode'].includes(e.target.name)) majRecap();
+      if (['ville', 'mode'].includes(e.target.name)) { if (e.target.name === 'ville') store.set('eda-ville', e.target.value); majRecap(); }
     });
     majRecap();
-    const tel = v => /^(\+212|00212|0)\s*[5-7](\s*\d){8}$/.test(v.replace(/[.\-]/g, ' ').trim());
+    const tel = v => { const x = v.replace(/[\s.\-()]/g, ''); return /^(\+212|00212|212|0)[5-7]\d{8}$/.test(x) || /^(\+|00)[1-9]\d{6,14}$/.test(x); };
     caisse.addEventListener('submit', async e => {
       e.preventDefault();
       $$('.champ-erreur', caisse).forEach(x => x.remove());
@@ -294,29 +308,27 @@ if (caisse) {
       if (!tel(f.telephone.value)) bad.push(err(f.telephone, T.commande.telInvalide));
       if (!f.ville.value) bad.push(err(f.ville, T.commande.requis));
       if (o.mode !== 'retrait' && !f.adresse.value.trim()) bad.push(err(f.adresse, T.commande.requis));
-      if (f.etablissement.checked) { if (!f.nomEtablissement.value.trim()) bad.push(err(f.nomEtablissement, T.commande.requis)); if (!f.ice.value.trim()) bad.push(err(f.ice, T.commande.requis)); }
-      if (!f.cgv.checked) bad.push(err(f.cgv, T.commande.cgvRequis));
+      if (f.etablissement.checked) { if (!f.nomEtablissement.value.trim()) bad.push(err(f.nomEtablissement, T.commande.requis)); const ice = f.ice.value.replace(/\s/g, ''); if (ice && !/^\d{15}$/.test(ice)) bad.push(err(f.ice, T.commande.iceInvalide)); }
       if (bad.length) { bad[0].focus(); return; }
       const c = calcul(panier, o);
       const d = new Date(), numero = `${E.site.commandes.prefixeNumero}-${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
       const client = { nom: f.nom.value.trim(), telephone: f.telephone.value.trim(), ville: f.ville.value, mode: o.mode, adresse: f.adresse.value.trim(), remarque: f.remarque.value.trim(), etablissement: f.etablissement.checked, nomEtablissement: f.nomEtablissement.value.trim(), ice: f.ice.value.trim(), paiement: f.paiement?.value || 'livraison' };
       const texte = texteCommande(c, numero, client);
+      // WhatsApp meteen openen (nog binnen de tik, anders blokkeert de browser het venster), daarna de bestelling per e-mail.
+      const fen = window.open(wa(texte), '_blank', 'noopener');
       const btn = $('[data-confirmer]', caisse);
       let via = 'whatsapp';
       if (avecForm) {
         btn.disabled = true; btn.textContent = T.commande.envoi;
         try {
-          const r = await fetch(E.site.commandes.formulaireUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: `Commande ${numero} · ${dh(c.total)}`, numero, statut: E.site.commandes.statuts?.[0], total: c.total, ...client, commande: texte }) });
-          if (!r.ok) throw new Error(r.status);
-          via = 'formulaire';
-        } catch {
-          btn.disabled = false; btn.textContent = T.commande.confirmer;
-          const er = $('[data-erreur]', caisse); er.hidden = false; er.innerHTML = `${esc(T.commande.erreur)} <a target="_blank" rel="noopener" href="${wa(texte)}">WhatsApp</a>`;
-          return;
-        }
+          const ctl = new AbortController(); setTimeout(() => ctl.abort(), 8000);
+          const r = await fetch(E.site.commandes.formulaireUrl, { method: 'POST', keepalive: true, signal: ctl.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: `Commande ${numero} · ${dh(c.total)}`, _template: 'box', numero, statut: E.site.commandes.statuts?.[0], total: c.total, ...client, commande: texte }) });
+          const j = await r.json().catch(() => ({}));
+          if (r.ok && String(j.success) !== 'false') via = 'formulaire';
+        } catch {}
       }
       suivi('Purchase', { value: c.total, currency: 'MAD' });
-      store.sset('eda-commande', { numero, texte, via, total: c.total });
+      store.sset('eda-commande', { numero, texte, via, ouvert: !!fen, total: c.total });
       panier = []; sauver();
       location.href = url('/merci/');
     });
@@ -329,10 +341,10 @@ if (merciEl) {
   const c = store.sget('eda-commande');
   if (!c) merciEl.innerHTML = `<h1>${esc(T.merci.titre)}</h1><p><a class="btn" href="${url('/')}">${esc(T.merci.retour)}</a></p>`;
   else {
-    const viaWa = c.via === 'whatsapp';
-    merciEl.innerHTML = `<h1>${esc(T.merci.titre)}</h1><p class="lead">${fill(viaWa ? T.merci.texteWhatsapp : T.merci.texte, { numero: esc(c.numero) })}</p>
-<p><a class="btn large wa-btn" target="_blank" rel="noopener" href="${wa(viaWa ? c.texte : fill(T.whatsapp.commande, { numero: c.numero }))}">${esc(viaWa ? T.commande.confirmerWhatsapp : T.merci.suivre)}</a></p>
-<pre class="recap-texte">${esc(c.texte)}</pre><p><a href="${url('/')}">${esc(T.merci.retour)}</a></p>`;
+    const recu = c.via === 'formulaire';
+    merciEl.innerHTML = `<h1>${esc(recu ? T.merci.titre : T.merci.titreWhatsapp)}</h1><p class="lead">${fill(recu ? T.merci.texte : T.merci.texteWhatsapp, { numero: esc(c.numero) })}</p>
+<p><a class="btn large wa-plein" target="_blank" rel="noopener" href="${wa(c.texte)}">${esc(T.merci.envoyer)}</a></p>
+<details class="message-wa"><summary>${esc(T.merci.voirMessage)}</summary><pre class="recap-texte">${esc(c.texte)}</pre></details><p><a href="${url('/')}">${esc(T.merci.retour)}</a></p>`;
   }
 }
 
