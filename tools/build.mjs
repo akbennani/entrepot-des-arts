@@ -372,6 +372,8 @@ ajouter('/ecoles/', {
     const tot = items.reduce((a, x) => a + x.q * (pal ? prixRemise(remises, x.p.prix, pal.pourcentage) : x.p.prix), 0);
     return `<div class="pack"><div class="pack-img">${visuelToile(LG[items[0].p.ligne], { l: items[0].p.l, h: items[0].p.h, id: items[0].p.format }, '30', 30)}</div><h3>${esc(pk.nom)}</h3><p class="mono">${esc(pk.texte)}</p><p class="prix">${dh(Math.round(tot * 100) / 100)}${pal ? ` <em>−${pal.pourcentage}&nbsp;%</em>` : ''}</p><p class="par-toile">${esc(remplir(t.ecoles.parToile, { prix: dh(Math.round(tot / n)) }))}</p><button type="button" class="btn" data-pack-ecole='${esc(JSON.stringify(items.map(x => [x.p.sku, x.q])))}'>${esc(t.ecoles.ajouterPack)}</button></div>`;
   }).join('')}</div>
+<aside class="bloc-sur-mesure ecoles-sm"><div><h2>${esc(t.ecoles.surMesure.titre)}</h2><p>${esc(t.ecoles.surMesure.texte)}</p></div>
+<div class="actions"><a class="btn wa-btn" target="_blank" rel="noopener" href="${waUrl(t.ecoles.surMesure.message)}">${esc(t.ecoles.surMesure.bouton)}</a><a class="btn ghost" href="${lien('/sur-mesure/')}">${esc(t.ecoles.surMesure.lien)}</a></div></aside>
 <p class="plus"><a class="btn wa-btn" target="_blank" rel="noopener" href="${waUrl(t.ecoles.whatsapp)}">${esc(t.produit.whatsapp)}</a></p></div>`,
 });
 

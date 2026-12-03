@@ -248,7 +248,14 @@
     "ajouterPack": "Ajouter le pack",
     "remiseNote": "La remise porte sur toutes les toiles d’une même gamme dans le panier, tous formats confondus.",
     "parToile": "soit {prix} la toile",
-    "whatsapp": "Bonjour Entrepôt des Arts, je souhaite commander pour un établissement."
+    "whatsapp": "Bonjour Entrepôt des Arts, je souhaite commander pour un établissement.",
+    "surMesure": {
+      "titre": "Une commande sur mesure pour votre établissement",
+      "texte": "Un pack avec d’autres formats ou d’autres quantités, des grandes toiles pour un projet de classe ou une exposition, une dimension précise : dites-nous ce qu’il vous faut, nous vous répondons avec un prix dans la journée.",
+      "lien": "Toiles sur mesure →",
+      "bouton": "Demander un prix sur WhatsApp",
+      "message": "Bonjour Entrepôt des Arts, je commande pour un établissement et je voudrais un prix pour : "
+    }
   },
   "quelleToile": {
     "titre": "Quelle toile choisir ?",

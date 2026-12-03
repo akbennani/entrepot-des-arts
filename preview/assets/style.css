@@ -334,3 +334,4 @@ details .caravaggio{margin-top:10px}
 .panier-lien,.burger,.langue{flex-shrink:0}
 .logo{min-width:0;flex-shrink:1;padding:5px 0}
 @media(max-width:360px){.tete-in{gap:6px}.langue{min-width:44px;border-color:transparent}.signature{font-size:9px;letter-spacing:.04em}}
+.ecoles-sm{margin-top:40px}.ecoles-sm>div:first-child{flex:1 1 360px}.ecoles-sm h2{margin:0 0 8px}.ecoles-sm p{max-width:60ch}.ecoles-sm .actions{margin-top:0}
