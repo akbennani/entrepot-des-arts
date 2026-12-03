@@ -9,7 +9,8 @@
     "rouleaux": "Rouleaux",
     "ecoles": "Écoles et ateliers",
     "panier": "Panier",
-    "recherche": "Rechercher une taille, ex. 40x50"
+    "recherche": "Rechercher une taille, ex. 40x50",
+    "surMesure": "Sur mesure"
   },
   "origine": "Montées à la main au Maroc, avec du bois nordique et des toiles italiennes.",
   "caravaggio": "Toiles Caravaggio, Italie",
@@ -437,5 +438,24 @@
   "page404": {
     "titre": "Page introuvable",
     "texte": "Cette page n’existe pas ou n’existe plus."
+  },
+  "surMesure": {
+    "titre": "Toiles sur mesure",
+    "intro": "Toute dimension, montée à la main sur demande. Pour les très grands formats ou une mesure précise. Réponse sous 24 h.",
+    "bloc": "Besoin d’une autre dimension ? Nous montons toute taille à la main, sur demande.",
+    "lien": "Demander une toile sur mesure →",
+    "largeur": "Largeur (cm)",
+    "hauteur": "Hauteur (cm)",
+    "gamme": "Toile",
+    "nombre": "Nombre de toiles",
+    "remarque": "Remarque (facultatif)",
+    "envoyer": "Envoyer sur WhatsApp",
+    "email": "ou par e-mail",
+    "message": "Bonjour, je voudrais connaître le prix de {n} toile{s} sur mesure : {l} × {h} cm, toile {gamme}.",
+    "points": [
+      "Prix sur demande, selon la dimension et la quantité.",
+      "Même châssis en pin nordique, avec traverses selon la taille.",
+      "Livraison partout au Maroc, paiement à la livraison."
+    ]
   }
 }

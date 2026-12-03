@@ -61,7 +61,7 @@ function entete() {
 <header class="tete"><div class="wrap tete-in">
 <a class="logo" href="${lien('/')}"><img src="${asset('/assets/logo/logo-liggend-blauw.svg')}" alt="${esc(site.nom)}" width="230" height="26"></a>
 <nav class="menu" id="menu" aria-label="Menu principal">
-<a href="${lien('/toiles/')}">${esc(t.menu.toiles)}</a><a href="${lien('/matieres/')}">${esc(t.menu.matieres)}</a><a href="${lien('/rouleaux/')}">${esc(t.menu.rouleaux)}</a><a href="${lien('/ecoles/')}">${esc(t.menu.ecoles)}</a>
+<a href="${lien('/toiles/')}">${esc(t.menu.toiles)}</a><a href="${lien('/matieres/')}">${esc(t.menu.matieres)}</a><a href="${lien('/rouleaux/')}">${esc(t.menu.rouleaux)}</a><a href="${lien('/sur-mesure/')}">${esc(t.menu.surMesure)}</a><a href="${lien('/ecoles/')}">${esc(t.menu.ecoles)}</a>
 <form class="cherche" role="search" data-cherche><label class="vh" for="q">${esc(t.menu.recherche)}</label><input id="q" name="q" type="search" inputmode="search" placeholder="${esc(t.menu.recherche)}" autocomplete="off"></form>
 </nav>
 <a class="panier-lien" href="${lien('/panier/')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="19.5" r="1.6"/><circle cx="17" cy="19.5" r="1.6"/></svg><span class="vh">${esc(t.menu.panier)}</span><span class="compte" data-compte>0</span></a>
@@ -182,6 +182,7 @@ ajouter('/toiles/', {
 <nav class="sauts" aria-label="${esc(t.toiles.filtres.gamme)}">${GAMMES.map(L => `<a href="#${L.id}">${pastille(L)}</a>`).join('')}</nav>
 <p class="recherche-active" data-recherche hidden><span data-recherche-txt></span> · <button type="button" class="lien" data-reset>${esc(t.toiles.filtres.reinitialiser)}</button></p>
 ${GAMMES.map(blocGamme).join('')}
+${blocSurMesure()}
 ${staffelBloc()}
 <p class="plus"><a href="${lien('/matieres/')}">${esc(t.accueil.matieresTitre)} →</a></p></div>`,
 });
@@ -195,9 +196,27 @@ for (const L of GAMMES) {
 <div class="ligne-tete"><div>${pastille(L)}<h1>Toiles ${esc(L.nom)}</h1><p class="lead">${esc(L.accroche)}</p>${provisoireNote(L)}
 <dl class="mini-fiche">${fiche(L).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>${staffelBloc()}</div>
 ${GROUPES.map(g => { const gi = items.filter(p => p.taille === g); return gi.length ? `<h2 class="titre-groupe">${esc(t.toiles.groupes[g])}</h2><div class="grille">${gi.map(tuile).join('')}</div>` : ''; }).join('')}
+${blocSurMesure()}
 <p class="plus"><a href="${lien(`/rouleaux/${L.id}/`)}">${esc(L.nom)} en rouleau →</a></p></div>`,
   });
 }
+
+// Sur mesure: prijs op aanvraag via WhatsApp of e-mail
+function blocSurMesure() { return `<aside class="bloc-sur-mesure"><p><b>${esc(t.surMesure.bloc)}</b></p><a class="btn ghost" href="${lien('/sur-mesure/')}">${esc(t.surMesure.lien)}</a></aside>`; }
+ajouter('/sur-mesure/', {
+  titre: t.surMesure.titre, description: t.surMesure.intro,
+  corps: `<div class="wrap etroit">${fil([[t.surMesure.titre]])}<h1>${esc(t.surMesure.titre)}</h1><p class="lead">${esc(t.surMesure.intro)}</p>
+<form class="formulaire sur-mesure" data-sur-mesure data-modele="${esc(t.surMesure.message)}" data-email="${esc(site.email)}">
+<div class="deux"><label>${esc(t.surMesure.largeur)}<input name="l" type="number" inputmode="numeric" min="10" max="400" value="120" required></label>
+<label>${esc(t.surMesure.hauteur)}<input name="h" type="number" inputmode="numeric" min="10" max="400" value="180" required></label></div>
+<label>${esc(t.surMesure.gamme)}<select name="gamme">${lignes.map(L => `<option>${esc(L.nom)}</option>`).join('')}</select></label>
+<label>${esc(t.surMesure.nombre)}<input name="n" type="number" inputmode="numeric" min="1" max="999" value="1"></label>
+<label>${esc(t.surMesure.remarque)}<textarea name="remarque" rows="2"></textarea></label>
+<a class="btn large wa-btn" data-sm-wa target="_blank" rel="noopener" href="${waUrl(t.whatsapp.bonjour)}">${esc(t.surMesure.envoyer)}</a>
+<p><a data-sm-mail href="mailto:${esc(site.email)}">${esc(t.surMesure.email)} : ${esc(site.email)}</a></p>
+</form>
+<ul class="coches">${t.surMesure.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`,
+});
 
 // Productpagina's
 for (const p of toiles) {
