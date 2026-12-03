@@ -385,46 +385,58 @@
     "avertissement": "Draft text, to be reviewed by a lawyer before going live. The French version prevails.",
     "cgv": [
       [
-        "Seller",
-        "Sales on entrepotdesarts.ma are concluded with {raisonSociale}, {formeJuridique}, RC {rc}, ICE {ice}, IF {if}, registered office: {adresse}. Contact: {email}, {telephone}."
+        "1. The seller",
+        "The website entrepotdesarts.ma is operated by **{raisonSociale}**, {formeJuridique} with a share capital of {capital} DH, {statut}.\nRegistered office: {adresse}.\nRC: {rc} · ICE: {ice} · IF: {if} · Patente: {patente}.\nContact: {email} · {telephone} (phone and WhatsApp), Monday to Friday 9 am to 6 pm, Saturday 9 am to 1 pm."
       ],
       [
-        "Products and prices",
-        "Prices are shown in dirhams (MAD), all taxes included. Volume discounts are applied automatically in the basket, according to the number of canvases of the same range. Product photos and drawings are for illustration."
+        "2. Scope",
+        "These terms apply to every order placed on the website, on WhatsApp or by phone, by an individual or by an institution (school, studio, company). By ordering, you accept them."
       ],
       [
-        "Order",
-        "Orders are placed on the site, without creating an account. An order is final only once we have confirmed it by phone or WhatsApp."
+        "3. Products",
+        "We sell stretched canvases, custom-size canvases and canvas rolls. The specifications (composition, weight, size, stretcher) are shown on each product page. Photos are for illustration; slight differences in shade are possible."
       ],
       [
-        "Payment",
-        "Payment is made in cash on delivery. For institutions, payment on invoice is possible when this option is offered."
+        "4. Prices and discounts",
+        "Prices are in dirhams (DH), all taxes included, excluding delivery. Delivery costs are shown before you confirm the order.\nQuantity discounts apply automatically per range, sizes mixed: −{pct1}% from {min1} canvases, −{pct2}% from {min2}, −{pct3}% from {min3}. They do not apply to rolls.\nThe price that applies is the one shown when you order. Custom sizes and rolls on request are quoted separately."
       ],
       [
-        "Delivery",
-        "We deliver in Morocco. Costs and lead times are shown on the Delivery page and at checkout. If a parcel is refused without valid reason, we may refuse further cash-on-delivery orders."
+        "5. Order",
+        "You order without an account, through the website form or on WhatsApp. We call or message you to confirm the order, the address and the total. **The order is binding after this confirmation.** If an item is not available, we tell you before dispatch and you can change or cancel the order free of charge."
       ],
       [
-        "Withdrawal and returns",
-        "In accordance with law 31-08 on consumer protection, you have {jours} days from delivery to return an unused canvas in its packaging. Please contact us before any return."
+        "6. Payment",
+        "Payment is made **on delivery, in cash**, to the courier. No payment is asked when you order.\nInstitutions: an invoice in the name of the institution (with its ICE if it has one) is provided on request."
       ],
       [
-        "Warranty",
-        "Products are covered by the legal warranty against defects. In case of a defect (torn canvas, broken stretcher), contact us within 48 hours with a photo."
+        "7. Delivery",
+        "We only deliver to your home or institution, anywhere in Morocco. There is no pick-up.\n- **Casablanca and Marrakech**: delivered by our own team within 24 to 48 h, {frais} DH, free from {gratuitDes} DH.\n- **Other cities**: by a partner courier, at cost ({fraisMin} to {fraisMax} DH depending on the city), within 2 to 5 working days.\n- **Large sizes and rolls outside Casablanca and Marrakech**: a courier weight surcharge may apply, at cost. We confirm it before dispatch; you may then cancel free of charge.\nLead times start from the order confirmation and are indicative. If delivery is more than 7 days late on the announced time, you may cancel the order free of charge.\n**On receipt**, check the parcel in front of the courier. If it is damaged, tell the courier and send us a photo on WhatsApp within 48 hours.\n**Refused parcel**: if a confirmed parcel is refused without a valid reason, we may ask for advance payment on later orders."
       ],
       [
-        "Personal data",
-        "See the Privacy page."
+        "8. Right of withdrawal and returns",
+        "Under article 36 of law 31-08, you have **{jours} days from delivery** to withdraw, without giving a reason.\n- Tell us on WhatsApp or by e-mail before returning anything.\n- Canvases must be new, unused (not primed, not painted) and in their packaging.\n- Return costs are yours, unless the product is defective or does not match the order.\n- We refund the price paid, including the original delivery, within 15 days of receiving the return, by bank transfer or in cash.\n**Exception**: custom-size canvases and roll cuts to your dimensions are made to your specifications and cannot be returned (article 38 of law 31-08), unless defective."
       ],
       [
-        "Applicable law",
-        "These terms are governed by Moroccan law."
+        "9. Warranty and defective products",
+        "Our products carry the legal warranty against defects. Torn canvas, broken or warped stretcher, wrong size: write to us within 48 hours with a photo. We replace or refund the product, return costs on us."
+      ],
+      [
+        "10. Business customers",
+        "For institutions and professionals, articles 8 and 9 apply in the same way. The specific terms of a quote (price, lead time, payment) take precedence over these terms."
+      ],
+      [
+        "11. Personal data",
+        "We use your data only to process and deliver your order. See the Privacy page (law 09-08)."
+      ],
+      [
+        "12. Complaints and disputes",
+        "For any complaint: {email} or {telephone}. We reply within 48 working hours.\nThese terms are governed by Moroccan law. Failing an amicable agreement, the dispute goes to the competent court; for a consumer, in line with law 31-08, the court of their home or of the place where the damage occurred."
       ]
     ],
     "mentions": [
       [
         "Publisher",
-        "{raisonSociale}, {formeJuridique}, RC {rc}, ICE {ice}, IF {if}. Registered office: {adresse}. E-mail: {email}. Phone: {telephone}."
+        "**{raisonSociale}**, {formeJuridique} with a share capital of {capital} DH, {statut}.\nRegistered office: {adresse}.\nRC: {rc} · ICE: {ice} · IF: {if}.\nE-mail: {email} · Phone: {telephone}."
       ],
       [
         "Publication director",
@@ -435,8 +447,12 @@
         "{hebergeur}"
       ],
       [
+        "Personal data",
+        "Data collected through the website is processed in line with law 09-08. CNDP declaration no. {cndp}. Rights of access, correction and objection: {email}."
+      ],
+      [
         "Intellectual property",
-        "The texts, logos, drawings and photos on this site belong to Entrepôt des Arts. Any reproduction without written consent is prohibited."
+        "The texts, logos, drawings and photos on this website belong to Entrepôt des Arts. Any reproduction without written consent is prohibited."
       ]
     ],
     "confidentialite": [

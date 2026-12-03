@@ -383,46 +383,58 @@
     "avertissement": "Projet de texte, à faire relire par un juriste avant la mise en ligne.",
     "cgv": [
       [
-        "Vendeur",
-        "Les ventes sur entrepotdesarts.ma sont conclues avec {raisonSociale}, {formeJuridique}, RC {rc}, ICE {ice}, IF {if}, siège : {adresse}. Contact : {email}, {telephone}."
+        "1. Le vendeur",
+        "Le site entrepotdesarts.ma est exploité par **{raisonSociale}**, {formeJuridique} au capital de {capital} DH, {statut}.\nSiège : {adresse}.\nRC : {rc} · ICE : {ice} · IF : {if} · Patente : {patente}.\nContact : {email} · {telephone} (téléphone et WhatsApp), du lundi au vendredi de 9 h à 18 h, le samedi de 9 h à 13 h."
       ],
       [
-        "Produits et prix",
-        "Les prix sont indiqués en dirhams (MAD), toutes taxes comprises. Les remises par quantité s’appliquent automatiquement dans le panier, selon le nombre de toiles d’une même gamme. Les photos et dessins des produits sont indicatifs."
+        "2. Champ d’application",
+        "Les présentes conditions s’appliquent à toute commande passée sur le site, par WhatsApp ou par téléphone, par un particulier ou par un établissement (école, atelier, entreprise). En commandant, vous les acceptez."
       ],
       [
-        "Commande",
-        "La commande est passée sur le site, sans création de compte. Elle n’est définitive qu’après confirmation par téléphone ou WhatsApp par nos soins."
+        "3. Produits",
+        "Nous vendons des toiles montées sur châssis, des toiles sur mesure et des rouleaux de toile. Les caractéristiques (composition, grammage, format, châssis) sont indiquées sur chaque fiche. Les photos sont indicatives ; de légères différences de teinte sont possibles."
       ],
       [
-        "Paiement",
-        "Le paiement se fait à la livraison, en espèces. Pour les établissements, le paiement peut se faire sur facture lorsque cette option est proposée."
+        "4. Prix et remises",
+        "Les prix sont en dirhams (DH), toutes taxes comprises, hors frais de livraison. Les frais de livraison sont affichés avant la validation de la commande.\nLes remises par quantité s’appliquent automatiquement par gamme, formats mélangés : −{pct1} % dès {min1} toiles, −{pct2} % dès {min2}, −{pct3} % dès {min3}. Elles ne s’appliquent pas aux rouleaux.\nLe prix applicable est celui affiché au moment de la commande. Les prix sur mesure et les rouleaux sur demande font l’objet d’un devis."
       ],
       [
-        "Livraison",
-        "Nous livrons au Maroc. Les frais et délais sont indiqués sur la page Livraison et au moment de la commande. En cas de refus du colis sans motif valable, nous pouvons refuser les commandes suivantes avec paiement à la livraison."
+        "5. Commande",
+        "Vous commandez sans créer de compte, via le formulaire du site ou sur WhatsApp. Nous vous appelons ou vous écrivons pour confirmer la commande, l’adresse et le total. **La commande est ferme après cette confirmation.** Si un article n’est pas disponible, nous vous le disons avant l’envoi et vous pouvez modifier ou annuler la commande sans frais."
       ],
       [
-        "Rétractation et retour",
-        "Conformément à la loi 31-08 édictant des mesures de protection du consommateur, vous disposez de {jours} jours à compter de la livraison pour retourner une toile non utilisée, dans son emballage. Contactez-nous avant tout retour."
+        "6. Paiement",
+        "Le paiement se fait **à la livraison, en espèces**, au livreur. Aucun paiement n’est demandé à la commande.\nÉtablissements : une facture au nom de l’établissement (avec ICE s’il existe) est remise sur demande."
       ],
       [
-        "Garantie",
-        "Les produits bénéficient de la garantie légale des défauts de la chose vendue. En cas de défaut (toile déchirée, châssis cassé), contactez-nous dans les 48 heures avec une photo."
+        "7. Livraison",
+        "Nous livrons uniquement à domicile ou à l’établissement, partout au Maroc. Il n’y a pas de retrait sur place.\n- **Casablanca et Marrakech** : livraison par nos soins sous 24 à 48 h, {frais} DH, offerte dès {gratuitDes} DH d’achat.\n- **Autres villes** : par transporteur partenaire, au prix coûtant ({fraisMin} à {fraisMax} DH selon la ville), sous 2 à 5 jours ouvrés.\n- **Grands formats et rouleaux hors Casablanca et Marrakech** : un supplément de poids du transporteur peut s’ajouter, au prix coûtant. Nous vous le confirmons avant l’envoi ; vous pouvez alors annuler sans frais.\nLes délais courent à partir de la confirmation de la commande ; ils sont indicatifs. Si la livraison a plus de 7 jours de retard sur le délai annoncé, vous pouvez annuler la commande sans frais.\n**À la réception**, vérifiez le colis en présence du livreur. En cas de colis abîmé, notez-le au livreur et envoyez-nous une photo sur WhatsApp dans les 48 heures.\n**Refus du colis** : si un colis confirmé est refusé sans motif valable, nous pouvons demander un paiement d’avance pour les commandes suivantes."
       ],
       [
-        "Données personnelles",
-        "Voir la page Confidentialité."
+        "8. Droit de rétractation et retours",
+        "Conformément à l’article 36 de la loi 31-08, vous disposez de **{jours} jours à compter de la livraison** pour vous rétracter, sans avoir à vous justifier.\n- Prévenez-nous par WhatsApp ou par e-mail avant tout retour.\n- Les toiles doivent être neuves, non utilisées (ni apprêtées, ni peintes) et dans leur emballage.\n- Les frais de retour sont à votre charge, sauf si le produit est défectueux ou ne correspond pas à la commande.\n- Nous vous remboursons le prix payé, livraison initiale comprise, dans un délai de 15 jours après réception du retour, par virement ou en espèces.\n**Exception** : les toiles faites sur mesure et les coupes de rouleau à vos dimensions sont fabriquées selon vos spécifications et ne peuvent pas être reprises (article 38 de la loi 31-08), sauf défaut."
       ],
       [
-        "Droit applicable",
-        "Les présentes conditions sont soumises au droit marocain."
+        "9. Garantie et produits défectueux",
+        "Nos produits bénéficient de la garantie légale des défauts de la chose vendue. Toile déchirée, châssis cassé ou voilé, erreur de format : écrivez-nous dans les 48 heures avec une photo. Nous remplaçons le produit ou le remboursons, frais de retour à notre charge."
+      ],
+      [
+        "10. Clients professionnels",
+        "Pour les établissements et les professionnels, les articles 8 et 9 s’appliquent de la même façon. Les conditions particulières d’un devis (prix, délai, paiement) priment sur les présentes conditions."
+      ],
+      [
+        "11. Données personnelles",
+        "Nous utilisons vos données uniquement pour traiter et livrer votre commande. Voir la page Confidentialité (loi 09-08)."
+      ],
+      [
+        "12. Réclamations et litiges",
+        "Pour toute réclamation : {email} ou {telephone}. Nous répondons sous 48 heures ouvrées.\nLes présentes conditions sont soumises au droit marocain. À défaut d’accord amiable, le litige est porté devant le tribunal compétent ; pour un consommateur, conformément à la loi 31-08, le tribunal de son domicile ou du lieu du fait dommageable."
       ]
     ],
     "mentions": [
       [
-        "Éditeur",
-        "{raisonSociale}, {formeJuridique}, RC {rc}, ICE {ice}, IF {if}. Siège : {adresse}. E-mail : {email}. Téléphone : {telephone}."
+        "Éditeur du site",
+        "**{raisonSociale}**, {formeJuridique} au capital de {capital} DH, {statut}.\nSiège : {adresse}.\nRC : {rc} · ICE : {ice} · IF : {if}.\nE-mail : {email} · Téléphone : {telephone}."
       ],
       [
         "Directeur de la publication",
@@ -431,6 +443,10 @@
       [
         "Hébergement",
         "{hebergeur}"
+      ],
+      [
+        "Données personnelles",
+        "Les données collectées via le site sont traitées conformément à la loi 09-08. Déclaration CNDP n° {cndp}. Droits d’accès, de rectification et d’opposition : {email}."
       ],
       [
         "Propriété intellectuelle",
