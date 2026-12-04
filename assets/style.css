@@ -453,8 +453,10 @@ details[open]>summary::after{content:"−"}
 .preuves .preuve:nth-child(even){grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
 .preuves .preuve:nth-child(even) .preuve-img{order:2}
 .preuves .preuve-img{display:block}
-.preuves .preuve-img .sfeer,.photo-a-venir{width:100%;max-width:none;aspect-ratio:4/3;height:auto;object-fit:cover;border-radius:2px}
-.photo-a-venir{display:flex;align-items:center;justify-content:center;background:var(--fond2,#f4f3f0);border:1px dashed var(--ligne);font:500 12px/1.2 var(--f-mono);color:var(--gris);letter-spacing:.04em}
+.preuves .preuve-img .sfeer{width:100%;max-width:none;aspect-ratio:4/3;height:auto;object-fit:cover;border-radius:2px}
+.preuves .preuve-img .sfeer.staand{aspect-ratio:4/5;max-width:420px;margin:0 auto}
+.preuves .preuve:has(.preuve-img:empty),.preuves .preuve:nth-child(even):has(.preuve-img:empty){grid-template-columns:minmax(0,760px)}
+.preuve-img:empty{display:none}
 .caravaggio.badge{margin:2px 0 10px}.caravaggio.badge img{height:36px}
 @media(max-width:760px){.preuves .preuve,.preuves .preuve:nth-child(even){grid-template-columns:1fr}.preuves .preuve:nth-child(even) .preuve-img{order:0}}
 .pack h3{margin-top:18px}

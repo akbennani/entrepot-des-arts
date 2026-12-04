@@ -179,8 +179,8 @@ const provisoireNote = L => L.provisoire ? `<p class="note-provisoire">${esc(t.p
 const sitemap = [];
 const ajouter = (chemin, opts) => { page(chemin, opts); sitemap.push(chemin); };
 // Sfeerfoto's (echte foto's, geen tekeningen): webp in twee breedtes, alt uit content (t.sfeer).
-const SFEER = { atelier: [1600, 900], werkbank: [1536, 1024] };
-const sfeer = (n, sizes, lazy = true) => { const [w, h] = SFEER[n]; return `<img class="sfeer" src="${asset(`/assets/img/sfeer/${n}-1600.webp`)}" srcset="${asset(`/assets/img/sfeer/${n}-800.webp`)} 800w, ${asset(`/assets/img/sfeer/${n}-1600.webp`)} ${w}w" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(t.sfeer[n])}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'}>`; };
+const SFEER = { atelier: [1600, 900], werkbank: [1536, 1024], kruislat: [762, 952, 'staand'] };
+const sfeer = (n, sizes, lazy = true) => { const [w, h, cls] = SFEER[n]; return `<img class="sfeer${cls ? ` ${cls}` : ''}" src="${asset(`/assets/img/sfeer/${n}-1600.webp`)}" srcset="${asset(`/assets/img/sfeer/${n}-800.webp`)} 800w, ${asset(`/assets/img/sfeer/${n}-1600.webp`)} ${w}w" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(t.sfeer[n])}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'}>`; };
 // Latdikte per formaat: groot (≥ traverseDesCm aan één zijde) krijgt de dikkere lat en de traverse.
 const mmPour = p => Math.max(p.l, p.h) >= formatsCfg.traverseDesCm ? (formatsCfg.profondeurGrandMm ?? formatsCfg.profondeurMm) : formatsCfg.profondeurMm;
 // Traverse per formaat: geen, één middenlat (≥ traverseDesCm) of in kruis (≥ traverseCroixDesCm).
@@ -446,17 +446,17 @@ ${livraison.poids?.note ? `<p class="note">${esc(livraison.poids.note)}</p>` : '
 <h2>${esc(t.livraisonPage.retourTitre)}</h2><p>${esc(remplir(t.livraisonPage.retourTexte, vars))}</p></div>`,
 });
 
-// À propos (beeldplan v2, K 4 dec): vier blokken met elk één echte foto in 4:3, afwisselend links/rechts. Nog niet gemaakte foto's: neutrale plek 'photo à venir', nooit een render of tekening.
+// À propos (beeldplan v2, K 4 dec): vier blokken met elk één echte foto in 4:3, afwisselend links/rechts. Blok zonder foto = alleen tekst over de volle breedte; nooit een render of tekening. 02 = K's eigen foto (licht opgeschoond).
 ajouter('/a-propos/', {
   titre: t.aPropos.titre, description: t.aPropos.lead,
   corps: `<div class="wrap">${fil([[t.aPropos.titre]])}
 <div class="apropos-tete seul"><div><h1>${esc(t.aPropos.h1)}</h1><p class="lead">${esc(t.aPropos.lead)}</p></div></div>
 <div class="preuves">${[...t.aPropos.sections, t.aPropos.livraison].map(([h, p], i) => `<section class="preuve"><div class="preuve-img">${[
     '',
+    sfeer('kruislat', '(max-width:760px) 100vw, 40vw'),
     sfeer('werkbank', '(max-width:760px) 100vw, 40vw'),
     '',
-    '',
-  ][i] || `<div class="photo-a-venir">${esc(t.sfeer.aVenir)}</div>`}</div><div><span class="preuve-n">0${i + 1}</span><h2>${esc(h)}</h2>${i === 0 ? carav('badge') : ''}<p>${esc(p)}</p></div></section>`).join('')}</div>
+  ][i] ?? ''}</div><div><span class="preuve-n">0${i + 1}</span><h2>${esc(h)}</h2>${i === 0 ? carav('badge') : ''}<p>${esc(p)}</p></div></section>`).join('')}</div>
 <p class="origine-ligne">${esc(t.origine)}</p>
 <p class="rassurance">${esc(remplir(t.aPropos.rassurance, vars))}</p>
 <p class="actions"><a class="btn" href="${lien('/toiles/')}">${esc(t.accueil.cta)}</a><a class="btn ghost" target="_blank" rel="noopener" href="${waUrl(t.aPropos.message)}">${esc(t.aPropos.conseil)}</a></p>
