@@ -136,7 +136,7 @@ function page(chemin, { titre, description = t.accueil.intro, corps, jsonld = ''
 ${site.indexation?.autoriser ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical" href="${esc(canon)}">
 ${alternates}<meta property="og:title" content="${esc(titre)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${esc(site.domaine)}/assets/logo/avatar-social-blauw.png"><meta property="og:url" content="${esc(canon)}"><meta property="og:locale" content="${esc(t.locale)}">
 <meta name="theme-color" content="#2C336F">
-<link rel="icon" href="${asset('/favicon.ico')}" sizes="48x48"><link rel="icon" href="${asset('/favicon.svg')}" type="image/svg+xml"><link rel="apple-touch-icon" href="${asset('/apple-touch-icon.png')}"><link rel="manifest" href="${asset('/site.webmanifest')}">
+<link rel="icon" href="${asset('/favicon.ico?v=2')}" sizes="48x48"><link rel="icon" href="${asset('/favicon.svg?v=2')}" type="image/svg+xml"><link rel="apple-touch-icon" href="${asset('/apple-touch-icon.png?v=2')}"><link rel="manifest" href="${asset('/site.webmanifest')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,800&family=IBM+Plex+Mono:wght@500&family=Instrument+Serif:ital@1&family=Inter:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="${asset('/assets/style.css')}">
@@ -171,7 +171,17 @@ function tuile(p) {
 <div class="tuile-txt">${pastille(L)}<h3>${p.l} × ${p.h}<small> cm</small></h3><p class="prix">${dh(p.prix)} <small>${esc(t.toiles.parPiece)}</small></p><p class="dès">${esc(remplir(t.toiles.aPartirDe, { prix: dh(pt) }))}</p></div></a>`;
 }
 
-const staffelBloc = () => `<div class="staffel">${remises.paliers.map(p => `<div><b>${esc(remplir(t.produit.economie, { pct: p.pourcentage }))}</b><span>${esc(p.label)}</span></div>`).join('')}</div>`;
+// Staffel als 'echelle': prijs per doek die zakt per aantal (voorbeeld 40×50 van de lijn). Stijl via config/site.json staffelStijl of env STAFFEL.
+const STAFFEL_STIJL = process.env.STAFFEL || site.staffelStijl || 'blokken';
+const echelle = (L = LG.essentiel) => {
+  const p = toiles.find(x => x.ligne === L.id && x.format === '40x50') || toiles.find(x => x.ligne === L.id);
+  if (!p) return staffelBlokken();
+  const E = t.echelle;
+  const rij = [[E.normal, p.prix, E.prixNormal], ...remises.paliers.map(pl => [remplir(E.des, { n: pl.min }), prixRemise(remises, p.prix, pl.pourcentage), `−${pl.pourcentage}\u00a0% · ${pl.nom}`])];
+  return `<div class="echelle">${rij.map(([q, prix, r], i) => `<div class="pal${i ? '' : ' base'}"><span class="q">${esc(q)}</span><b>${dh(prix)}</b><span class="r">${esc(r)}</span></div>`).join('')}</div><p class="echelle-ex">${esc(remplir(E.exemple, { gamme: L.nom, format: `${p.l} × ${p.h}` }))}</p>`;
+};
+const staffelBloc = (L) => STAFFEL_STIJL === 'echelle' ? echelle(L) : staffelBlokken();
+const staffelBlokken = () => `<div class="staffel">${remises.paliers.map(p => `<div><b>${esc(remplir(t.produit.economie, { pct: p.pourcentage }))}</b><span>${esc(p.label)}</span></div>`).join('')}</div>`;
 
 const provisoireNote = L => L.provisoire ? `<p class="note-provisoire">${esc(t.produit.provisoire)}</p>` : '';
 
@@ -179,7 +189,7 @@ const provisoireNote = L => L.provisoire ? `<p class="note-provisoire">${esc(t.p
 const sitemap = [];
 const ajouter = (chemin, opts) => { page(chemin, opts); sitemap.push(chemin); };
 // Sfeerfoto's (echte foto's, geen tekeningen): webp in twee breedtes, alt uit content (t.sfeer).
-const SFEER = { atelier: [1600, 900], achterkantGroot: [1086, 1448, 'staand'], hoekCloseup: [1600, 1064, 'hoek'] };
+const SFEER = { atelier: [1600, 900], achterkantGroot: [1086, 1448, 'staand'], hoekVouw: [1600, 1064, 'hoek'] };
 const sfeer = (n, sizes, lazy = true) => { const [w, h, cls] = SFEER[n]; return `<img class="sfeer${cls ? ` ${cls}` : ''}" src="${asset(`/assets/img/sfeer/${n.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}-1600.webp`)}" srcset="${asset(`/assets/img/sfeer/${n.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}-800.webp`)} 800w, ${asset(`/assets/img/sfeer/${n.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}-1600.webp`)} ${w}w" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(t.sfeer[n])}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'}>`; };
 // Latdikte per formaat: groot (≥ traverseDesCm aan één zijde) krijgt de dikkere lat en de traverse.
 const mmPour = p => Math.max(p.l, p.h) >= formatsCfg.traverseDesCm ? (formatsCfg.profondeurGrandMm ?? formatsCfg.profondeurMm) : formatsCfg.profondeurMm;
@@ -200,7 +210,7 @@ const FICHIER_DONNEES = LANGUE === 'fr' ? '/assets/donnees.js' : `/assets/donnee
 <div class="hero-img">${visuelGammes(GAMMES)}</div></div></section>
 <div class="origine"><div class="wrap">${esc(t.origine)}</div></div>
 <section class="band bleu"><div class="wrap"><h2>${esc(t.accueil.staffelTitre)}</h2><p class="lead">${esc(t.accueil.staffelTexte)}</p>${staffelBloc()}</div></section>
-<section class="band photo sfeerband"><div class="sfeerband-img">${sfeer('atelier', '100vw')}</div><div class="wrap duo"><div class="sfeer-cadre">${sfeer('hoekCloseup', '(max-width:760px) 100vw, 50vw')}</div><div><h2>${esc(t.aPropos.titreAccueil)}</h2><ol class="preuves-court">${t.aPropos.preuvesCourt.map((x, i) => `<li><span class="preuve-n">0${i + 1}</span> ${esc(x)}</li>`).join('')}</ol><a class="btn ghost" href="${lien('/a-propos/')}">${esc(t.aPropos.boutonAccueil)}</a></div></div></section>
+<section class="band photo sfeerband"><div class="sfeerband-img">${sfeer('atelier', '100vw')}</div><div class="wrap duo"><div class="sfeer-cadre">${sfeer('hoekVouw', '(max-width:760px) 100vw, 50vw')}</div><div><h2>${esc(t.aPropos.titreAccueil)}</h2><ol class="preuves-court">${t.aPropos.preuvesCourt.map((x, i) => `<li><span class="preuve-n">0${i + 1}</span> ${esc(x)}</li>`).join('')}</ol><a class="btn ghost" href="${lien('/a-propos/')}">${esc(t.aPropos.boutonAccueil)}</a></div></div></section>
 <section class="band"><div class="wrap"><h2>${esc(t.accueil.gammesTitre)}</h2><p class="lead">${esc(t.accueil.gammesTexte)}</p>
 <div class="gammes">${GAMMES.map(L => { const p = toiles.find(x => x.ligne === L.id && x.format === '40x50'); return `<a class="gamme" href="${lien(`/toiles/${L.id}/`)}"><div class="gamme-img">${visuelMatiere(L, 'enkel')}</div>${pastille(L)}<h3>${esc(L.nom)}</h3><p>${esc(L.accroche)}</p><p class="mono">${esc(L.toile)}${L.grammage ? ` ${L.grammage} g/m²` : ''} · 40 × 50 : ${dh(p.prix)}</p>${L.provisoire ? `<p class="mini-prov">${esc(U.prixProvisoires)}</p>` : ''}</a>`; }).join('')}</div>
 <p class="plus"><a href="${lien('/quelle-toile/')}">${esc(t.quelleToile.titre)} →</a></p>
@@ -247,7 +257,7 @@ for (const L of [...GAMMES, ...MATIERES]) {
     titre: remplir(U.toilesDe, { gamme: L.nom }), description: L.accroche,
     corps: `<div class="wrap">${fil([[rubNom, rub], [L.nom]])}
 <div class="ligne-tete"><div>${pastille(L)}<h1>${esc(remplir(U.toilesDe, { gamme: L.nom }))}</h1><p class="lead">${esc(L.accroche)}</p>${provisoireNote(L)}
-<dl class="mini-fiche">${fiche(L).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>${staffelBloc()}</div>
+<dl class="mini-fiche">${fiche(L).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>${staffelBloc(L)}</div>
 <section class="raster-formats"><h2 class="titre-groupe">${esc(t.toiles.tousFormatsTitre)}</h2>${rasterFormats(items)}</section>
 ${GROUPES.map(g => { const gi = items.filter(p => p.taille === g); return gi.length ? `<h2 class="titre-groupe">${esc(t.toiles.groupes[g])}</h2><div class="grille">${gi.map(tuile).join('')}</div>` : ''; }).join('')}
 ${blocSurMesure()}
@@ -455,7 +465,7 @@ ajouter('/a-propos/', {
 <div class="preuves">${[...t.aPropos.sections, t.aPropos.livraison].map(([h, p], i) => `<section class="preuve"><div class="preuve-img">${[
     sfeer('atelier', '(max-width:760px) 100vw, 40vw'),
     sfeer('achterkantGroot', '(max-width:760px) 100vw, 40vw'),
-    sfeer('hoekCloseup', '(max-width:760px) 100vw, 40vw'),
+    sfeer('hoekVouw', '(max-width:760px) 100vw, 40vw'),
     '',
   ][i] ?? ''}</div><div><span class="preuve-n">0${i + 1}</span><h2>${esc(h)}</h2>${i === 0 ? carav('badge') : ''}<p>${esc(p)}</p></div></section>`).join('')}</div>
 <p class="origine-ligne">${esc(t.origine)}</p>
@@ -555,7 +565,7 @@ if (!PREVIEW) {
   if (LANGUE === 'fr') writeFileSync(join(SORTIE, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.flatMap(c => LANGUES.map(l => site.domaine + (l === 'fr' ? '' : '/' + l) + c)).map(u => `  <url><loc>${esc(u)}</loc></url>`).join('\n')}\n</urlset>\n`);
   writeFileSync(join(SORTIE, 'robots.txt'), site.indexation?.autoriser ? `User-agent: *\nAllow: /\nSitemap: ${site.domaine}/sitemap.xml\n` : `User-agent: *\nDisallow: /\n`);
 } else {
-  for (const f of ['assets/style.css', 'assets/app.js', 'assets/logo', 'assets/img', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'site.webmanifest']) {
+  for (const f of ['assets/style.css', 'assets/app.js', 'assets/logo', 'assets/img', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'site.webmanifest']) {
     if (existsSync(join(RACINE, f))) cpSync(join(RACINE, f), join(SORTIE, f), { recursive: true });
   }
 }
