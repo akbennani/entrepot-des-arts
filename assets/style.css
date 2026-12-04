@@ -463,3 +463,12 @@ details[open]>summary::after{content:"−"}
 .preuve-img .sfeer{max-width:200px}
 @media(max-width:760px){.apropos-tete .apropos-img.sfeer-cadre{max-width:none}.preuve-img .sfeer{max-width:none}}
 .sfeer.hoek{object-position:left top}
+/* Foto's opgaan in het ontwerp (K 4 dec): studiofoto's op --fond2 vlak, zonder kader/radius, kleiner met witruimte */
+.preuves .preuve-img:not(:empty){background:var(--fond2);padding:clamp(16px,3vw,40px);display:flex;align-items:center;justify-content:center}
+.preuves .preuve-img .sfeer{border-radius:0}
+.preuves .preuve-img .sfeer.staand{max-width:300px;object-fit:contain}
+.preuves .preuve-img .sfeer.hoek{aspect-ratio:4/3;object-fit:cover}
+.preuves .preuve-img:has(.sfeer:not(.staand):not(.hoek)){padding:0;background:none}
+.sfeerband .sfeer-cadre{background:var(--fond2)}
+.sfeerband .sfeer-cadre .sfeer{border-radius:0}
+.preuves .preuve{border-bottom:0}
