@@ -5,7 +5,7 @@
   "whatsapp": "212633481636",
   "telephone": "+212 633 481 636",
   "email": "contact@entrepotdesarts.ma",
-  "horaires": "Service client lun.–ven. 9 h–18 h · sam. 9 h–13 h",
+  "horaires": "lun.–ven. 9 h–18 h · sam. 9 h–13 h",
   "ville": "Casablanca",
   "adresseAffichee": "154, boulevard Bir Anzarane, Casablanca, Maroc",
   "caravaggio": {
@@ -74,7 +74,7 @@
     "autoriser": true
   },
   "en": {
-    "horaires": "Customer service Mon–Fri 9:00–18:00 · Sat 9:00–13:00",
+    "horaires": "Mon–Fri 9:00–18:00 · Sat 9:00–13:00",
     "adresseAffichee": "154 Boulevard Bir Anzarane, Casablanca, Morocco"
   },
   "staffelStijl": "echelle",

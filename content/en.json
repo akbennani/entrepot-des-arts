@@ -353,7 +353,7 @@
     "message": "Message",
     "envoyer": "Send on WhatsApp",
     "adresse": "Registered office",
-    "siteOnly": "Online shop only: no store and no pick-up, we deliver everywhere in Morocco."
+    "siteOnly": "We deliver everywhere in Morocco, no pick-up."
   },
   "faq": [
     {
@@ -398,7 +398,8 @@
     "confidentialite": "Privacy",
     "copyright": "© {annee} Entrepôt des Arts",
     "siege": "Registered office",
-    "enLigne": "Online shop, no pick-up"
+    "enLigne": "Online shop, no pick-up",
+    "serviceClient": "Customer service"
   },
   "cookies": {
     "texte": "We use audience measurement cookies to improve the site. You can refuse.",
