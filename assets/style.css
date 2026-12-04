@@ -478,3 +478,13 @@ details[open]>summary::after{content:"−"}
 .ecoles-infos summary{cursor:pointer;padding:14px 0;font-weight:600;min-height:44px}
 .ecoles-infos .coches{margin:0 0 16px}
 .ecoles-sm{margin-top:32px}
+/* Staffel als ladder: prijs per doek die zakt */
+.echelle{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:20px;max-width:760px;border-top:1px solid currentColor}
+.echelle .pal{display:flex;flex-direction:column;gap:4px;padding:14px 14px 12px 0;border-right:1px solid rgba(127,127,127,.35)}
+.echelle .pal+.pal{padding-left:14px}.echelle .pal:last-child{border-right:0}
+.echelle .q{font:500 12px/1.2 var(--f-mono);letter-spacing:.02em;opacity:.85}
+.echelle b{font:800 clamp(26px,3.2vw,36px)/1 var(--f-titre);font-stretch:75%}
+.echelle .r{font-size:13px;font-weight:600}
+.echelle .pal.base b{opacity:.6;font-weight:600}
+.echelle-ex{font-size:13px;opacity:.8;margin:8px 0 0}
+@media(max-width:600px){.echelle{grid-template-columns:repeat(2,minmax(0,1fr))}.echelle .pal:nth-child(2){border-right:0}.echelle .pal:nth-child(3){padding-left:0;border-top:1px solid rgba(127,127,127,.35)}.echelle .pal:nth-child(4){border-top:1px solid rgba(127,127,127,.35)}}

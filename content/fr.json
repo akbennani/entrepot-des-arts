@@ -651,5 +651,11 @@
     "rollen": "Toile en rouleau",
     "achterkantGroot": "Dos d’une grande toile : châssis en pin avec traverses en croix",
     "hoekCloseup": "Coin du dos d’une toile : assemblage à onglet avec équerre métallique, toile pliée et agrafée"
+  },
+  "echelle": {
+    "normal": "1 ou 2 toiles",
+    "des": "dès {n} toiles",
+    "prixNormal": "prix normal",
+    "exemple": "Exemple : {gamme} {format}, prix par toile."
   }
 }

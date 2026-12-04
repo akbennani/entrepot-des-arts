@@ -652,5 +652,11 @@
     "rollen": "Canvas on the roll",
     "achterkantGroot": "Back of a large canvas: pine stretcher with cross bracing",
     "hoekCloseup": "Back corner of a canvas: mitred joint with a metal corner bracket, folded and stapled canvas"
+  },
+  "echelle": {
+    "normal": "1 or 2 canvases",
+    "des": "from {n} canvases",
+    "prixNormal": "regular price",
+    "exemple": "Example: {gamme} {format}, price per canvas."
   }
 }

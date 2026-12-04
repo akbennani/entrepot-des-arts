@@ -171,7 +171,17 @@ function tuile(p) {
 <div class="tuile-txt">${pastille(L)}<h3>${p.l} × ${p.h}<small> cm</small></h3><p class="prix">${dh(p.prix)} <small>${esc(t.toiles.parPiece)}</small></p><p class="dès">${esc(remplir(t.toiles.aPartirDe, { prix: dh(pt) }))}</p></div></a>`;
 }
 
-const staffelBloc = () => `<div class="staffel">${remises.paliers.map(p => `<div><b>${esc(remplir(t.produit.economie, { pct: p.pourcentage }))}</b><span>${esc(p.label)}</span></div>`).join('')}</div>`;
+// Staffel als 'echelle': prijs per doek die zakt per aantal (voorbeeld 40×50 van de lijn). Stijl via config/site.json staffelStijl of env STAFFEL.
+const STAFFEL_STIJL = process.env.STAFFEL || site.staffelStijl || 'blokken';
+const echelle = (L = LG.essentiel) => {
+  const p = toiles.find(x => x.ligne === L.id && x.format === '40x50') || toiles.find(x => x.ligne === L.id);
+  if (!p) return staffelBlokken();
+  const E = t.echelle;
+  const rij = [[E.normal, p.prix, E.prixNormal], ...remises.paliers.map(pl => [remplir(E.des, { n: pl.min }), prixRemise(remises, p.prix, pl.pourcentage), `−${pl.pourcentage}\u00a0% · ${pl.nom}`])];
+  return `<div class="echelle">${rij.map(([q, prix, r], i) => `<div class="pal${i ? '' : ' base'}"><span class="q">${esc(q)}</span><b>${dh(prix)}</b><span class="r">${esc(r)}</span></div>`).join('')}</div><p class="echelle-ex">${esc(remplir(E.exemple, { gamme: L.nom, format: `${p.l} × ${p.h}` }))}</p>`;
+};
+const staffelBloc = (L) => STAFFEL_STIJL === 'echelle' ? echelle(L) : staffelBlokken();
+const staffelBlokken = () => `<div class="staffel">${remises.paliers.map(p => `<div><b>${esc(remplir(t.produit.economie, { pct: p.pourcentage }))}</b><span>${esc(p.label)}</span></div>`).join('')}</div>`;
 
 const provisoireNote = L => L.provisoire ? `<p class="note-provisoire">${esc(t.produit.provisoire)}</p>` : '';
 
@@ -247,7 +257,7 @@ for (const L of [...GAMMES, ...MATIERES]) {
     titre: remplir(U.toilesDe, { gamme: L.nom }), description: L.accroche,
     corps: `<div class="wrap">${fil([[rubNom, rub], [L.nom]])}
 <div class="ligne-tete"><div>${pastille(L)}<h1>${esc(remplir(U.toilesDe, { gamme: L.nom }))}</h1><p class="lead">${esc(L.accroche)}</p>${provisoireNote(L)}
-<dl class="mini-fiche">${fiche(L).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>${staffelBloc()}</div>
+<dl class="mini-fiche">${fiche(L).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>${staffelBloc(L)}</div>
 <section class="raster-formats"><h2 class="titre-groupe">${esc(t.toiles.tousFormatsTitre)}</h2>${rasterFormats(items)}</section>
 ${GROUPES.map(g => { const gi = items.filter(p => p.taille === g); return gi.length ? `<h2 class="titre-groupe">${esc(t.toiles.groupes[g])}</h2><div class="grille">${gi.map(tuile).join('')}</div>` : ''; }).join('')}
 ${blocSurMesure()}
