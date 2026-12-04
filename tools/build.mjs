@@ -136,7 +136,7 @@ function page(chemin, { titre, description = t.accueil.intro, corps, jsonld = ''
 ${site.indexation?.autoriser ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical" href="${esc(canon)}">
 ${alternates}<meta property="og:title" content="${esc(titre)}"><meta property="og:description" content="${esc(description)}"><meta property="og:image" content="${esc(site.domaine)}/assets/logo/avatar-social-blauw.png"><meta property="og:url" content="${esc(canon)}"><meta property="og:locale" content="${esc(t.locale)}">
 <meta name="theme-color" content="#2C336F">
-<link rel="icon" href="${asset('/favicon.ico')}" sizes="48x48"><link rel="icon" href="${asset('/favicon.svg')}" type="image/svg+xml"><link rel="apple-touch-icon" href="${asset('/apple-touch-icon.png')}"><link rel="manifest" href="${asset('/site.webmanifest')}">
+<link rel="icon" href="${asset('/favicon.ico?v=2')}" sizes="48x48"><link rel="icon" href="${asset('/favicon.svg?v=2')}" type="image/svg+xml"><link rel="apple-touch-icon" href="${asset('/apple-touch-icon.png?v=2')}"><link rel="manifest" href="${asset('/site.webmanifest')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,800&family=IBM+Plex+Mono:wght@500&family=Instrument+Serif:ital@1&family=Inter:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="${asset('/assets/style.css')}">
