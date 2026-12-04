@@ -38,7 +38,17 @@ const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 const remplir = (s, v) => String(s).replace(/\{(\w+)\}/g, (m, k) => (v[k] ?? m));
 const dec = n => n.toFixed(2).replace('.', t.decimal ?? ',');
 const dh = n => (Number.isInteger(n) ? String(n) : n.toFixed(2).replace('.', ',')).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f') + '\u00a0DH';
-const vars = { ...site, ...site.societe, jours: livraison.retourJours, annee };
+// Bedrijfsgegevens die nog niet bekend zijn ([…] of leeg) worden in de juridische teksten weggelaten
+// of vervangen door een nette standaardtekst uit content (legal.ontbreekt), zodat de site live kan.
+const rempli = v => !!v && !/\[/.test(String(v));
+const soc = site.societe || {};
+const LO = t.legal?.ontbreekt || {};
+const vars = {
+  ...site, ...soc, jours: livraison.retourJours, annee,
+  identite: [rempli(soc.formeJuridique) && rempli(soc.capital) ? remplir(LO.formeCapital, soc) : rempli(soc.formeJuridique) ? soc.formeJuridique : '', soc.statut].filter(Boolean).map(x => ', ' + x).join(''),
+  directeurPublication: rempli(soc.directeurPublication) ? soc.directeurPublication : remplir(LO.directeur, soc),
+  cndp: rempli(soc.cndp) ? soc.cndp : LO.cndp,
+};
 const waUrl = txt => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(txt)}`;
 const palierTuile = remises.paliers.find(p => p.min === remises.palierTuile) || remises.paliers.at(-1);
 
@@ -478,7 +488,7 @@ const texteLegal = txt => {
 for (const [chemin, cle, titre] of [['/cgv/', 'cgv', t.pied.cgv], ['/mentions-legales/', 'mentions', t.pied.mentions], ['/confidentialite/', 'confidentialite', t.pied.confidentialite]]) {
   ajouter(chemin, {
     titre, description: titre,
-    corps: `<div class="wrap etroit legal">${fil([[titre]])}<h1>${esc(titre)}</h1><p class="note-provisoire">${esc(t.legal.avertissement)}</p>${t.legal[cle].map(([h, p]) => `<h2>${esc(h)}</h2>${texteLegal(remplir(p, vars))}`).join('')}</div>`,
+    corps: `<div class="wrap etroit legal">${fil([[titre]])}<h1>${esc(titre)}</h1>${t.legal.avertissement ? `<p class="note-provisoire">${esc(t.legal.avertissement)}</p>` : ''}${t.legal[cle].map(([h, p]) => `<h2>${esc(h)}</h2>${texteLegal(remplir(p, vars))}`).join('')}</div>`,
   });
 }
 

@@ -403,11 +403,11 @@
     "commande": "New order {numero}"
   },
   "legal": {
-    "avertissement": "Draft text, to be reviewed by a lawyer before going live. The French version prevails.",
+    "avertissement": "",
     "cgv": [
       [
         "1. The seller",
-        "The website entrepotdesarts.ma is operated by **{raisonSociale}**, {formeJuridique} with a share capital of {capital} DH, {statut}.\nRegistered office: {adresse}.\nRC: {rc} · ICE: {ice} · IF: {if} · Patente: {patente}.\nContact: {email} · {telephone} (phone and WhatsApp), Monday to Friday 9 am to 6 pm, Saturday 9 am to 1 pm."
+        "The website entrepotdesarts.ma is operated by **{raisonSociale}**{identite}.\nRegistered office: {adresse}.\nRC: {rc} · ICE: {ice} · IF: {if} · Patente: {patente}.\nContact: {email} · {telephone} (phone and WhatsApp), Monday to Friday 9 am to 6 pm, Saturday 9 am to 1 pm."
       ],
       [
         "2. Scope",
@@ -457,7 +457,7 @@
     "mentions": [
       [
         "Publisher",
-        "**{raisonSociale}**, {formeJuridique} with a share capital of {capital} DH, {statut}.\nRegistered office: {adresse}.\nRC: {rc} · ICE: {ice} · IF: {if}.\nE-mail: {email} · Phone: {telephone}."
+        "**{raisonSociale}**{identite}.\nRegistered office: {adresse}.\nRC: {rc} · ICE: {ice} · IF: {if}.\nE-mail: {email} · Phone: {telephone}."
       ],
       [
         "Publication director",
@@ -497,7 +497,12 @@
         "Your rights",
         "In accordance with law 09-08, you have the right to access, correct and object. Write to {email}."
       ]
-    ]
+    ],
+    "ontbreekt": {
+      "formeCapital": "{formeJuridique} with a share capital of {capital} DH",
+      "directeur": "The company’s manager",
+      "cndp": "pending"
+    }
   },
   "page404": {
     "titre": "Page not found",

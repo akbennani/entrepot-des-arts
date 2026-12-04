@@ -429,3 +429,9 @@ details[open]>summary::after{content:"−"}
 .preuves-court li{display:flex;gap:12px;align-items:baseline;border-bottom:1px solid var(--ligne);padding-bottom:10px}
 .apropos-carav img.photo{width:100%;max-width:360px;height:auto}
 @media(max-width:760px){.apropos-img{max-width:200px}.apropos-carav img.photo{max-width:240px}.preuve{grid-template-columns:1fr}}
+
+/* live-klaar: op de telefoon blijft "Ajouter au panier" onderaan in beeld zolang je bij de keuze bent */
+@media(max-width:760px){
+.page-produit .ajout{position:sticky;bottom:0;z-index:5;background:#fff;margin-left:calc(-1*max(4vw,16px));margin-right:calc(-1*max(4vw,16px));padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--ligne);box-shadow:0 -6px 16px rgba(20,24,60,.06)}
+.page-produit .ajout label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+}
