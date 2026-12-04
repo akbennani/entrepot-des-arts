@@ -44,7 +44,7 @@
   },
   "toiles": {
     "titre": "Toiles sur châssis",
-    "intro": "Trois gammes, les mêmes {nFormats} formats, le même châssis en pin nordique : {mmPetit} mm de profondeur, {mmGrand} mm dès {traverseCm} cm. Choisissez la gamme, puis le format. Pour la matière : lin pur et jute.",
+    "intro": "Trois gammes, les mêmes {nFormats} formats, le même châssis en pin nordique : {mmPetit} mm de profondeur, {mmGrand} mm dès {traverseCm} cm de côté. Choisissez la gamme, puis le format. Pour la matière : lin pur et jute.",
     "filtres": {
       "gamme": "Gamme",
       "forme": "Forme",
@@ -310,7 +310,7 @@
       ],
       [
         "Le châssis : pin nordique",
-        "Le bois des châssis est un pin nordique, séché et droit, qui travaille peu. Profondeur {mmPetit} mm. Dès {traverseCm} cm de côté, un châssis de {mmGrand} mm avec traverse garde la toile bien tendue ; dès {traverseCroixCm} cm, des traverses en croix."
+        "Le bois des châssis est un pin nordique, séché et droit, qui travaille peu. Profondeur {mmPetit} mm, {mmGrand} mm dès {traverseCm} cm de côté. À partir de cette taille, une traverse garde la toile bien tendue ; dès {traverseCroixCm} cm, deux traverses en croix."
       ],
       [
         "Le montage : à la main, au Maroc",
@@ -335,7 +335,7 @@
     "altCarton": "Carton kraft fermé avec l’étiquette Entrepôt des Arts",
     "preuvesCourt": [
       "Toile italienne, tissée et apprêtée en Italie",
-      "Châssis pin nordique {mmPetit} à {mmGrand} mm",
+      "Châssis en pin nordique, {mmPetit} ou {mmGrand} mm",
       "Tendue à la main au Maroc"
     ],
     "boutonAccueil": "Comment nous fabriquons nos toiles",
@@ -591,7 +591,7 @@
       "apprêt": "Apprêt",
       "grain": "Grain",
       "chassis": "Châssis",
-      "chassisValeur": "Pin nordique {mmPetit} mm ({mmGrand} mm dès {traverseCm} cm)",
+      "chassisValeur": "Pin nordique {mmPetit} mm ({mmGrand} mm dès {traverseCm} cm de côté)",
       "formats": "Formats",
       "prix4050": "Prix 40 × 50",
       "packClasse": "Prix classe (dès 30)",
@@ -650,6 +650,6 @@
     "werkbank": "Dos d’une toile : châssis en pin et agrafes",
     "rollen": "Toile en rouleau",
     "achterkantGroot": "Dos d’une grande toile : châssis en pin avec traverses en croix",
-    "hoekCloseup": "Coin du dos d’une toile : assemblage d’onglet avec équerre métallique, toile pliée et agrafée"
+    "hoekCloseup": "Coin du dos d’une toile : assemblage à onglet avec équerre métallique, toile pliée et agrafée"
   }
 }

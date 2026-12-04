@@ -46,7 +46,7 @@
   },
   "toiles": {
     "titre": "Stretched canvases",
-    "intro": "Three ranges, the same {nFormats} sizes, the same Nordic pine stretcher: {mmPetit} mm deep, {mmGrand} mm from {traverseCm} cm. Choose the range, then the size. For texture: pure linen and jute.",
+    "intro": "Three ranges, the same {nFormats} sizes, the same Nordic pine stretcher: {mmPetit} mm deep, {mmGrand} mm from {traverseCm} cm on a side. Choose the range, then the size. For texture: pure linen and jute.",
     "filtres": {
       "gamme": "Range",
       "forme": "Shape",
@@ -111,7 +111,7 @@
     "traverseNon": "No (from {traverseCm} cm)",
     "galerie": {
       "trame": "The canvas texture",
-      "cote": "The edge: {mmPetit} mm ({mmGrand} mm from {traverseCm} cm)",
+      "cote": "The edge: {mmPetit} mm ({mmGrand} mm from {traverseCm} cm on a side)",
       "dos": "The back: staples and crossbar",
       "cotes": "Dimensions",
       "contenu": "What is in the box"
@@ -337,7 +337,7 @@
     "altCarton": "Closed kraft box with the Entrepôt des Arts label",
     "preuvesCourt": [
       "Italian canvas, woven and primed in Italy",
-      "Nordic pine stretcher, {mmPetit} to {mmGrand} mm",
+      "Nordic pine stretcher, {mmPetit} or {mmGrand} mm",
       "Stretched by hand in Morocco"
     ],
     "boutonAccueil": "How we make our canvases",
@@ -593,7 +593,7 @@
       "apprêt": "Priming",
       "grain": "Texture",
       "chassis": "Stretcher",
-      "chassisValeur": "Nordic pine {mmPetit} mm ({mmGrand} mm from {traverseCm} cm)",
+      "chassisValeur": "Nordic pine {mmPetit} mm ({mmGrand} mm from {traverseCm} cm on a side)",
       "formats": "Sizes",
       "prix4050": "Price 40 × 50",
       "packClasse": "Class price (from 30)",

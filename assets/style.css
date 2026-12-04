@@ -444,7 +444,7 @@ details[open]>summary::after{content:"−"}
 .apropos-carav.sfeer-cadre .sfeer{max-width:none}
 /* Homepage: één sfeerband, 21:9 desktop, 4:3 mobiel */
 .sfeerband{padding-top:0}
-.sfeerband-img .sfeer{aspect-ratio:21/9;height:auto;object-fit:cover;object-position:70% 60%}
+.sfeerband-img .sfeer{aspect-ratio:21/9;max-height:440px;width:100%;height:auto;object-fit:cover;object-position:70% 60%}
 .sfeerband-img{margin-bottom:clamp(28px,4vw,48px)}
 @media(max-width:760px){.sfeerband-img .sfeer{aspect-ratio:4/3}}
 /* À propos: vier blokken, elk één beeld 4:3, afwisselend links/rechts */
@@ -463,13 +463,11 @@ details[open]>summary::after{content:"−"}
 .preuve-img .sfeer{max-width:200px}
 @media(max-width:760px){.apropos-tete .apropos-img.sfeer-cadre{max-width:none}.preuve-img .sfeer{max-width:none}}
 .sfeer.hoek{object-position:left top}
-/* Foto's opgaan in het ontwerp (K 4 dec): studiofoto's op --fond2 vlak, zonder kader/radius, kleiner met witruimte */
-.preuves .preuve-img:not(:empty){background:var(--fond2);padding:clamp(16px,3vw,40px);display:flex;align-items:center;justify-content:center}
+/* Fotos opgaan in het ontwerp (K 4 dec): achtergrond wit, zonder vlak, kader of radius */
+.preuves .preuve-img:not(:empty){display:flex;align-items:center;justify-content:center}
 .preuves .preuve-img .sfeer{border-radius:0}
 .preuves .preuve-img .sfeer.staand{max-width:300px;object-fit:contain}
 .preuves .preuve-img .sfeer.hoek{aspect-ratio:4/3;object-fit:cover}
-.preuves .preuve-img:has(.sfeer:not(.staand):not(.hoek)){padding:0;background:none}
-.sfeerband .sfeer-cadre{background:var(--fond2)}
 .sfeerband .sfeer-cadre .sfeer{border-radius:0}
 .preuves .preuve{border-bottom:0}
 /* Écoles compact (K 4 dec): staffel, kernpunten, packs; details inklapbaar */
