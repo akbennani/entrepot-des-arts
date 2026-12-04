@@ -437,3 +437,12 @@ details[open]>summary::after{content:"−"}
 .page-produit .ajout .btn{font-size:15px;padding-left:12px;padding-right:12px;white-space:nowrap}
 .page-produit .ajout label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 }
+
+/* Sfeerfoto's (echte foto's i.p.v. tekeningen) */
+.sfeer{display:block;width:100%;height:auto}
+.sfeer-cadre .sfeer{border-radius:2px}
+.apropos-carav.sfeer-cadre .sfeer{max-width:none}
+.strook-sfeer .sfeer{height:clamp(240px,38vw,520px);object-fit:cover;object-position:70% 60%}
+.banniere-sfeer .sfeer{max-width:1200px;margin:0 auto;height:clamp(200px,34vw,440px);object-fit:cover;object-position:50% 50%}
+.preuve-img .sfeer{max-width:200px}
+@media(max-width:760px){.apropos-tete .apropos-img.sfeer-cadre{max-width:none}.preuve-img .sfeer{max-width:none}}

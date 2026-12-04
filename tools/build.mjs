@@ -64,7 +64,7 @@ function relatif(html, chemin) {
     let rel = haut + pad;
     if (rel === '' || rel.endsWith('/')) rel += 'index.html';
     return `${attr}="${rel}${reste}"`;
-  });
+  }).replace(/srcset="([^"]*)"/g, (m, v) => `srcset="${v.replace(/(^|,\s*)\/(?!\/)/g, `$1${haut}`)}"`);
 }
 
 // Fiche technique bewust kort (zoals Van Beek / Gerstaecker): doek, gewicht, grondering.
@@ -179,15 +179,9 @@ const provisoireNote = L => L.provisoire ? `<p class="note-provisoire">${esc(t.p
 const sitemap = [];
 const ajouter = (chemin, opts) => { page(chemin, opts); sitemap.push(chemin); };
 // Achterkant van een doek (châssis met traverse of met nietjes), getekend; gebruikt op home en À propos.
-const dosChassis = (alt, agrafes) => {
-  const pin = '#E3C9A0', pinF = '#C9A877', toile = '#F4F1EA';
-  const nietjes = agrafes ? [...Array(7)].map((_, i) => `<rect x="${44 + i * 22}" y="27" width="10" height="3" fill="#8A8A8A"/><rect x="${44 + i * 22}" y="211" width="10" height="3" fill="#8A8A8A"/>`).join('') + [...Array(8)].map((_, i) => `<rect x="27" y="${44 + i * 22}" width="3" height="10" fill="#8A8A8A"/><rect x="211" y="${44 + i * 22}" width="3" height="10" fill="#8A8A8A"/>`).join('') : '';
-  return `<svg class="visuel" viewBox="0 0 240 260" role="img" aria-label="${esc(alt)}"><rect x="10" y="10" width="220" height="220" fill="${toile}" stroke="#D9D4C8"/>
-<rect x="24" y="24" width="192" height="192" fill="none" stroke="${pin}" stroke-width="16"/><rect x="16" y="16" width="208" height="208" fill="none" stroke="${pinF}" stroke-width="1"/><rect x="32" y="32" width="176" height="176" fill="none" stroke="${pinF}" stroke-width="1"/>
-${agrafes ? '' : `<rect x="112" y="32" width="16" height="176" fill="${pin}" stroke="${pinF}"/>`}
-<path d="M16 16 l16 16 M224 16 l-16 16 M16 224 l16 -16 M224 224 l-16 -16" stroke="${pinF}"/>${nietjes}
-${agrafes ? '' : `<path d="M16 244 h16 M16 239 v10 M32 239 v10" stroke="#2C336F" stroke-width="1.5"/><text x="40" y="249" font-family="IBM Plex Mono, monospace" font-size="13" fill="#2C336F">20 mm</text>`}</svg>`;
-};
+// Sfeerfoto's (echte foto's, geen tekeningen): webp in twee breedtes, alt uit content (t.sfeer).
+const SFEER = { atelier: [1600, 900], werkbank: [1536, 1024], rollen: [1536, 1024] };
+const sfeer = (n, sizes, lazy = true) => { const [w, h] = SFEER[n]; return `<img class="sfeer" src="${asset(`/assets/img/sfeer/${n}-1600.webp`)}" srcset="${asset(`/assets/img/sfeer/${n}-800.webp`)} 800w, ${asset(`/assets/img/sfeer/${n}-1600.webp`)} ${w}w" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(t.sfeer[n])}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'}>`; };
 const FICHIER_DONNEES = LANGUE === 'fr' ? '/assets/donnees.js' : `/assets/donnees-${LANGUE}.js`;
 
 // Accueil
@@ -203,7 +197,8 @@ const FICHIER_DONNEES = LANGUE === 'fr' ? '/assets/donnees.js' : `/assets/donnee
 <div class="hero-img">${visuelGammes(GAMMES)}</div></div></section>
 <div class="origine"><div class="wrap">${esc(t.origine)}</div></div>
 <section class="band bleu"><div class="wrap"><h2>${esc(t.accueil.staffelTitre)}</h2><p class="lead">${esc(t.accueil.staffelTexte)}</p>${staffelBloc()}</div></section>
-<section class="band photo"><div class="wrap duo"><div class="apropos-carav">${dosChassis(t.aPropos.altChassis, false)}</div><div><h2>${esc(t.aPropos.titreAccueil)}</h2><ol class="preuves-court">${t.aPropos.preuvesCourt.map((x, i) => `<li><span class="preuve-n">0${i + 1}</span> ${esc(x)}</li>`).join('')}</ol><a class="btn ghost" href="${lien('/a-propos/')}">${esc(t.aPropos.boutonAccueil)}</a></div></div></section>
+<div class="strook-sfeer">${sfeer('atelier', '100vw')}</div>
+<section class="band photo"><div class="wrap duo"><div class="apropos-carav sfeer-cadre">${sfeer('werkbank', '(max-width:760px) 100vw, 50vw')}</div><div><h2>${esc(t.aPropos.titreAccueil)}</h2><ol class="preuves-court">${t.aPropos.preuvesCourt.map((x, i) => `<li><span class="preuve-n">0${i + 1}</span> ${esc(x)}</li>`).join('')}</ol><a class="btn ghost" href="${lien('/a-propos/')}">${esc(t.aPropos.boutonAccueil)}</a></div></div></section>
 <section class="band"><div class="wrap"><h2>${esc(t.accueil.gammesTitre)}</h2><p class="lead">${esc(t.accueil.gammesTexte)}</p>
 <div class="gammes">${GAMMES.map(L => { const p = toiles.find(x => x.ligne === L.id && x.format === '40x50'); return `<a class="gamme" href="${lien(`/toiles/${L.id}/`)}"><div class="gamme-img">${visuelMatiere(L, 'enkel')}</div>${pastille(L)}<h3>${esc(L.nom)}</h3><p>${esc(L.accroche)}</p><p class="mono">${esc(L.toile)}${L.grammage ? ` ${L.grammage} g/m²` : ''} · 40 × 50 : ${dh(p.prix)}</p>${L.provisoire ? `<p class="mini-prov">${esc(U.prixProvisoires)}</p>` : ''}</a>`; }).join('')}</div>
 <p class="plus"><a href="${lien('/quelle-toile/')}">${esc(t.quelleToile.titre)} →</a></p>
@@ -366,7 +361,7 @@ ${blocSurMesure()}</div>`,
 // Rollen
 ajouter('/rouleaux/', {
   titre: t.rouleaux.titre, description: t.rouleaux.intro,
-  corps: `<div class="wrap">${fil([[t.rouleaux.titre]])}<h1>${esc(t.rouleaux.titre)}</h1><p class="lead">${esc(t.rouleaux.intro)}</p>
+  corps: `<div class="banniere-sfeer">${sfeer('rollen', '(max-width:1200px) 100vw, 1200px')}</div><div class="wrap">${fil([[t.rouleaux.titre]])}<h1>${esc(t.rouleaux.titre)}</h1><p class="lead">${esc(t.rouleaux.intro)}</p>
 <div class="grille">${rouleaux.map(r => { const L = LG[r.ligne]; return `<a class="tuile" href="${lien(r.url)}"><div class="tuile-img">${visuelRol(L)}</div><div class="tuile-txt">${pastille(L)}<h3>${esc(L.nom)}<small> · ${dec(r.largeur)} m</small></h3>${r.surDemande ? `<p class="prix">${esc(t.produit.surDemande)}</p>` : `<p class="prix">${dh(r.prixRouleau)} <small>${esc(remplir(t.rouleaux.parRouleau, { m: r.longueur }))}</small></p>${r.provisoire ? `<p class="mini-prov">${esc(t.produit.prixProvisoire)}</p>` : ''}`}</div></a>`; }).join('')}</div></div>`,
 });
 for (const r of rouleaux) {
@@ -415,7 +410,7 @@ ajouter('/ecoles/', {
     const items = pk.lignes.map(([g, fm, q]) => ({ p: toiles.find(x => x.ligne === g && x.format === fm), q })).filter(x => x.p);
     const n = items.reduce((a, x) => a + x.q, 0); const pal = palierPour(remises, n);
     const tot = items.reduce((a, x) => a + x.q * (pal ? prixRemise(remises, x.p.prix, pal.pourcentage) : x.p.prix), 0);
-    return `<div class="pack"><div class="pack-img">${visuelToile(LG[items[0].p.ligne], { l: items[0].p.l, h: items[0].p.h, id: items[0].p.format }, '30', 30)}</div><h3>${esc(pk.nom)}</h3><p class="mono">${esc(pk.texte)}</p><p class="prix">${dh(Math.round(tot * 100) / 100)}${pal ? ` <em>−${pal.pourcentage}&nbsp;%</em>` : ''}</p><p class="par-toile">${esc(remplir(t.ecoles.parToile, { prix: dh(Math.round(tot / n)) }))}</p><button type="button" class="btn" data-pack-ecole='${esc(JSON.stringify(items.map(x => [x.p.sku, x.q])))}'>${esc(t.ecoles.ajouterPack)}</button></div>`;
+    return `<div class="pack"><h3>${esc(pk.nom)}</h3><p class="mono">${esc(pk.texte)}</p><p class="prix">${dh(Math.round(tot * 100) / 100)}${pal ? ` <em>−${pal.pourcentage}&nbsp;%</em>` : ''}</p><p class="par-toile">${esc(remplir(t.ecoles.parToile, { prix: dh(Math.round(tot / n)) }))}</p><button type="button" class="btn" data-pack-ecole='${esc(JSON.stringify(items.map(x => [x.p.sku, x.q])))}'>${esc(t.ecoles.ajouterPack)}</button></div>`;
   }).join('')}</div>
 <aside class="bloc-sur-mesure ecoles-sm"><div><h2>${esc(t.ecoles.surMesure.titre)}</h2><p>${esc(t.ecoles.surMesure.texte)}</p></div>
 <div class="actions"><a class="btn wa-btn" target="_blank" rel="noopener" href="${waUrl(t.ecoles.surMesure.message)}">${esc(t.ecoles.surMesure.bouton)}</a><a class="btn ghost" href="${lien('/sur-mesure/')}">${esc(t.ecoles.surMesure.lien)}</a></div></aside>
@@ -450,15 +445,15 @@ ${livraison.poids?.note ? `<p class="note">${esc(livraison.poids.note)}</p>` : '
 <h2>${esc(t.livraisonPage.retourTitre)}</h2><p>${esc(remplir(t.livraisonPage.retourTexte, vars))}</p></div>`,
 });
 
-// Tekeningen voor À propos: achterkant van een doek (hout, traverse, 20 mm) en de nietjes van het spannen.
+// À propos: alleen echte foto's (geen tekeningen van de achterkant meer, K 4 dec).
 ajouter('/a-propos/', {
   titre: t.aPropos.titre, description: t.aPropos.lead,
   corps: `<div class="wrap">${fil([[t.aPropos.titre]])}
-<div class="apropos-tete"><div><h1>${esc(t.aPropos.h1)}</h1><p class="lead">${esc(t.aPropos.lead)}</p></div><div class="apropos-img">${visuelGammes(GAMMES)}</div></div>
+<div class="apropos-tete"><div><h1>${esc(t.aPropos.h1)}</h1><p class="lead">${esc(t.aPropos.lead)}</p></div><div class="apropos-img sfeer-cadre">${sfeer('atelier', '(max-width:760px) 100vw, 50vw', false)}</div></div>
 <div class="preuves">${[...t.aPropos.sections, t.aPropos.livraison].map(([h, p], i) => `<section class="preuve"><div class="preuve-img">${[
     carav('grand'),
-    dosChassis(t.aPropos.altChassis, false),
-    dosChassis(t.aPropos.altAgrafes, true),
+    sfeer('werkbank', '(max-width:760px) 100vw, 200px'),
+    '',
     photo('doos-essentiel', t.aPropos.altCarton, () => ''),
   ][i] ?? ''}</div><div><span class="preuve-n">0${i + 1}</span><h2>${esc(h)}</h2><p>${esc(p)}</p></div></section>`).join('')}</div>
 <p class="origine-ligne">${esc(t.origine)}</p>
