@@ -273,7 +273,13 @@
       "lien": "Toiles sur mesure →",
       "bouton": "Demander le prix sur WhatsApp",
       "message": "Bonjour Entrepôt des Arts, je commande pour un établissement et je voudrais un prix pour : "
-    }
+    },
+    "infosTitre": "Facture, livraison et questions",
+    "atouts": [
+      "Facture avec ICE",
+      "Livraison à l’école",
+      "Réponse dans la journée"
+    ]
   },
   "quelleToile": {
     "titre": "Quelle toile choisir ?",

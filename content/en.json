@@ -275,7 +275,13 @@
       "lien": "Custom-size canvases →",
       "bouton": "Ask for the price on WhatsApp",
       "message": "Hello Entrepôt des Arts, I am ordering for an institution and would like a price for: "
-    }
+    },
+    "infosTitre": "Invoice, delivery and questions",
+    "atouts": [
+      "Invoice with ICE",
+      "Delivery to the school",
+      "Reply the same day"
+    ]
   },
   "quelleToile": {
     "titre": "Which canvas to choose?",

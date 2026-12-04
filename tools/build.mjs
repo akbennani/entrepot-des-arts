@@ -406,7 +406,8 @@ ${aussi}${specsRol}
 ajouter('/ecoles/', {
   titre: t.ecoles.titre, description: t.ecoles.intro,
   corps: `<div class="wrap">${fil([[t.ecoles.titre]])}<h1>${esc(t.ecoles.titre)}</h1><p class="lead">${esc(t.ecoles.intro)}</p>
-<div class="duo"><ul class="coches grand">${t.ecoles.points.map(x => `<li>${x}</li>`).join('')}</ul><div>${staffelBloc()}<p class="note">${esc(t.ecoles.remiseNote)}</p></div></div>
+<div class="ecoles-staffel">${staffelBloc()}<p class="note">${esc(t.ecoles.remiseNote)}</p></div>
+<ul class="atouts">${t.ecoles.atouts.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
 <h2>${esc(t.ecoles.packsTitre)}</h2><div class="packs">${t.ecoles.packs.map(pk => {
     const items = pk.lignes.map(([g, fm, q]) => ({ p: toiles.find(x => x.ligne === g && x.format === fm), q })).filter(x => x.p);
     const n = items.reduce((a, x) => a + x.q, 0); const pal = palierPour(remises, n);
@@ -415,7 +416,7 @@ ajouter('/ecoles/', {
   }).join('')}</div>
 <aside class="bloc-sur-mesure ecoles-sm"><div><h2>${esc(t.ecoles.surMesure.titre)}</h2><p>${esc(t.ecoles.surMesure.texte)}</p></div>
 <div class="actions"><a class="btn wa-btn" target="_blank" rel="noopener" href="${waUrl(t.ecoles.surMesure.message)}">${esc(t.ecoles.surMesure.bouton)}</a><a class="btn ghost" href="${lien('/sur-mesure/')}">${esc(t.ecoles.surMesure.lien)}</a></div></aside>
-<p class="plus"><a class="btn wa-btn" target="_blank" rel="noopener" href="${waUrl(t.ecoles.whatsapp)}">${esc(t.produit.whatsapp)}</a></p></div>`,
+<details class="ecoles-infos"><summary>${esc(t.ecoles.infosTitre)}</summary><ul class="coches">${t.ecoles.points.map(x => `<li>${x}</li>`).join('')}</ul></details></div>`,
 });
 
 // Quelle toile
