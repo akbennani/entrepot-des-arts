@@ -306,7 +306,7 @@ for (const p of toiles) {
     const nomChoix = remplir(t.produit.choix[k], { n });
     return `<button type="button" class="choix" data-pack="${k}" data-n="${n}" aria-pressed="${i === 0}"><b>${esc(nomChoix)}</b><span>${dh(u)} ${esc(t.produit.parPiece)}</span>${pal ? `<em>${esc(remplir(t.produit.economie, { pct: pal.pourcentage }))}</em>` : ''}</button>`;
   }).join('');
-  const visuels = packs.map(([k, n], i) => `<div class="visuel-pack" data-visuel="${k}"${i ? ' hidden' : ''}>${k === '1' || k === '3' ? visuelMatiere(L, k === '3' ? 'drie' : 'enkel', false, f) : k === 'carton' ? photo(`doos-${L.id}`, `${remplir(t.produit.choix.carton, { n })} · ${L.nom}`, () => visuelToile(L, f, k, n), false) : visuelToile(L, f, k, n)}</div>`).join('');
+  const visuels = packs.map(([k, n], i) => `<div class="visuel-pack" data-visuel="${k}"${i ? ' hidden' : ''}>${visuelMatiere(L, k === '1' ? 'enkel' : 'drie', false, f)}</div>`).join('');
   const autres = [...GAMMES, ...MATIERES].filter(x => x.id !== L.id).map(x => toiles.find(q => q.ligne === x.id && q.format === p.format)).filter(Boolean);
   const ref = `${p.sku}`;
   const specs = [
@@ -456,7 +456,7 @@ ajouter('/a-propos/', {
     carav('grand'),
     sfeer('werkbank', '(max-width:760px) 100vw, 200px'),
     '',
-    photo('doos-essentiel', t.aPropos.altCarton, () => ''),
+    '',
   ][i] ?? ''}</div><div><span class="preuve-n">0${i + 1}</span><h2>${esc(h)}</h2><p>${esc(p)}</p></div></section>`).join('')}</div>
 <p class="origine-ligne">${esc(t.origine)}</p>
 <p class="rassurance">${esc(remplir(t.aPropos.rassurance, vars))}</p>
