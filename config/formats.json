@@ -1,6 +1,8 @@
 {
   "_uitleg": "Maten van de doeken op spieraam. prix = prijs per stuk in MAD incl. TVA voor de lijn Essentiel (websitebrief, 3 dec; de andere lijnen rekenen hiermee, zie lignes.json). carton = aantal stuks in een doos (10 tot 50×50, 5 tot 80×90). VOORSTEL voor K: vanaf 100 cm geen doos (carton: null), die maten alleen per stuk of lot; de staffel telt wel gewoon mee.",
-  "profondeurMm": 20,
+  "_diepte": "PLACEHOLDER van K (4 dec), K bevestigt de echte waarden nog. profondeurMm = latdikte voor formaten met beide zijden onder traverseDesCm; profondeurGrandMm = vanaf traverseDesCm aan één zijde (daar zit ook de traverse).",
+  "profondeurMm": 18,
+  "profondeurGrandMm": 24,
   "traverseDesCm": 100,
   "formats": [
     {

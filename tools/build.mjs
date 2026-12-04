@@ -178,10 +178,11 @@ const provisoireNote = L => L.provisoire ? `<p class="note-provisoire">${esc(t.p
 // ---------- pagina's ----------
 const sitemap = [];
 const ajouter = (chemin, opts) => { page(chemin, opts); sitemap.push(chemin); };
-// Achterkant van een doek (châssis met traverse of met nietjes), getekend; gebruikt op home en À propos.
 // Sfeerfoto's (echte foto's, geen tekeningen): webp in twee breedtes, alt uit content (t.sfeer).
 const SFEER = { atelier: [1600, 900], werkbank: [1536, 1024] };
 const sfeer = (n, sizes, lazy = true) => { const [w, h] = SFEER[n]; return `<img class="sfeer" src="${asset(`/assets/img/sfeer/${n}-1600.webp`)}" srcset="${asset(`/assets/img/sfeer/${n}-800.webp`)} 800w, ${asset(`/assets/img/sfeer/${n}-1600.webp`)} ${w}w" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(t.sfeer[n])}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'}>`; };
+// Latdikte per formaat: groot (≥ traverseDesCm aan één zijde) krijgt de dikkere lat en de traverse.
+const mmPour = p => Math.max(p.l, p.h) >= formatsCfg.traverseDesCm ? (formatsCfg.profondeurGrandMm ?? formatsCfg.profondeurMm) : formatsCfg.profondeurMm;
 const FICHIER_DONNEES = LANGUE === 'fr' ? '/assets/donnees.js' : `/assets/donnees-${LANGUE}.js`;
 
 // Accueil
@@ -309,17 +310,17 @@ for (const p of toiles) {
   const ref = `${p.sku}`;
   const specs = [
     [t.produit.champs.format, `${p.l} × ${p.h} cm`], ...fiche(L),
-    [t.produit.champs.chassis, `${t.produit.chassisTexte}, ${formatsCfg.profondeurMm} mm${grand ? ` · ${t.produit.traverseCourt}` : ''}`],
+    [t.produit.champs.chassis, `${t.produit.chassisTexte}, ${mmPour(p)} mm${grand ? ` · ${t.produit.traverseCourt}` : ''}`],
     [t.produit.champs.reference, ref],
   ];
   const jsonld = JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Product', name: remplir(U.toileNom, { nom: p.nom }), sku: p.sku, brand: { '@type': 'Brand', name: site.nom },
-    description: remplir(U.jsonldProduit, { accroche: L.accroche, toile: `${L.toile}${L.grammage ? ` ${L.grammage} g/m²` : ''}`, mm: formatsCfg.profondeurMm }),
+    description: remplir(U.jsonldProduit, { accroche: L.accroche, toile: `${L.toile}${L.grammage ? ` ${L.grammage} g/m²` : ''}`, mm: mmPour(p) }),
     offers: { '@type': 'Offer', priceCurrency: 'MAD', price: p.prix, availability: 'https://schema.org/InStock', url: site.domaine + p.url },
   });
   ajouter(p.url, {
     classe: 'page-produit',
-    titre: remplir(U.toileNom, { nom: p.nom }), description: remplir(U.metaProduit, { gamme: L.nom, format: `${p.l} × ${p.h}`, prix: dh(p.prix), min: remises.paliers[0].min, toile: `${L.toile}${L.grammage ? ' ' + L.grammage + ' g/m²' : ''}`, mm: formatsCfg.profondeurMm }),
+    titre: remplir(U.toileNom, { nom: p.nom }), description: remplir(U.metaProduit, { gamme: L.nom, format: `${p.l} × ${p.h}`, prix: dh(p.prix), min: remises.paliers[0].min, toile: `${L.toile}${L.grammage ? ' ' + L.grammage + ' g/m²' : ''}`, mm: mmPour(p) }),
     jsonld,
     corps: `<div class="wrap" data-produit="${p.sku}">${fil([[rubrique(L)[1], rubrique(L)[0]], [L.nom, `${rubrique(L)[0]}${L.id}/`], [`${p.l} × ${p.h}`]])}
 <div class="produit">
@@ -426,7 +427,7 @@ ajouter('/ecoles/', {
     corps: `<div class="wrap">${fil([[t.quelleToile.titre]])}<h1>${esc(t.quelleToile.titre)}</h1><p class="lead">${esc(t.quelleToile.intro)}</p>
 <p class="tableau-hint">${esc(t.quelleToile.glisser)}</p><div class="table-scroll"><table class="compare"><thead><tr><th></th>${ls.map(L => `<th scope="col">${pastille(L)}</th>`).join('')}</tr></thead><tbody>
 ${rij(C.pourQui, L => esc(L.pourQui))}${rij(C.toile, L => esc(L.toile))}${rij(C.composition, L => esc(L.composition))}${rij(C.grammage, L => L.grammage ? `${L.grammage} g/m²` : '—')}${rij(C['apprêt'], L => esc(L['apprêt']))}${rij(C.grain, L => esc(L.grain))}
-${rij(C.chassis, () => esc(remplir(C.chassisValeur, { mm: formatsCfg.profondeurMm })))}${rij(C.formats, L => `${toiles.filter(p => p.ligne === L.id).length}`)}${rij(C.prix4050, L => { const p = toiles.find(x => x.ligne === L.id && x.format === '40x50'); return p ? dh(p.prix) + (L.provisoire ? ` <small>${esc(C.provisoire)}</small>` : '') : '—'; })}
+${rij(C.chassis, () => esc(C.chassisValeur))}${rij(C.formats, L => `${toiles.filter(p => p.ligne === L.id).length}`)}${rij(C.prix4050, L => { const p = toiles.find(x => x.ligne === L.id && x.format === '40x50'); return p ? dh(p.prix) + (L.provisoire ? ` <small>${esc(C.provisoire)}</small>` : '') : '—'; })}
 ${rij(C.packClasse, () => `−${remises.paliers.at(-1).pourcentage}&nbsp;%`)}${rij('', L => `<a class="btn petit" href="${lien(`/toiles/${L.id}/`)}">${esc(remplir(C.voir, { gamme: L.nom }))}</a>`)}
 </tbody></table></div><ul class="coches grand">${t.quelleToile.conseil.map(x => `<li>${x}</li>`).join('')}</ul></div>`,
   });
@@ -535,7 +536,7 @@ if (LANGUE === 'fr') {
     const L = LG[p.ligne];
     const paliers = remises.paliers.map((x, i) => `${sp(prixRemise(remises, p.prix, x.pourcentage))}${i ? '' : ` ${U.parToile ?? 'la toile'}`} dès ${x.min}`).join(', ');
     return [p.sku, `Toile ${L.nom} ${p.l} × ${p.h} cm`,
-      `${L.feedDescription ?? L.accroche} Montée à la main au Maroc sur châssis en pin nordique de ${formatsCfg.profondeurMm}\u00a0mm${Math.max(p.l, p.h) >= formatsCfg.traverseDesCm ? ', avec traverse' : ''}. Prix dégressif sur les toiles ${L.nom}, formats mélangés\u00a0: ${paliers}. ${fin}`,
+      `${L.feedDescription ?? L.accroche} Montée à la main au Maroc sur châssis en pin nordique de ${mmPour(p)}\u00a0mm${Math.max(p.l, p.h) >= formatsCfg.traverseDesCm ? ', avec traverse' : ''}. Prix dégressif sur les toiles ${L.nom}, formats mélangés\u00a0: ${paliers}. ${fin}`,
       'in stock', 'new', `${p.prix.toFixed(2)} MAD`, site.domaine + p.url, img(`${p.ligne}-${p.format}-1`) || `${site.domaine}/assets/img/catalogue/${p.ligne}-${p.format}.png`, img(`${p.ligne}-${p.format}-3`), site.nom, `${p.l} × ${p.h} cm`, L.toile, `Toiles > ${L.nom}`, formatsCfg.feedLabelTaille?.[p.taille] ?? '', L.nom].map(csv).join(',');
   });
   for (const r of rouleaux.filter(r => r.prixRouleau != null && !r.provisoire && (!lignesFeed || lignesFeed.has(r.ligne)))) {

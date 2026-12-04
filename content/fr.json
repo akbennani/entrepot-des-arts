@@ -44,7 +44,7 @@
   },
   "toiles": {
     "titre": "Toiles sur châssis",
-    "intro": "Trois gammes, les mêmes {nFormats} formats, le même châssis en pin nordique de 20 mm de profondeur. Choisissez la gamme, puis le format. Pour la matière : lin pur et jute.",
+    "intro": "Trois gammes, les mêmes {nFormats} formats, le même châssis en pin nordique : {mmPetit} mm de profondeur, {mmGrand} mm dès {traverseCm} cm. Choisissez la gamme, puis le format. Pour la matière : lin pur et jute.",
     "filtres": {
       "gamme": "Gamme",
       "forme": "Forme",
@@ -106,10 +106,10 @@
     "origineFiche": "Toile : Caravaggio, Italie · Châssis : pin nordique · Montage : à la main, dans notre atelier au Maroc",
     "chassisTexte": "Pin nordique, séché et droit",
     "traverseOui": "Oui",
-    "traverseNon": "Non (à partir de 100 cm)",
+    "traverseNon": "Non (à partir de {traverseCm} cm)",
     "galerie": {
       "trame": "Le grain de la toile",
-      "cote": "Le chant : 20 mm",
+      "cote": "Le chant : {mmPetit} mm ({mmGrand} mm dès {traverseCm} cm)",
       "dos": "Le dos : agrafes et traverse",
       "cotes": "Les dimensions",
       "contenu": "Ce que contient le carton"
@@ -303,7 +303,7 @@
       ],
       [
         "Le châssis : pin nordique",
-        "Le bois des châssis est un pin nordique, séché et droit, qui travaille peu. Profondeur 20 mm. Dès 100 cm de côté, une traverse garde la toile bien tendue."
+        "Le bois des châssis est un pin nordique, séché et droit, qui travaille peu. Profondeur {mmPetit} mm. Dès {traverseCm} cm de côté, un châssis de {mmGrand} mm avec traverse garde la toile bien tendue."
       ],
       [
         "Le montage : à la main, au Maroc",
@@ -323,12 +323,12 @@
     "ecolesLien": "Vous commandez pour une école ? Packs classe et facture avec ICE →",
     "conseil": "Conseil sur WhatsApp",
     "message": "Bonjour, j’hésite entre deux toiles : ",
-    "altChassis": "Dos d’une toile : châssis en pin nordique de 20 mm avec traverse",
+    "altChassis": "Dos d’une toile : châssis en pin nordique avec traverse",
     "altAgrafes": "Dos d’une toile tendue à la main, agrafée sur le châssis",
     "altCarton": "Carton kraft fermé avec l’étiquette Entrepôt des Arts",
     "preuvesCourt": [
       "Toile italienne, tissée et apprêtée en Italie",
-      "Châssis pin nordique 20 mm",
+      "Châssis pin nordique {mmPetit} à {mmGrand} mm",
       "Tendue à la main au Maroc"
     ],
     "boutonAccueil": "Comment nous fabriquons nos toiles",
@@ -521,7 +521,7 @@
     "email": "ou par e-mail",
     "message": "Bonjour, je voudrais connaître le prix de {n} toile{s} sur mesure : {l} × {h} cm, toile {gamme}.",
     "points": [
-      "Même châssis en pin nordique, avec traverse à partir de 100 cm.",
+      "Même châssis en pin nordique, avec traverse à partir de {traverseCm} cm.",
       "Pour un format plus grand ou une demande particulière, écrivez-nous : réponse sous 24 h.",
       "Livraison partout au Maroc, paiement à la livraison."
     ],
@@ -584,7 +584,7 @@
       "apprêt": "Apprêt",
       "grain": "Grain",
       "chassis": "Châssis",
-      "chassisValeur": "Pin nordique {mm} mm",
+      "chassisValeur": "Pin nordique {mmPetit} mm ({mmGrand} mm dès {traverseCm} cm)",
       "formats": "Formats",
       "prix4050": "Prix 40 × 50",
       "packClasse": "Prix classe (dès 30)",
