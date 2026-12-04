@@ -396,7 +396,9 @@
     "cgv": "Terms and conditions of sale",
     "mentions": "Legal notice",
     "confidentialite": "Privacy",
-    "copyright": "© {annee} Entrepôt des Arts"
+    "copyright": "© {annee} Entrepôt des Arts",
+    "siege": "Registered office",
+    "enLigne": "Online shop, no pick-up"
   },
   "cookies": {
     "texte": "We use audience measurement cookies to improve the site. You can refuse.",

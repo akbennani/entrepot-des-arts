@@ -394,7 +394,9 @@
     "cgv": "Conditions générales de vente",
     "mentions": "Mentions légales",
     "confidentialite": "Confidentialité",
-    "copyright": "© {annee} Entrepôt des Arts"
+    "copyright": "© {annee} Entrepôt des Arts",
+    "siege": "Siège social",
+    "enLigne": "Boutique en ligne, pas de retrait sur place"
   },
   "cookies": {
     "texte": "Nous utilisons des cookies de mesure d’audience pour améliorer le site. Vous pouvez refuser.",
