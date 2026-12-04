@@ -478,13 +478,14 @@ details[open]>summary::after{content:"−"}
 .ecoles-infos summary{cursor:pointer;padding:14px 0;font-weight:600;min-height:44px}
 .ecoles-infos .coches{margin:0 0 16px}
 .ecoles-sm{margin-top:32px}
-/* Staffel als ladder: prijs per doek die zakt */
-.echelle{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:20px;max-width:760px;border-top:1px solid currentColor}
-.echelle .pal{display:flex;flex-direction:column;gap:4px;padding:14px 14px 12px 0;border-right:1px solid rgba(127,127,127,.35)}
-.echelle .pal+.pal{padding-left:14px}.echelle .pal:last-child{border-right:0}
+/* Staffel als trap: elke trede hoger = meer korting, grote prijs per doek */
+.echelle{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:24px;max-width:780px;align-items:end}
+.echelle .pal{display:flex;flex-direction:column;gap:6px;padding:14px 12px 4px;border-top:3px solid currentColor;min-height:calc(118px + var(--i,0) * 18px);justify-content:flex-end;padding-bottom:6px}
+.echelle{color:var(--bleu)}.band.bleu .echelle{color:#fff}
+.echelle .pal{background:rgba(44,51,111,calc(.03 + var(--i,0) * .03))}.band.bleu .echelle .pal{background:rgba(255,255,255,calc(.04 + var(--i,0) * .04))}.echelle .pal.base{background:none}
 .echelle .q{font:500 12px/1.2 var(--f-mono);letter-spacing:.02em;opacity:.85}
-.echelle b{font:800 clamp(26px,3.2vw,36px)/1 var(--f-titre);font-stretch:75%}
-.echelle .r{font-size:13px;font-weight:600}
-.echelle .pal.base b{opacity:.6;font-weight:600}
-.echelle-ex{font-size:13px;opacity:.8;margin:8px 0 0}
-@media(max-width:600px){.echelle{grid-template-columns:repeat(2,minmax(0,1fr))}.echelle .pal:nth-child(2){border-right:0}.echelle .pal:nth-child(3){padding-left:0;border-top:1px solid rgba(127,127,127,.35)}.echelle .pal:nth-child(4){border-top:1px solid rgba(127,127,127,.35)}}
+.echelle b{font:800 clamp(28px,3.4vw,40px)/1 var(--f-titre);font-stretch:75%}
+.echelle .r{align-self:flex-start;font-size:12px;font-weight:700;padding:3px 8px;border:1px solid currentColor;border-radius:2px;white-space:nowrap}
+.echelle .pal.base{border-top-width:1px;opacity:.7}.echelle .pal.base .r{border:0;padding-left:0;font-weight:500}
+.echelle-ex{font-size:13px;opacity:.8;margin:10px 0 0}
+@media(max-width:600px){.echelle{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.echelle .pal{min-height:0}.echelle .r{white-space:normal}}

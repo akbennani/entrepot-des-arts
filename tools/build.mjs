@@ -3,7 +3,8 @@
 //   node tools/build.mjs                 → schrijft de site in de map van de repo (voor GitHub Pages)
 //   node tools/build.mjs --preview DIR   → losse preview met relatieve links (index.html), in DIR
 //   --lang fr|en                         → alleen die taal (zonder --lang worden alle talen gebouwd)
-import { mkdirSync, writeFileSync, cpSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, cpSync, existsSync, readFileSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -56,6 +57,9 @@ const palierTuile = remises.paliers.find(p => p.min === remises.palierTuile) || 
 // lien() zet de taal ervoor (/en/…); asset() niet: css, js en beelden zijn voor alle talen gelijk.
 const lien = vers => vers.startsWith('/') ? PREFIXE + vers : vers;
 const asset = p => p;
+// Cache-buster voor css/js/data: hash van de bronnen, zodat browsers na een wijziging nooit een oude versie tonen.
+const VERSIE = (() => { const h = createHash('sha1'); for (const f of ['assets/style.css', 'assets/app.js', ...['config', 'content'].flatMap(d => readdirSync(join(RACINE, d)).sort().map(x => `${d}/${x}`))]) h.update(readFileSync(join(RACINE, f))); return h.digest('hex').slice(0, 8); })();
+const vers = p => `${p}?v=${VERSIE}`;
 const U = t.ui;
 const profondeur = chemin => chemin === '/404' ? 0 : chemin.split('/').filter(Boolean).length;
 function relatif(html, chemin) {
@@ -139,7 +143,7 @@ ${alternates}<meta property="og:title" content="${esc(titre)}"><meta property="o
 <link rel="icon" href="${asset('/favicon.ico?v=2')}" sizes="48x48"><link rel="icon" href="${asset('/favicon.svg?v=2')}" type="image/svg+xml"><link rel="apple-touch-icon" href="${asset('/apple-touch-icon.png?v=2')}"><link rel="manifest" href="${asset('/site.webmanifest')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,800&family=IBM+Plex+Mono:wght@500&family=Instrument+Serif:ital@1&family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="${asset('/assets/style.css')}">
+<link rel="stylesheet" href="${asset(vers('/assets/style.css'))}">
 ${jsonld ? `<script type="application/ld+json">${jsonld.replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body class="${classe}" data-racine="${PREVIEW ? '../'.repeat(profondeur(complet)) : '/'}" data-mode="${PREVIEW ? 'preview' : 'prod'}">
@@ -150,8 +154,8 @@ ${entete(chemin)}
 ${corps}
 </main>
 ${pied()}
-<script src="${asset(FICHIER_DONNEES)}"></script>
-<script src="${asset('/assets/app.js')}"></script>
+<script src="${asset(vers(FICHIER_DONNEES))}"></script>
+<script src="${asset(vers('/assets/app.js'))}"></script>
 </body>
 </html>
 `;
@@ -178,7 +182,7 @@ const echelle = (L = LG.essentiel) => {
   if (!p) return staffelBlokken();
   const E = t.echelle;
   const rij = [[E.normal, p.prix, E.prixNormal], ...remises.paliers.map(pl => [remplir(E.des, { n: pl.min }), prixRemise(remises, p.prix, pl.pourcentage), `−${pl.pourcentage}\u00a0% · ${pl.nom}`])];
-  return `<div class="echelle">${rij.map(([q, prix, r], i) => `<div class="pal${i ? '' : ' base'}"><span class="q">${esc(q)}</span><b>${dh(prix)}</b><span class="r">${esc(r)}</span></div>`).join('')}</div><p class="echelle-ex">${esc(remplir(E.exemple, { gamme: L.nom, format: `${p.l} × ${p.h}` }))}</p>`;
+  return `<div class="echelle">${rij.map(([q, prix, r], i) => `<div class="pal${i ? '' : ' base'}" style="--i:${i}"><span class="q">${esc(q)}</span><b>${dh(prix)}</b><span class="r">${esc(r)}</span></div>`).join('')}</div><p class="echelle-ex">${esc(remplir(E.exemple, { gamme: L.nom, format: `${p.l} × ${p.h}` }))}</p>`;
 };
 const staffelBloc = (L) => STAFFEL_STIJL === 'echelle' ? echelle(L) : staffelBlokken();
 const staffelBlokken = () => `<div class="staffel">${remises.paliers.map(p => `<div><b>${esc(remplir(t.produit.economie, { pct: p.pourcentage }))}</b><span>${esc(p.label)}</span></div>`).join('')}</div>`;
