@@ -128,6 +128,7 @@
     "confiance": "Cash on delivery · Returns within {jours} days · Same-day reply on WhatsApp",
     "ecolesLien": "Ordering for a school? See the class packs →",
     "traverseCourt": "centre crossbar",
+    "traverseCroix": "cross bracing",
     "autresFormats": "Other sizes",
     "tousFormats": "all sizes",
     "ouWhatsapp": "or on WhatsApp"
@@ -305,7 +306,7 @@
       ],
       [
         "The stretcher: Nordic pine",
-        "The stretcher bars are Nordic pine, kiln-dried and straight, so they barely move. Depth {mmPetit} mm. From {traverseCm} cm on a side, a {mmGrand} mm stretcher with a crossbar keeps the canvas taut."
+        "The stretcher bars are Nordic pine, kiln-dried and straight, so they barely move. Depth {mmPetit} mm. From {traverseCm} cm on a side, a {mmGrand} mm stretcher with a crossbar keeps the canvas taut; from {traverseCroixCm} cm, cross bracing."
       ],
       [
         "The stretching: by hand, in Morocco",

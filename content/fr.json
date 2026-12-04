@@ -126,6 +126,7 @@
     "confiance": "Paiement à la livraison · Retour sous {jours} jours · Réponse sur WhatsApp dans la journée",
     "ecolesLien": "Vous commandez pour une école ? Voir les packs classe →",
     "traverseCourt": "traverse centrale",
+    "traverseCroix": "traverses en croix",
     "autresFormats": "Autres formats",
     "tousFormats": "tous les formats",
     "ouWhatsapp": "ou sur WhatsApp"
@@ -303,7 +304,7 @@
       ],
       [
         "Le châssis : pin nordique",
-        "Le bois des châssis est un pin nordique, séché et droit, qui travaille peu. Profondeur {mmPetit} mm. Dès {traverseCm} cm de côté, un châssis de {mmGrand} mm avec traverse garde la toile bien tendue."
+        "Le bois des châssis est un pin nordique, séché et droit, qui travaille peu. Profondeur {mmPetit} mm. Dès {traverseCm} cm de côté, un châssis de {mmGrand} mm avec traverse garde la toile bien tendue ; dès {traverseCroixCm} cm, des traverses en croix."
       ],
       [
         "Le montage : à la main, au Maroc",

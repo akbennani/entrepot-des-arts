@@ -183,6 +183,8 @@ const SFEER = { atelier: [1600, 900], werkbank: [1536, 1024] };
 const sfeer = (n, sizes, lazy = true) => { const [w, h] = SFEER[n]; return `<img class="sfeer" src="${asset(`/assets/img/sfeer/${n}-1600.webp`)}" srcset="${asset(`/assets/img/sfeer/${n}-800.webp`)} 800w, ${asset(`/assets/img/sfeer/${n}-1600.webp`)} ${w}w" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(t.sfeer[n])}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'}>`; };
 // Latdikte per formaat: groot (≥ traverseDesCm aan één zijde) krijgt de dikkere lat en de traverse.
 const mmPour = p => Math.max(p.l, p.h) >= formatsCfg.traverseDesCm ? (formatsCfg.profondeurGrandMm ?? formatsCfg.profondeurMm) : formatsCfg.profondeurMm;
+// Traverse per formaat: geen, één middenlat (≥ traverseDesCm) of in kruis (≥ traverseCroixDesCm).
+const traversePour = p => { const m = Math.max(p.l, p.h); return m >= (formatsCfg.traverseCroixDesCm ?? Infinity) ? 'croix' : m >= formatsCfg.traverseDesCm ? 'centre' : ''; };
 const FICHIER_DONNEES = LANGUE === 'fr' ? '/assets/donnees.js' : `/assets/donnees-${LANGUE}.js`;
 
 // Accueil
@@ -306,11 +308,10 @@ for (const p of toiles) {
   }).join('');
   const visuels = packs.map(([k, n], i) => `<div class="visuel-pack" data-visuel="${k}"${i ? ' hidden' : ''}>${k === '1' || k === '3' ? visuelMatiere(L, k === '3' ? 'drie' : 'enkel', false, f) : k === 'carton' ? photo(`doos-${L.id}`, `${remplir(t.produit.choix.carton, { n })} · ${L.nom}`, () => visuelToile(L, f, k, n), false) : visuelToile(L, f, k, n)}</div>`).join('');
   const autres = [...GAMMES, ...MATIERES].filter(x => x.id !== L.id).map(x => toiles.find(q => q.ligne === x.id && q.format === p.format)).filter(Boolean);
-  const grand = Math.max(p.l, p.h) >= formatsCfg.traverseDesCm;
   const ref = `${p.sku}`;
   const specs = [
     [t.produit.champs.format, `${p.l} × ${p.h} cm`], ...fiche(L),
-    [t.produit.champs.chassis, `${t.produit.chassisTexte}, ${mmPour(p)} mm${grand ? ` · ${t.produit.traverseCourt}` : ''}`],
+    [t.produit.champs.chassis, `${t.produit.chassisTexte}, ${mmPour(p)} mm${traversePour(p) ? ` · ${traversePour(p) === 'croix' ? t.produit.traverseCroix : t.produit.traverseCourt}` : ''}`],
     [t.produit.champs.reference, ref],
   ];
   const jsonld = JSON.stringify({
@@ -536,7 +537,7 @@ if (LANGUE === 'fr') {
     const L = LG[p.ligne];
     const paliers = remises.paliers.map((x, i) => `${sp(prixRemise(remises, p.prix, x.pourcentage))}${i ? '' : ` ${U.parToile ?? 'la toile'}`} dès ${x.min}`).join(', ');
     return [p.sku, `Toile ${L.nom} ${p.l} × ${p.h} cm`,
-      `${L.feedDescription ?? L.accroche} Montée à la main au Maroc sur châssis en pin nordique de ${mmPour(p)}\u00a0mm${Math.max(p.l, p.h) >= formatsCfg.traverseDesCm ? ', avec traverse' : ''}. Prix dégressif sur les toiles ${L.nom}, formats mélangés\u00a0: ${paliers}. ${fin}`,
+      `${L.feedDescription ?? L.accroche} Montée à la main au Maroc sur châssis en pin nordique de ${mmPour(p)}\u00a0mm${traversePour(p) === 'croix' ? ', avec traverses en croix' : traversePour(p) ? ', avec traverse' : ''}. Prix dégressif sur les toiles ${L.nom}, formats mélangés\u00a0: ${paliers}. ${fin}`,
       'in stock', 'new', `${p.prix.toFixed(2)} MAD`, site.domaine + p.url, img(`${p.ligne}-${p.format}-1`) || `${site.domaine}/assets/img/catalogue/${p.ligne}-${p.format}.png`, img(`${p.ligne}-${p.format}-3`), site.nom, `${p.l} × ${p.h} cm`, L.toile, `Toiles > ${L.nom}`, formatsCfg.feedLabelTaille?.[p.taille] ?? '', L.nom].map(csv).join(',');
   });
   for (const r of rouleaux.filter(r => r.prixRouleau != null && !r.provisoire && (!lignesFeed || lignesFeed.has(r.ligne)))) {

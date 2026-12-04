@@ -4,6 +4,8 @@
   "profondeurMm": 18,
   "profondeurGrandMm": 24,
   "traverseDesCm": 100,
+  "_traverseCroix": "PLACEHOLDER van K (4 dec): onder traverseDesCm geen traverse, vanaf traverseDesCm één middenlat, vanaf traverseCroixDesCm traverses in kruis. Geen spieën: verstek 45° met metalen hoekverbinders.",
+  "traverseCroixDesCm": 150,
   "formats": [
     {
       "l": 20,
