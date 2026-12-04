@@ -64,7 +64,7 @@ function relatif(html, chemin) {
     let rel = haut + pad;
     if (rel === '' || rel.endsWith('/')) rel += 'index.html';
     return `${attr}="${rel}${reste}"`;
-  });
+  }).replace(/srcset="([^"]*)"/g, (m, v) => `srcset="${v.replace(/(^|,\s*)\/(?!\/)/g, `$1${haut}`)}"`);
 }
 
 // Fiche technique bewust kort (zoals Van Beek / Gerstaecker): doek, gewicht, grondering.
@@ -178,16 +178,13 @@ const provisoireNote = L => L.provisoire ? `<p class="note-provisoire">${esc(t.p
 // ---------- pagina's ----------
 const sitemap = [];
 const ajouter = (chemin, opts) => { page(chemin, opts); sitemap.push(chemin); };
-// Achterkant van een doek (châssis met traverse of met nietjes), getekend; gebruikt op home en À propos.
-const dosChassis = (alt, agrafes) => {
-  const pin = '#E3C9A0', pinF = '#C9A877', toile = '#F4F1EA';
-  const nietjes = agrafes ? [...Array(7)].map((_, i) => `<rect x="${44 + i * 22}" y="27" width="10" height="3" fill="#8A8A8A"/><rect x="${44 + i * 22}" y="211" width="10" height="3" fill="#8A8A8A"/>`).join('') + [...Array(8)].map((_, i) => `<rect x="27" y="${44 + i * 22}" width="3" height="10" fill="#8A8A8A"/><rect x="211" y="${44 + i * 22}" width="3" height="10" fill="#8A8A8A"/>`).join('') : '';
-  return `<svg class="visuel" viewBox="0 0 240 260" role="img" aria-label="${esc(alt)}"><rect x="10" y="10" width="220" height="220" fill="${toile}" stroke="#D9D4C8"/>
-<rect x="24" y="24" width="192" height="192" fill="none" stroke="${pin}" stroke-width="16"/><rect x="16" y="16" width="208" height="208" fill="none" stroke="${pinF}" stroke-width="1"/><rect x="32" y="32" width="176" height="176" fill="none" stroke="${pinF}" stroke-width="1"/>
-${agrafes ? '' : `<rect x="112" y="32" width="16" height="176" fill="${pin}" stroke="${pinF}"/>`}
-<path d="M16 16 l16 16 M224 16 l-16 16 M16 224 l16 -16 M224 224 l-16 -16" stroke="${pinF}"/>${nietjes}
-${agrafes ? '' : `<path d="M16 244 h16 M16 239 v10 M32 239 v10" stroke="#2C336F" stroke-width="1.5"/><text x="40" y="249" font-family="IBM Plex Mono, monospace" font-size="13" fill="#2C336F">20 mm</text>`}</svg>`;
-};
+// Sfeerfoto's (echte foto's, geen tekeningen): webp in twee breedtes, alt uit content (t.sfeer).
+const SFEER = { atelier: [1600, 900], achterkantGroot: [1086, 1448, 'staand'], hoekCloseup: [1600, 1064, 'hoek'] };
+const sfeer = (n, sizes, lazy = true) => { const [w, h, cls] = SFEER[n]; return `<img class="sfeer${cls ? ` ${cls}` : ''}" src="${asset(`/assets/img/sfeer/${n.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}-1600.webp`)}" srcset="${asset(`/assets/img/sfeer/${n.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}-800.webp`)} 800w, ${asset(`/assets/img/sfeer/${n.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}-1600.webp`)} ${w}w" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(t.sfeer[n])}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'}>`; };
+// Latdikte per formaat: groot (≥ traverseDesCm aan één zijde) krijgt de dikkere lat en de traverse.
+const mmPour = p => Math.max(p.l, p.h) >= formatsCfg.traverseDesCm ? (formatsCfg.profondeurGrandMm ?? formatsCfg.profondeurMm) : formatsCfg.profondeurMm;
+// Traverse per formaat: geen, één middenlat (≥ traverseDesCm) of in kruis (≥ traverseCroixDesCm).
+const traversePour = p => { const m = Math.max(p.l, p.h); return m >= (formatsCfg.traverseCroixDesCm ?? Infinity) ? 'croix' : m >= formatsCfg.traverseDesCm ? 'centre' : ''; };
 const FICHIER_DONNEES = LANGUE === 'fr' ? '/assets/donnees.js' : `/assets/donnees-${LANGUE}.js`;
 
 // Accueil
@@ -203,7 +200,7 @@ const FICHIER_DONNEES = LANGUE === 'fr' ? '/assets/donnees.js' : `/assets/donnee
 <div class="hero-img">${visuelGammes(GAMMES)}</div></div></section>
 <div class="origine"><div class="wrap">${esc(t.origine)}</div></div>
 <section class="band bleu"><div class="wrap"><h2>${esc(t.accueil.staffelTitre)}</h2><p class="lead">${esc(t.accueil.staffelTexte)}</p>${staffelBloc()}</div></section>
-<section class="band photo"><div class="wrap duo"><div class="apropos-carav">${dosChassis(t.aPropos.altChassis, false)}</div><div><h2>${esc(t.aPropos.titreAccueil)}</h2><ol class="preuves-court">${t.aPropos.preuvesCourt.map((x, i) => `<li><span class="preuve-n">0${i + 1}</span> ${esc(x)}</li>`).join('')}</ol><a class="btn ghost" href="${lien('/a-propos/')}">${esc(t.aPropos.boutonAccueil)}</a></div></div></section>
+<section class="band photo sfeerband"><div class="sfeerband-img">${sfeer('atelier', '100vw')}</div><div class="wrap duo"><div class="sfeer-cadre">${sfeer('hoekCloseup', '(max-width:760px) 100vw, 50vw')}</div><div><h2>${esc(t.aPropos.titreAccueil)}</h2><ol class="preuves-court">${t.aPropos.preuvesCourt.map((x, i) => `<li><span class="preuve-n">0${i + 1}</span> ${esc(x)}</li>`).join('')}</ol><a class="btn ghost" href="${lien('/a-propos/')}">${esc(t.aPropos.boutonAccueil)}</a></div></div></section>
 <section class="band"><div class="wrap"><h2>${esc(t.accueil.gammesTitre)}</h2><p class="lead">${esc(t.accueil.gammesTexte)}</p>
 <div class="gammes">${GAMMES.map(L => { const p = toiles.find(x => x.ligne === L.id && x.format === '40x50'); return `<a class="gamme" href="${lien(`/toiles/${L.id}/`)}"><div class="gamme-img">${visuelMatiere(L, 'enkel')}</div>${pastille(L)}<h3>${esc(L.nom)}</h3><p>${esc(L.accroche)}</p><p class="mono">${esc(L.toile)}${L.grammage ? ` ${L.grammage} g/m²` : ''} · 40 × 50 : ${dh(p.prix)}</p>${L.provisoire ? `<p class="mini-prov">${esc(U.prixProvisoires)}</p>` : ''}</a>`; }).join('')}</div>
 <p class="plus"><a href="${lien('/quelle-toile/')}">${esc(t.quelleToile.titre)} →</a></p>
@@ -308,23 +305,22 @@ for (const p of toiles) {
     const nomChoix = remplir(t.produit.choix[k], { n });
     return `<button type="button" class="choix" data-pack="${k}" data-n="${n}" aria-pressed="${i === 0}"><b>${esc(nomChoix)}</b><span>${dh(u)} ${esc(t.produit.parPiece)}</span>${pal ? `<em>${esc(remplir(t.produit.economie, { pct: pal.pourcentage }))}</em>` : ''}</button>`;
   }).join('');
-  const visuels = packs.map(([k, n], i) => `<div class="visuel-pack" data-visuel="${k}"${i ? ' hidden' : ''}>${k === '1' || k === '3' ? visuelMatiere(L, k === '3' ? 'drie' : 'enkel', false, f) : k === 'carton' ? photo(`doos-${L.id}`, `${remplir(t.produit.choix.carton, { n })} · ${L.nom}`, () => visuelToile(L, f, k, n), false) : visuelToile(L, f, k, n)}</div>`).join('');
+  const visuels = packs.map(([k, n], i) => `<div class="visuel-pack" data-visuel="${k}"${i ? ' hidden' : ''}>${visuelMatiere(L, k === '1' ? 'enkel' : 'drie', false, f)}</div>`).join('');
   const autres = [...GAMMES, ...MATIERES].filter(x => x.id !== L.id).map(x => toiles.find(q => q.ligne === x.id && q.format === p.format)).filter(Boolean);
-  const grand = Math.max(p.l, p.h) >= formatsCfg.traverseDesCm;
   const ref = `${p.sku}`;
   const specs = [
     [t.produit.champs.format, `${p.l} × ${p.h} cm`], ...fiche(L),
-    [t.produit.champs.chassis, `${t.produit.chassisTexte}, ${formatsCfg.profondeurMm} mm${grand ? ` · ${t.produit.traverseCourt}` : ''}`],
+    [t.produit.champs.chassis, `${t.produit.chassisTexte}, ${mmPour(p)} mm${traversePour(p) ? ` · ${traversePour(p) === 'croix' ? t.produit.traverseCroix : t.produit.traverseCourt}` : ''}`],
     [t.produit.champs.reference, ref],
   ];
   const jsonld = JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Product', name: remplir(U.toileNom, { nom: p.nom }), sku: p.sku, brand: { '@type': 'Brand', name: site.nom },
-    description: remplir(U.jsonldProduit, { accroche: L.accroche, toile: `${L.toile}${L.grammage ? ` ${L.grammage} g/m²` : ''}`, mm: formatsCfg.profondeurMm }),
+    description: remplir(U.jsonldProduit, { accroche: L.accroche, toile: `${L.toile}${L.grammage ? ` ${L.grammage} g/m²` : ''}`, mm: mmPour(p) }),
     offers: { '@type': 'Offer', priceCurrency: 'MAD', price: p.prix, availability: 'https://schema.org/InStock', url: site.domaine + p.url },
   });
   ajouter(p.url, {
     classe: 'page-produit',
-    titre: remplir(U.toileNom, { nom: p.nom }), description: remplir(U.metaProduit, { gamme: L.nom, format: `${p.l} × ${p.h}`, prix: dh(p.prix), min: remises.paliers[0].min, toile: `${L.toile}${L.grammage ? ' ' + L.grammage + ' g/m²' : ''}`, mm: formatsCfg.profondeurMm }),
+    titre: remplir(U.toileNom, { nom: p.nom }), description: remplir(U.metaProduit, { gamme: L.nom, format: `${p.l} × ${p.h}`, prix: dh(p.prix), min: remises.paliers[0].min, toile: `${L.toile}${L.grammage ? ' ' + L.grammage + ' g/m²' : ''}`, mm: mmPour(p) }),
     jsonld,
     corps: `<div class="wrap" data-produit="${p.sku}">${fil([[rubrique(L)[1], rubrique(L)[0]], [L.nom, `${rubrique(L)[0]}${L.id}/`], [`${p.l} × ${p.h}`]])}
 <div class="produit">
@@ -410,16 +406,17 @@ ${aussi}${specsRol}
 ajouter('/ecoles/', {
   titre: t.ecoles.titre, description: t.ecoles.intro,
   corps: `<div class="wrap">${fil([[t.ecoles.titre]])}<h1>${esc(t.ecoles.titre)}</h1><p class="lead">${esc(t.ecoles.intro)}</p>
-<div class="duo"><ul class="coches grand">${t.ecoles.points.map(x => `<li>${x}</li>`).join('')}</ul><div>${staffelBloc()}<p class="note">${esc(t.ecoles.remiseNote)}</p></div></div>
+<div class="ecoles-staffel">${staffelBloc()}<p class="note">${esc(t.ecoles.remiseNote)}</p></div>
+<ul class="atouts">${t.ecoles.atouts.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
 <h2>${esc(t.ecoles.packsTitre)}</h2><div class="packs">${t.ecoles.packs.map(pk => {
     const items = pk.lignes.map(([g, fm, q]) => ({ p: toiles.find(x => x.ligne === g && x.format === fm), q })).filter(x => x.p);
     const n = items.reduce((a, x) => a + x.q, 0); const pal = palierPour(remises, n);
     const tot = items.reduce((a, x) => a + x.q * (pal ? prixRemise(remises, x.p.prix, pal.pourcentage) : x.p.prix), 0);
-    return `<div class="pack"><div class="pack-img">${visuelToile(LG[items[0].p.ligne], { l: items[0].p.l, h: items[0].p.h, id: items[0].p.format }, '30', 30)}</div><h3>${esc(pk.nom)}</h3><p class="mono">${esc(pk.texte)}</p><p class="prix">${dh(Math.round(tot * 100) / 100)}${pal ? ` <em>−${pal.pourcentage}&nbsp;%</em>` : ''}</p><p class="par-toile">${esc(remplir(t.ecoles.parToile, { prix: dh(Math.round(tot / n)) }))}</p><button type="button" class="btn" data-pack-ecole='${esc(JSON.stringify(items.map(x => [x.p.sku, x.q])))}'>${esc(t.ecoles.ajouterPack)}</button></div>`;
+    return `<div class="pack"><h3>${esc(pk.nom)}</h3><p class="mono">${esc(pk.texte)}</p><p class="prix">${dh(Math.round(tot * 100) / 100)}${pal ? ` <em>−${pal.pourcentage}&nbsp;%</em>` : ''}</p><p class="par-toile">${esc(remplir(t.ecoles.parToile, { prix: dh(Math.round(tot / n)) }))}</p><button type="button" class="btn" data-pack-ecole='${esc(JSON.stringify(items.map(x => [x.p.sku, x.q])))}'>${esc(t.ecoles.ajouterPack)}</button></div>`;
   }).join('')}</div>
 <aside class="bloc-sur-mesure ecoles-sm"><div><h2>${esc(t.ecoles.surMesure.titre)}</h2><p>${esc(t.ecoles.surMesure.texte)}</p></div>
 <div class="actions"><a class="btn wa-btn" target="_blank" rel="noopener" href="${waUrl(t.ecoles.surMesure.message)}">${esc(t.ecoles.surMesure.bouton)}</a><a class="btn ghost" href="${lien('/sur-mesure/')}">${esc(t.ecoles.surMesure.lien)}</a></div></aside>
-<p class="plus"><a class="btn wa-btn" target="_blank" rel="noopener" href="${waUrl(t.ecoles.whatsapp)}">${esc(t.produit.whatsapp)}</a></p></div>`,
+<details class="ecoles-infos"><summary>${esc(t.ecoles.infosTitre)}</summary><ul class="coches">${t.ecoles.points.map(x => `<li>${x}</li>`).join('')}</ul></details></div>`,
 });
 
 // Quelle toile
@@ -431,7 +428,7 @@ ajouter('/ecoles/', {
     corps: `<div class="wrap">${fil([[t.quelleToile.titre]])}<h1>${esc(t.quelleToile.titre)}</h1><p class="lead">${esc(t.quelleToile.intro)}</p>
 <p class="tableau-hint">${esc(t.quelleToile.glisser)}</p><div class="table-scroll"><table class="compare"><thead><tr><th></th>${ls.map(L => `<th scope="col">${pastille(L)}</th>`).join('')}</tr></thead><tbody>
 ${rij(C.pourQui, L => esc(L.pourQui))}${rij(C.toile, L => esc(L.toile))}${rij(C.composition, L => esc(L.composition))}${rij(C.grammage, L => L.grammage ? `${L.grammage} g/m²` : '—')}${rij(C['apprêt'], L => esc(L['apprêt']))}${rij(C.grain, L => esc(L.grain))}
-${rij(C.chassis, () => esc(remplir(C.chassisValeur, { mm: formatsCfg.profondeurMm })))}${rij(C.formats, L => `${toiles.filter(p => p.ligne === L.id).length}`)}${rij(C.prix4050, L => { const p = toiles.find(x => x.ligne === L.id && x.format === '40x50'); return p ? dh(p.prix) + (L.provisoire ? ` <small>${esc(C.provisoire)}</small>` : '') : '—'; })}
+${rij(C.chassis, () => esc(C.chassisValeur))}${rij(C.formats, L => `${toiles.filter(p => p.ligne === L.id).length}`)}${rij(C.prix4050, L => { const p = toiles.find(x => x.ligne === L.id && x.format === '40x50'); return p ? dh(p.prix) + (L.provisoire ? ` <small>${esc(C.provisoire)}</small>` : '') : '—'; })}
 ${rij(C.packClasse, () => `−${remises.paliers.at(-1).pourcentage}&nbsp;%`)}${rij('', L => `<a class="btn petit" href="${lien(`/toiles/${L.id}/`)}">${esc(remplir(C.voir, { gamme: L.nom }))}</a>`)}
 </tbody></table></div><ul class="coches grand">${t.quelleToile.conseil.map(x => `<li>${x}</li>`).join('')}</ul></div>`,
   });
@@ -450,17 +447,17 @@ ${livraison.poids?.note ? `<p class="note">${esc(livraison.poids.note)}</p>` : '
 <h2>${esc(t.livraisonPage.retourTitre)}</h2><p>${esc(remplir(t.livraisonPage.retourTexte, vars))}</p></div>`,
 });
 
-// Tekeningen voor À propos: achterkant van een doek (hout, traverse, 20 mm) en de nietjes van het spannen.
+// À propos (beeldplan v2, K 4 dec): vier blokken met elk één echte foto in 4:3, afwisselend links/rechts. Blok zonder foto = alleen tekst over de volle breedte; nooit een render of tekening. 02 = achterkant-groot (goedgekeurd 4 dec, staand 3:4, niet bijsnijden).
 ajouter('/a-propos/', {
   titre: t.aPropos.titre, description: t.aPropos.lead,
   corps: `<div class="wrap">${fil([[t.aPropos.titre]])}
-<div class="apropos-tete"><div><h1>${esc(t.aPropos.h1)}</h1><p class="lead">${esc(t.aPropos.lead)}</p></div><div class="apropos-img">${visuelGammes(GAMMES)}</div></div>
+<div class="apropos-tete seul"><div><h1>${esc(t.aPropos.h1)}</h1><p class="lead">${esc(t.aPropos.lead)}</p></div></div>
 <div class="preuves">${[...t.aPropos.sections, t.aPropos.livraison].map(([h, p], i) => `<section class="preuve"><div class="preuve-img">${[
-    carav('grand'),
-    dosChassis(t.aPropos.altChassis, false),
-    dosChassis(t.aPropos.altAgrafes, true),
-    photo('doos-essentiel', t.aPropos.altCarton, () => ''),
-  ][i] ?? ''}</div><div><span class="preuve-n">0${i + 1}</span><h2>${esc(h)}</h2><p>${esc(p)}</p></div></section>`).join('')}</div>
+    sfeer('atelier', '(max-width:760px) 100vw, 40vw'),
+    sfeer('achterkantGroot', '(max-width:760px) 100vw, 40vw'),
+    sfeer('hoekCloseup', '(max-width:760px) 100vw, 40vw'),
+    '',
+  ][i] ?? ''}</div><div><span class="preuve-n">0${i + 1}</span><h2>${esc(h)}</h2>${i === 0 ? carav('badge') : ''}<p>${esc(p)}</p></div></section>`).join('')}</div>
 <p class="origine-ligne">${esc(t.origine)}</p>
 <p class="rassurance">${esc(remplir(t.aPropos.rassurance, vars))}</p>
 <p class="actions"><a class="btn" href="${lien('/toiles/')}">${esc(t.accueil.cta)}</a><a class="btn ghost" target="_blank" rel="noopener" href="${waUrl(t.aPropos.message)}">${esc(t.aPropos.conseil)}</a></p>
@@ -540,7 +537,7 @@ if (LANGUE === 'fr') {
     const L = LG[p.ligne];
     const paliers = remises.paliers.map((x, i) => `${sp(prixRemise(remises, p.prix, x.pourcentage))}${i ? '' : ` ${U.parToile ?? 'la toile'}`} dès ${x.min}`).join(', ');
     return [p.sku, `Toile ${L.nom} ${p.l} × ${p.h} cm`,
-      `${L.feedDescription ?? L.accroche} Montée à la main au Maroc sur châssis en pin nordique de ${formatsCfg.profondeurMm}\u00a0mm${Math.max(p.l, p.h) >= formatsCfg.traverseDesCm ? ', avec traverse' : ''}. Prix dégressif sur les toiles ${L.nom}, formats mélangés\u00a0: ${paliers}. ${fin}`,
+      `${L.feedDescription ?? L.accroche} Montée à la main au Maroc sur châssis en pin nordique de ${mmPour(p)}\u00a0mm${traversePour(p) === 'croix' ? ', avec traverses en croix' : traversePour(p) ? ', avec traverse' : ''}. Prix dégressif sur les toiles ${L.nom}, formats mélangés\u00a0: ${paliers}. ${fin}`,
       'in stock', 'new', `${p.prix.toFixed(2)} MAD`, site.domaine + p.url, img(`${p.ligne}-${p.format}-1`) || `${site.domaine}/assets/img/catalogue/${p.ligne}-${p.format}.png`, img(`${p.ligne}-${p.format}-3`), site.nom, `${p.l} × ${p.h} cm`, L.toile, `Toiles > ${L.nom}`, formatsCfg.feedLabelTaille?.[p.taille] ?? '', L.nom].map(csv).join(',');
   });
   for (const r of rouleaux.filter(r => r.prixRouleau != null && !r.provisoire && (!lignesFeed || lignesFeed.has(r.ligne)))) {

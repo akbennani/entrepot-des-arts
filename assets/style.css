@@ -437,3 +437,44 @@ details[open]>summary::after{content:"−"}
 .page-produit .ajout .btn{font-size:15px;padding-left:12px;padding-right:12px;white-space:nowrap}
 .page-produit .ajout label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 }
+
+/* Sfeerfoto's (echte foto's i.p.v. tekeningen) */
+.sfeer{display:block;width:100%;height:auto}
+.sfeer-cadre .sfeer{border-radius:2px}
+.apropos-carav.sfeer-cadre .sfeer{max-width:none}
+/* Homepage: één sfeerband, 21:9 desktop, 4:3 mobiel */
+.sfeerband{padding-top:0}
+.sfeerband-img .sfeer{aspect-ratio:21/9;max-height:440px;width:100%;height:auto;object-fit:cover;object-position:70% 60%}
+.sfeerband-img{margin-bottom:clamp(28px,4vw,48px)}
+@media(max-width:760px){.sfeerband-img .sfeer{aspect-ratio:4/3}}
+/* À propos: vier blokken, elk één beeld 4:3, afwisselend links/rechts */
+.apropos-tete.seul{grid-template-columns:minmax(0,760px)}
+.preuves .preuve{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(24px,4vw,56px)}
+.preuves .preuve:nth-child(even){grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.preuves .preuve:nth-child(even) .preuve-img{order:2}
+.preuves .preuve-img{display:block}
+.preuves .preuve-img .sfeer{width:100%;max-width:none;aspect-ratio:4/3;height:auto;object-fit:cover;border-radius:2px}
+.preuves .preuve-img .sfeer.staand{aspect-ratio:3/4;object-fit:contain;max-width:400px;margin:0 auto}
+.preuves .preuve:has(.preuve-img:empty),.preuves .preuve:nth-child(even):has(.preuve-img:empty){grid-template-columns:minmax(0,760px)}
+.preuve-img:empty{display:none}
+.caravaggio.badge{margin:2px 0 10px}.caravaggio.badge img{height:36px}
+@media(max-width:760px){.preuves .preuve,.preuves .preuve:nth-child(even){grid-template-columns:1fr}.preuves .preuve:nth-child(even) .preuve-img{order:0}}
+.pack h3{margin-top:18px}
+.preuve-img .sfeer{max-width:200px}
+@media(max-width:760px){.apropos-tete .apropos-img.sfeer-cadre{max-width:none}.preuve-img .sfeer{max-width:none}}
+.sfeer.hoek{object-position:left top}
+/* Fotos opgaan in het ontwerp (K 4 dec): achtergrond wit, zonder vlak, kader of radius */
+.preuves .preuve-img:not(:empty){display:flex;align-items:center;justify-content:center}
+.preuves .preuve-img .sfeer{border-radius:0}
+.preuves .preuve-img .sfeer.staand{max-width:300px;object-fit:contain}
+.preuves .preuve-img .sfeer.hoek{aspect-ratio:4/3;object-fit:cover}
+.sfeerband .sfeer-cadre .sfeer{border-radius:0}
+.preuves .preuve{border-bottom:0}
+/* Écoles compact (K 4 dec): staffel, kernpunten, packs; details inklapbaar */
+.ecoles-staffel{max-width:640px;margin:8px 0 0}
+.atouts{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;padding:0;margin:20px 0 36px;font:500 13px/1.3 var(--f-mono);color:var(--gris)}
+.atouts li::before{content:"✓ ";color:var(--bleu)}
+.ecoles-infos{margin-top:32px;border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);padding:4px 0}
+.ecoles-infos summary{cursor:pointer;padding:14px 0;font-weight:600;min-height:44px}
+.ecoles-infos .coches{margin:0 0 16px}
+.ecoles-sm{margin-top:32px}

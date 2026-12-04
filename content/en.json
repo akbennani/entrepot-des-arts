@@ -46,7 +46,7 @@
   },
   "toiles": {
     "titre": "Stretched canvases",
-    "intro": "Three ranges, the same {nFormats} sizes, the same 20 mm Nordic pine stretcher. Choose the range, then the size. For texture: pure linen and jute.",
+    "intro": "Three ranges, the same {nFormats} sizes, the same Nordic pine stretcher: {mmPetit} mm deep, {mmGrand} mm from {traverseCm} cm on a side. Choose the range, then the size. For texture: pure linen and jute.",
     "filtres": {
       "gamme": "Range",
       "forme": "Shape",
@@ -108,10 +108,10 @@
     "origineFiche": "Canvas: Caravaggio, Italy · Stretcher: Nordic pine · Stretching: by hand, in our workshop in Morocco",
     "chassisTexte": "Nordic pine, kiln-dried and straight",
     "traverseOui": "Yes",
-    "traverseNon": "No (from 100 cm)",
+    "traverseNon": "No (from {traverseCm} cm)",
     "galerie": {
       "trame": "The canvas texture",
-      "cote": "The edge: 20 mm",
+      "cote": "The edge: {mmPetit} mm ({mmGrand} mm from {traverseCm} cm on a side)",
       "dos": "The back: staples and crossbar",
       "cotes": "Dimensions",
       "contenu": "What is in the box"
@@ -128,6 +128,7 @@
     "confiance": "Cash on delivery · Returns within {jours} days · Same-day reply on WhatsApp",
     "ecolesLien": "Ordering for a school? See the class packs →",
     "traverseCourt": "centre crossbar",
+    "traverseCroix": "cross bracing",
     "autresFormats": "Other sizes",
     "tousFormats": "all sizes",
     "ouWhatsapp": "or on WhatsApp"
@@ -274,7 +275,13 @@
       "lien": "Custom-size canvases →",
       "bouton": "Ask for the price on WhatsApp",
       "message": "Hello Entrepôt des Arts, I am ordering for an institution and would like a price for: "
-    }
+    },
+    "infosTitre": "Invoice, delivery and questions",
+    "atouts": [
+      "Invoice with ICE",
+      "Delivery to the school",
+      "Reply the same day"
+    ]
   },
   "quelleToile": {
     "titre": "Which canvas to choose?",
@@ -305,7 +312,7 @@
       ],
       [
         "The stretcher: Nordic pine",
-        "The stretcher bars are Nordic pine, kiln-dried and straight, so they barely move. Depth 20 mm. From 100 cm on a side, a crossbar keeps the canvas taut."
+        "The stretcher bars are Nordic pine, kiln-dried and straight, so they barely move. Depth {mmPetit} mm. From {traverseCm} cm on a side, a {mmGrand} mm stretcher with a crossbar keeps the canvas taut; from {traverseCroixCm} cm, cross bracing."
       ],
       [
         "The stretching: by hand, in Morocco",
@@ -325,12 +332,12 @@
     "ecolesLien": "Ordering for a school? Class packs and invoice with ICE →",
     "conseil": "Advice on WhatsApp",
     "message": "Hello, I’m hesitating between two canvases: ",
-    "altChassis": "Back of a canvas: 20 mm Nordic pine stretcher with a crossbar",
+    "altChassis": "Back of a canvas: Nordic pine stretcher with a crossbar",
     "altAgrafes": "Back of a hand-stretched canvas, stapled to the stretcher",
     "altCarton": "Closed kraft box with the Entrepôt des Arts label",
     "preuvesCourt": [
       "Italian canvas, woven and primed in Italy",
-      "Nordic pine stretcher, 20 mm",
+      "Nordic pine stretcher, {mmPetit} or {mmGrand} mm",
       "Stretched by hand in Morocco"
     ],
     "boutonAccueil": "How we make our canvases",
@@ -523,7 +530,7 @@
     "email": "or by e-mail",
     "message": "Hello, I would like the price of {n} custom-size canvas{s}: {l} × {h} cm, {gamme} canvas.",
     "points": [
-      "The same Nordic pine stretcher, with a crossbar from 100 cm.",
+      "The same Nordic pine stretcher, with a crossbar from {traverseCm} cm.",
       "For a larger size or a special request, write to us: reply within 24 h.",
       "Delivery across Morocco, cash on delivery."
     ],
@@ -586,7 +593,7 @@
       "apprêt": "Priming",
       "grain": "Texture",
       "chassis": "Stretcher",
-      "chassisValeur": "Nordic pine {mm} mm",
+      "chassisValeur": "Nordic pine {mmPetit} mm ({mmGrand} mm from {traverseCm} cm on a side)",
       "formats": "Sizes",
       "prix4050": "Price 40 × 50",
       "packClasse": "Class price (from 30)",
@@ -638,5 +645,12 @@
       "parRouleau": "per roll",
       "client": "Customer"
     }
+  },
+  "sfeer": {
+    "atelier": "Stretched canvases in our workshop",
+    "werkbank": "Back of a canvas: pine stretcher and staples",
+    "rollen": "Canvas on the roll",
+    "achterkantGroot": "Back of a large canvas: pine stretcher with cross bracing",
+    "hoekCloseup": "Back corner of a canvas: mitred joint with a metal corner bracket, folded and stapled canvas"
   }
 }

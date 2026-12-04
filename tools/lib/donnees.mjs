@@ -34,9 +34,9 @@ export function chargerDonnees(racine, langue = 'fr') {
   // Getallen in teksten komen uit config: {prixMin}, {frais}, {fraisMin}, {fraisMax}, {gratuitDes}, {nFormats}, {pct1}…{pct3}, {min1}…{min3}, {jours}.
   const ess = lignes.find(l => l.id === 'essentiel') || lignes[0];
   const zoneP = livraison.zones.find(z => Array.isArray(z.villes)) || livraison.zones[0];
-  const V = { prixMin: Math.min(...formatsCfg.formats.map(f => ess.prix?.[`${f.l}x${f.h}`] ?? Math.round(f.prix * (ess.facteurPrix ?? 1)))), frais: zoneP.frais, fraisMin: Math.min(...livraison.zones.filter(z => z !== zoneP).map(z => z.frais)), fraisMax: Math.max(...livraison.zones.filter(z => z !== zoneP).map(z => z.frais)), gratuitDes: zoneP.gratuitDes, nFormats: formatsCfg.formats.length, jours: livraison.retourJours };
+  const V = { mmPetit: formatsCfg.profondeurMm, mmGrand: formatsCfg.profondeurGrandMm ?? formatsCfg.profondeurMm, traverseCm: formatsCfg.traverseDesCm, traverseCroixCm: formatsCfg.traverseCroixDesCm ?? 9999, prixMin: Math.min(...formatsCfg.formats.map(f => ess.prix?.[`${f.l}x${f.h}`] ?? Math.round(f.prix * (ess.facteurPrix ?? 1)))), frais: zoneP.frais, fraisMin: Math.min(...livraison.zones.filter(z => z !== zoneP).map(z => z.frais)), fraisMax: Math.max(...livraison.zones.filter(z => z !== zoneP).map(z => z.frais)), gratuitDes: zoneP.gratuitDes, nFormats: formatsCfg.formats.length, jours: livraison.retourJours };
   remises.paliers.forEach((p, i) => { V[`pct${i + 1}`] = p.pourcentage; V[`min${i + 1}`] = p.min; });
-  const vulIn = o => typeof o === 'string' ? o.replace(/\{(prixMin|fraisMin|fraisMax|frais|gratuitDes|nFormats|jours|pct[1-3]|min[1-3])\}/g, (m, k) => V[k] ?? m) : Array.isArray(o) ? o.map(vulIn) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, k.startsWith('_') ? v : vulIn(v)])) : o;
+  const vulIn = o => typeof o === 'string' ? o.replace(/\{(prixMin|mmPetit|mmGrand|traverseCm|traverseCroixCm|fraisMin|fraisMax|frais|gratuitDes|nFormats|jours|pct[1-3]|min[1-3])\}/g, (m, k) => V[k] ?? m) : Array.isArray(o) ? o.map(vulIn) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, k.startsWith('_') ? v : vulIn(v)])) : o;
   const brut = vulIn(lees(racine, `content/${langue}.json`));
   const t = langue === 'fr' ? typographie(brut) : typoEn(brut);
 
