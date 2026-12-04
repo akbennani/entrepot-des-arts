@@ -178,6 +178,16 @@ const provisoireNote = L => L.provisoire ? `<p class="note-provisoire">${esc(t.p
 // ---------- pagina's ----------
 const sitemap = [];
 const ajouter = (chemin, opts) => { page(chemin, opts); sitemap.push(chemin); };
+// Achterkant van een doek (châssis met traverse of met nietjes), getekend; gebruikt op home en À propos.
+const dosChassis = (alt, agrafes) => {
+  const pin = '#E3C9A0', pinF = '#C9A877', toile = '#F4F1EA';
+  const nietjes = agrafes ? [...Array(7)].map((_, i) => `<rect x="${44 + i * 22}" y="27" width="10" height="3" fill="#8A8A8A"/><rect x="${44 + i * 22}" y="211" width="10" height="3" fill="#8A8A8A"/>`).join('') + [...Array(8)].map((_, i) => `<rect x="27" y="${44 + i * 22}" width="3" height="10" fill="#8A8A8A"/><rect x="211" y="${44 + i * 22}" width="3" height="10" fill="#8A8A8A"/>`).join('') : '';
+  return `<svg class="visuel" viewBox="0 0 240 260" role="img" aria-label="${esc(alt)}"><rect x="10" y="10" width="220" height="220" fill="${toile}" stroke="#D9D4C8"/>
+<rect x="24" y="24" width="192" height="192" fill="none" stroke="${pin}" stroke-width="16"/><rect x="16" y="16" width="208" height="208" fill="none" stroke="${pinF}" stroke-width="1"/><rect x="32" y="32" width="176" height="176" fill="none" stroke="${pinF}" stroke-width="1"/>
+${agrafes ? '' : `<rect x="112" y="32" width="16" height="176" fill="${pin}" stroke="${pinF}"/>`}
+<path d="M16 16 l16 16 M224 16 l-16 16 M16 224 l16 -16 M224 224 l-16 -16" stroke="${pinF}"/>${nietjes}
+${agrafes ? '' : `<path d="M16 244 h16 M16 239 v10 M32 239 v10" stroke="#2C336F" stroke-width="1.5"/><text x="40" y="249" font-family="IBM Plex Mono, monospace" font-size="13" fill="#2C336F">20 mm</text>`}</svg>`;
+};
 const FICHIER_DONNEES = LANGUE === 'fr' ? '/assets/donnees.js' : `/assets/donnees-${LANGUE}.js`;
 
 // Accueil
@@ -193,7 +203,7 @@ const FICHIER_DONNEES = LANGUE === 'fr' ? '/assets/donnees.js' : `/assets/donnee
 <div class="hero-img">${visuelGammes(GAMMES)}</div></div></section>
 <div class="origine"><div class="wrap">${esc(t.origine)}</div></div>
 <section class="band bleu"><div class="wrap"><h2>${esc(t.accueil.staffelTitre)}</h2><p class="lead">${esc(t.accueil.staffelTexte)}</p>${staffelBloc()}</div></section>
-<section class="band photo"><div class="wrap duo"><div class="apropos-carav">${photo('doos-essentiel', t.aPropos.altCarton, () => '')}</div><div><h2>${esc(t.aPropos.h1)}</h2><ol class="preuves-court">${t.aPropos.preuvesCourt.map((x, i) => `<li><span class="preuve-n">0${i + 1}</span> ${esc(x)}</li>`).join('')}</ol><a class="btn ghost" href="${lien('/a-propos/')}">${esc(t.aPropos.boutonAccueil)}</a></div></div></section>
+<section class="band photo"><div class="wrap duo"><div class="apropos-carav">${dosChassis(t.aPropos.altChassis, false)}</div><div><h2>${esc(t.aPropos.titreAccueil)}</h2><ol class="preuves-court">${t.aPropos.preuvesCourt.map((x, i) => `<li><span class="preuve-n">0${i + 1}</span> ${esc(x)}</li>`).join('')}</ol><a class="btn ghost" href="${lien('/a-propos/')}">${esc(t.aPropos.boutonAccueil)}</a></div></div></section>
 <section class="band"><div class="wrap"><h2>${esc(t.accueil.gammesTitre)}</h2><p class="lead">${esc(t.accueil.gammesTexte)}</p>
 <div class="gammes">${GAMMES.map(L => { const p = toiles.find(x => x.ligne === L.id && x.format === '40x50'); return `<a class="gamme" href="${lien(`/toiles/${L.id}/`)}"><div class="gamme-img">${visuelMatiere(L, 'enkel')}</div>${pastille(L)}<h3>${esc(L.nom)}</h3><p>${esc(L.accroche)}</p><p class="mono">${esc(L.toile)}${L.grammage ? ` ${L.grammage} g/m²` : ''} · 40 × 50 : ${dh(p.prix)}</p>${L.provisoire ? `<p class="mini-prov">${esc(U.prixProvisoires)}</p>` : ''}</a>`; }).join('')}</div>
 <p class="plus"><a href="${lien('/quelle-toile/')}">${esc(t.quelleToile.titre)} →</a></p>
@@ -441,15 +451,6 @@ ${livraison.poids?.note ? `<p class="note">${esc(livraison.poids.note)}</p>` : '
 });
 
 // Tekeningen voor À propos: achterkant van een doek (hout, traverse, 20 mm) en de nietjes van het spannen.
-const dosChassis = (alt, agrafes) => {
-  const pin = '#E3C9A0', pinF = '#C9A877', toile = '#F4F1EA';
-  const nietjes = agrafes ? [...Array(7)].map((_, i) => `<rect x="${44 + i * 22}" y="27" width="10" height="3" fill="#8A8A8A"/><rect x="${44 + i * 22}" y="211" width="10" height="3" fill="#8A8A8A"/>`).join('') + [...Array(8)].map((_, i) => `<rect x="27" y="${44 + i * 22}" width="3" height="10" fill="#8A8A8A"/><rect x="211" y="${44 + i * 22}" width="3" height="10" fill="#8A8A8A"/>`).join('') : '';
-  return `<svg class="visuel" viewBox="0 0 240 260" role="img" aria-label="${esc(alt)}"><rect x="10" y="10" width="220" height="220" fill="${toile}" stroke="#D9D4C8"/>
-<rect x="24" y="24" width="192" height="192" fill="none" stroke="${pin}" stroke-width="16"/><rect x="16" y="16" width="208" height="208" fill="none" stroke="${pinF}" stroke-width="1"/><rect x="32" y="32" width="176" height="176" fill="none" stroke="${pinF}" stroke-width="1"/>
-${agrafes ? '' : `<rect x="112" y="32" width="16" height="176" fill="${pin}" stroke="${pinF}"/>`}
-<path d="M16 16 l16 16 M224 16 l-16 16 M16 224 l16 -16 M224 224 l-16 -16" stroke="${pinF}"/>${nietjes}
-${agrafes ? '' : `<path d="M16 244 h16 M16 239 v10 M32 239 v10" stroke="#2C336F" stroke-width="1.5"/><text x="40" y="249" font-family="IBM Plex Mono, monospace" font-size="13" fill="#2C336F">20 mm</text>`}</svg>`;
-};
 ajouter('/a-propos/', {
   titre: t.aPropos.titre, description: t.aPropos.lead,
   corps: `<div class="wrap">${fil([[t.aPropos.titre]])}
