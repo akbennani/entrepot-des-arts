@@ -179,8 +179,8 @@ const provisoireNote = L => L.provisoire ? `<p class="note-provisoire">${esc(t.p
 const sitemap = [];
 const ajouter = (chemin, opts) => { page(chemin, opts); sitemap.push(chemin); };
 // Sfeerfoto's (echte foto's, geen tekeningen): webp in twee breedtes, alt uit content (t.sfeer).
-const SFEER = { atelier: [1600, 900], werkbank: [1536, 1024], kruislat: [762, 952, 'staand'] };
-const sfeer = (n, sizes, lazy = true) => { const [w, h, cls] = SFEER[n]; return `<img class="sfeer${cls ? ` ${cls}` : ''}" src="${asset(`/assets/img/sfeer/${n}-1600.webp`)}" srcset="${asset(`/assets/img/sfeer/${n}-800.webp`)} 800w, ${asset(`/assets/img/sfeer/${n}-1600.webp`)} ${w}w" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(t.sfeer[n])}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'}>`; };
+const SFEER = { atelier: [1600, 900], werkbank: [1536, 1024], achterkantGroot: [1086, 1448, 'staand'] };
+const sfeer = (n, sizes, lazy = true) => { const [w, h, cls] = SFEER[n]; return `<img class="sfeer${cls ? ` ${cls}` : ''}" src="${asset(`/assets/img/sfeer/${n.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}-1600.webp`)}" srcset="${asset(`/assets/img/sfeer/${n.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}-800.webp`)} 800w, ${asset(`/assets/img/sfeer/${n.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}-1600.webp`)} ${w}w" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(t.sfeer[n])}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'}>`; };
 // Latdikte per formaat: groot (≥ traverseDesCm aan één zijde) krijgt de dikkere lat en de traverse.
 const mmPour = p => Math.max(p.l, p.h) >= formatsCfg.traverseDesCm ? (formatsCfg.profondeurGrandMm ?? formatsCfg.profondeurMm) : formatsCfg.profondeurMm;
 // Traverse per formaat: geen, één middenlat (≥ traverseDesCm) of in kruis (≥ traverseCroixDesCm).
@@ -446,14 +446,14 @@ ${livraison.poids?.note ? `<p class="note">${esc(livraison.poids.note)}</p>` : '
 <h2>${esc(t.livraisonPage.retourTitre)}</h2><p>${esc(remplir(t.livraisonPage.retourTexte, vars))}</p></div>`,
 });
 
-// À propos (beeldplan v2, K 4 dec): vier blokken met elk één echte foto in 4:3, afwisselend links/rechts. Blok zonder foto = alleen tekst over de volle breedte; nooit een render of tekening. 02 = K's eigen foto (licht opgeschoond).
+// À propos (beeldplan v2, K 4 dec): vier blokken met elk één echte foto in 4:3, afwisselend links/rechts. Blok zonder foto = alleen tekst over de volle breedte; nooit een render of tekening. 02 = achterkant-groot (goedgekeurd 4 dec, staand 3:4, niet bijsnijden).
 ajouter('/a-propos/', {
   titre: t.aPropos.titre, description: t.aPropos.lead,
   corps: `<div class="wrap">${fil([[t.aPropos.titre]])}
 <div class="apropos-tete seul"><div><h1>${esc(t.aPropos.h1)}</h1><p class="lead">${esc(t.aPropos.lead)}</p></div></div>
 <div class="preuves">${[...t.aPropos.sections, t.aPropos.livraison].map(([h, p], i) => `<section class="preuve"><div class="preuve-img">${[
     '',
-    sfeer('kruislat', '(max-width:760px) 100vw, 40vw'),
+    sfeer('achterkantGroot', '(max-width:760px) 100vw, 40vw'),
     sfeer('werkbank', '(max-width:760px) 100vw, 40vw'),
     '',
   ][i] ?? ''}</div><div><span class="preuve-n">0${i + 1}</span><h2>${esc(h)}</h2>${i === 0 ? carav('badge') : ''}<p>${esc(p)}</p></div></section>`).join('')}</div>
