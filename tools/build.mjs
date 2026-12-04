@@ -555,7 +555,7 @@ if (!PREVIEW) {
   if (LANGUE === 'fr') writeFileSync(join(SORTIE, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.flatMap(c => LANGUES.map(l => site.domaine + (l === 'fr' ? '' : '/' + l) + c)).map(u => `  <url><loc>${esc(u)}</loc></url>`).join('\n')}\n</urlset>\n`);
   writeFileSync(join(SORTIE, 'robots.txt'), site.indexation?.autoriser ? `User-agent: *\nAllow: /\nSitemap: ${site.domaine}/sitemap.xml\n` : `User-agent: *\nDisallow: /\n`);
 } else {
-  for (const f of ['assets/style.css', 'assets/app.js', 'assets/logo', 'assets/img', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'site.webmanifest']) {
+  for (const f of ['assets/style.css', 'assets/app.js', 'assets/logo', 'assets/img', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'site.webmanifest']) {
     if (existsSync(join(RACINE, f))) cpSync(join(RACINE, f), join(SORTIE, f), { recursive: true });
   }
 }
