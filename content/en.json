@@ -4,7 +4,7 @@
   "locale": "en_GB",
   "decimal": ".",
   "direction": "ltr",
-  "barreHaut": "Delivery across Morocco · Cash on delivery",
+  "barreHaut": "Delivery in {delaiCourt} across Morocco · Cash on delivery",
   "signature": "Painting canvases",
   "menu": {
     "toiles": "Canvases",
@@ -38,7 +38,7 @@
       "Pay cash on delivery. No account needed.",
       "Returns within {jours} days if the canvas has not been used."
     ],
-    "commentCommander": "Order online or on {whatsapp} · payment on delivery"
+    "commentCommander": "Order online or on {whatsapp}."
   },
   "matieres": {
     "titre": "Linen & jute",
@@ -131,7 +131,9 @@
     "traverseCroix": "cross bracing",
     "autresFormats": "Other sizes",
     "tousFormats": "all sizes",
-    "ouWhatsapp": "or on WhatsApp"
+    "ouWhatsapp": "or on WhatsApp",
+    "delai": "Delivery within {delaiPropre} in Casablanca and Marrakech, {delaiAutres} elsewhere in Morocco.",
+    "whatsappPanier": "Send my cart on WhatsApp"
   },
   "rouleaux": {
     "titre": "Canvas on the roll",
@@ -153,7 +155,7 @@
     "livraisonCalculee": "depends on the city",
     "total": "Total",
     "commander": "Order online",
-    "whatsapp": "Order on WhatsApp",
+    "whatsapp": "Send my cart on WhatsApp",
     "supprimer": "Remove",
     "encore": "{n} more {gamme} canvas{s} for the {palier} (−{pct}%)",
     "palierAtteint": "{palier}: −{pct}% on your {n} {gamme} canvases",
@@ -278,7 +280,7 @@
     },
     "infosTitre": "Invoice, delivery and questions",
     "atouts": [
-      "Invoice with ICE",
+      "Invoice in the institution’s name",
       "Delivery to the school",
       "Reply the same day"
     ]
@@ -329,7 +331,7 @@
       "Every order leaves packed in a closed box. Payment on delivery, in cash."
     ],
     "rassurance": "Payment on delivery · Returns within {jours} days · Delivery anywhere in Morocco",
-    "ecolesLien": "Ordering for a school? Class packs and invoice with ICE →",
+    "ecolesLien": "Ordering for a school? Class packs and an invoice in the institution’s name →",
     "conseil": "Advice on WhatsApp",
     "message": "Hello, I’m hesitating between two canvases: ",
     "altChassis": "Back of a canvas: Nordic pine stretcher with a crossbar",
@@ -350,7 +352,7 @@
     "nom": "Name",
     "message": "Message",
     "envoyer": "Send on WhatsApp",
-    "adresse": "Address",
+    "adresse": "Registered office",
     "siteOnly": "Online shop only: no store and no pick-up, we deliver everywhere in Morocco."
   },
   "faq": [
@@ -415,7 +417,7 @@
     "cgv": [
       [
         "1. The seller",
-        "The website entrepotdesarts.ma is operated by **{raisonSociale}**{identite}.\nRegistered office: {adresse}.\nRC: {rc} · ICE: {ice} · IF: {if} · Patente: {patente}.\nContact: {email} · {telephone} (phone and WhatsApp), Monday to Friday 9 am to 6 pm, Saturday 9 am to 1 pm."
+        "The website entrepotdesarts.ma is operated by **{raisonSociale}**{identite}.\nRegistered office: {adresse}.\n{identifiants}\nContact: {email} · {telephone} (phone and WhatsApp), Monday to Friday 9 am to 6 pm, Saturday 9 am to 1 pm."
       ],
       [
         "2. Scope",
@@ -465,7 +467,7 @@
     "mentions": [
       [
         "Publisher",
-        "**{raisonSociale}**{identite}.\nRegistered office: {adresse}.\nRC: {rc} · ICE: {ice} · IF: {if}.\nE-mail: {email} · Phone: {telephone}."
+        "**{raisonSociale}**{identite}.\nRegistered office: {adresse}.\n{identifiants}\nE-mail: {email} · Phone: {telephone}."
       ],
       [
         "Publication director",
@@ -477,7 +479,7 @@
       ],
       [
         "Personal data",
-        "Data collected through the website is processed in line with law 09-08. CNDP declaration: {cndp}. Rights of access, correction and objection: {email}."
+        "Data collected through the website is processed in line with law 09-08.{cndpPhrase} Rights of access, correction and objection: {email}."
       ],
       [
         "Intellectual property",
@@ -487,7 +489,7 @@
     "confidentialite": [
       [
         "Data controller",
-        "{raisonSociale}, {adresse}. CNDP declaration: {cndp}."
+        "{raisonSociale}, {adresse}.{cndpPhrase}"
       ],
       [
         "Data collected",
@@ -509,7 +511,8 @@
     "ontbreekt": {
       "formeCapital": "{formeJuridique} with a share capital of {capital} DH",
       "directeur": "The company’s manager.",
-      "cndp": "pending"
+      "cndp": "pending",
+      "cndpPhrase": " CNDP declaration: {cndp}."
     }
   },
   "page404": {

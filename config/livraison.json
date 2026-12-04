@@ -1,5 +1,5 @@
 {
-  "_uitleg": "Bezorging. frais in MAD; gratuitDes = gratis vanaf dit bedrag (null = nooit gratis). Buiten Casablanca en Marrakech: Ameex tegen kostprijs (besluit K, 3 dec: geen winst op bezorging). Tarieven van ameex.ma/fr/tarifs (3 dec 2026): 35/40/45 MAD per stad. Ameex heeft geen maximale maat, alleen gewichtsklassen tot 30 kg; de toeslag boven 5 kg is niet gepubliceerd, daarom notePoids. Zones met een lijst gaan voor 'autres'.",
+  "_uitleg": "Bezorging. frais in MAD; gratuitDes = gratis vanaf dit bedrag (null = nooit gratis). Buiten Casablanca en Marrakech: Ameex tegen kostprijs (besluit K, 3 dec: geen winst op bezorging). Tarieven van ameex.ma/fr/tarifs (3 dec 2026): 35/40/45 MAD per stad. Ameex heeft geen maximale maat, alleen gewichtsklassen tot 30 kg; de toeslag boven 5 kg is niet gepubliceerd, daarom notePoids. Zones met een lijst gaan voor 'autres'. delaiCourt (4 dec): korte levertijd voor de bovenbalk; Casa/Marrakech 24–48 h zelf, Ameex 2–5 werkdagen (ameex.ma, egrow.com gids: grote steden 24–48 h, rest 3–5 dagen).",
   "zones": [
     {
       "id": "propre",
@@ -8,12 +8,12 @@
         "Marrakech"
       ],
       "mode": "Livraison par nos soins",
-      "delai": "24 à 48 h",
+      "delai": "24 à 48 h",
       "frais": 30,
       "gratuitDes": 600,
       "en": {
         "mode": "Delivered by our own team",
-        "delai": "24 to 48 h"
+        "delai": "24 to 48 h"
       }
     },
     {
@@ -143,7 +143,8 @@
       "Laâyoune",
       "Dakhla",
       "Other city"
-    ]
+    ],
+    "delaiCourt": "1–5 working days"
   },
   "poids": {
     "_uitleg": "Ameex rekent een toeslag boven 5 kg (bedrag niet gepubliceerd). Geldt alleen buiten de eigen zone, voor rollen en doeken met een zijde vanaf coteCm. Blokkeert de bestelling niet.",
@@ -152,5 +153,6 @@
     "en": {
       "note": "Large size or roll: a courier weight surcharge may apply, at cost. We confirm it with you before dispatch."
     }
-  }
+  },
+  "delaiCourt": "1 à 5 jours ouvrés"
 }

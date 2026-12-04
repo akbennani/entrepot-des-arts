@@ -288,8 +288,8 @@ details .caravaggio{margin-top:10px}
 /* WhatsApp-bol niet over inhoud op mobiel */
 @media(max-width:860px){
   body.page-produit .wa-flottant,body.panier .wa-flottant,body.commande .wa-flottant{display:none}
-  body{padding-bottom:84px}
-  body.page-produit,body.panier,body.commande{padding-bottom:0}
+  .pied{padding-bottom:84px}
+  body.page-produit .pied,body.panier .pied,body.commande .pied{padding-bottom:24px}
 }
 /* Toiles per lijn */
 .sauts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 24px}
@@ -489,3 +489,30 @@ details[open]>summary::after{content:"−"}
 .echelle .pal.base{border-top-width:1px;opacity:.7}.echelle .pal.base .r{border:0;padding-left:0;font-weight:500}
 .echelle-ex{font-size:13px;opacity:.8;margin:10px 0 0}
 @media(max-width:600px){.echelle{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.echelle .pal{min-height:0}.echelle .r{white-space:normal}}
+
+/* Productpagina: wissel tussen gammes direct onder de prijs, levertijd en herkomst bij de knop (4 dec) */
+.aussi.wissel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 14px;font-weight:400}
+.aussi.wissel > span{font-size:14px;color:var(--gris,#555);margin-right:2px}
+.puce{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ligne);border-radius:999px;color:var(--bleu);text-decoration:none;font-weight:600;font-size:15px}
+.puce:hover,.puce:focus-visible{border-color:var(--bleu)}
+.delai-ligne{margin:6px 0 0;font-size:14px}
+.origine-ligne.petit{font-size:17px;margin:6px 0 0}
+.totaux .delai{display:block;color:inherit;opacity:.75}
+.retirer{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:10px 12px 10px 0}
+
+
+/* Menu: als de labels niet passen (lange vertaling, Chrome-vertaling, smal scherm) schakelt app.js naar het hamburgermenu (4 dec) */
+.menu>a{flex:none}
+.cherche{min-width:150px}
+.tete.compact .tete-in{gap:10px}.tete.compact .burger{display:flex}.tete.compact .logo{margin-right:auto}
+.tete.compact .menu{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px max(4vw,16px) 16px;border-bottom:1px solid var(--ligne);box-shadow:0 12px 24px rgba(0,0,0,.08)}
+.menu-ouvert .tete.compact .menu{display:flex}
+.tete.compact .menu>a{padding:14px 0;border-bottom:1px solid var(--ligne);font-size:18px}
+.tete.compact .cherche{margin:12px 0 0;flex:none}
+
+/* Formats populaires: 2 of 4 kolommen, nooit 3+1 (4 dec) */
+@media(min-width:521px) and (max-width:1000px){.accueil .band.gris .grille{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1001px){.accueil .band.gris .grille{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.nw{white-space:nowrap}
+@media(max-width:560px){.barre .nw{display:block}.barre .sep{display:none}}
+@media(max-width:400px){.barre .nw:first-child{white-space:normal}}

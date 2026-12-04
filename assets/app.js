@@ -83,7 +83,7 @@ function calcul(items, { ville = '', mode = 'livraison' } = {}) {
     const z = zone(ville);
     const P = E.livraison.poids, lourd = P && z.gratuitDes == null && lignes.some(l => l.p.type === 'rouleau' || Math.max(l.p.l, l.p.h) >= P.coteCm);
     const g = z.gratuitDes != null && sousTotal >= z.gratuitDes;
-    liv = { frais: g ? 0 : z.frais, texte: `${z.mode}${g ? UI.gratuiteSuffixe : ''}`, provisoire: z.provisoire, note: lourd ? P.note : '' };
+    liv = { frais: g ? 0 : z.frais, texte: `${z.mode}${g ? UI.gratuiteSuffixe : ''}`, delai: z.delai, provisoire: z.provisoire, note: lourd ? P.note : '' };
   }
   const indices = Object.entries(parLigne).map(([g, n]) => {
     const nx = prochain(n), pal = palier(n), nom = E.lignes[g].nom;
@@ -113,6 +113,27 @@ if (document.body.classList.contains('accueil')) { const f = () => document.body
 
 // menu
 const burger = $('[data-burger]');
+// Past het menu niet op één regel (vertaling, lange labels)? Dan hamburgermenu, ook op desktop.
+(() => {
+  const tete = $('.tete'), menu = $('#menu'); if (!tete || !menu) return;
+  let bezig = false;
+  const meet = () => {
+    if (bezig) return; bezig = true;
+    tete.classList.remove('compact');
+    if (getComputedStyle(menu).position !== 'absolute') {
+      const links = $$('#menu > a'), zoek = $('.cherche', menu), laatste = links.at(-1);
+      const rij = $('.tete-in', tete);
+      const teVol = menu.scrollWidth > menu.clientWidth + 1 || rij.scrollWidth > rij.clientWidth + 1 || (laatste && zoek && laatste.getBoundingClientRect().right > zoek.getBoundingClientRect().left - 12)
+        || links.some((a, i) => i && a.getBoundingClientRect().left < links[i - 1].getBoundingClientRect().right + 8);
+      tete.classList.toggle('compact', !!teVol);
+      if (!teVol && document.body.classList.contains('menu-ouvert')) { document.body.classList.remove('menu-ouvert'); burger?.setAttribute('aria-expanded', 'false'); }
+    }
+    requestAnimationFrame(() => { bezig = false; });
+  };
+  meet(); addEventListener('resize', meet); document.fonts?.ready.then(meet);
+  new MutationObserver(meet).observe(menu, { subtree: true, childList: true, characterData: true });
+  new MutationObserver(meet).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'class'] });
+})();
 burger?.addEventListener('click', () => { const o = document.body.classList.toggle('menu-ouvert'); burger.setAttribute('aria-expanded', o); });
 
 // zoeken: naar /toiles/ met het formaat als filter
@@ -127,8 +148,9 @@ $$('[data-cherche]').forEach(f => f.addEventListener('submit', e => {
 const prodEl = $('[data-produit]');
 if (prodEl) {
   const p = E.produits[prodEl.dataset.produit], L = E.lignes[p.ligne];
-  let pack = '1';
-  const st = stepper(prodEl, maj);
+  let pack = '1', vientDAjouter = false;
+  // Na "Ajouter" stuurt de WhatsApp-knop alleen de winkelwagen (niet winkelwagen + nieuwe keuze); zodra de klant weer kiest, telt de keuze weer mee.
+  const st = stepper(prodEl, () => { vientDAjouter = false; maj(); });
   function maj() {
     const q = st.get();
     const autres = panier.filter(i => { const x = E.produits[i.sku]; return x.type === 'toile' && x.ligne === p.ligne; }).reduce((a, i) => a + i.qte, 0);
@@ -137,8 +159,10 @@ if (prodEl) {
     $('[data-prix-unit]', prodEl).textContent = dh(u);
     $('[data-total-ligne]', prodEl).innerHTML = q > 1 || pal ? `${q} × ${dh(u)} = <b>${dh(u * q)}</b>${pal ? ` · ${esc(pal.label)} ${pct(pal.pourcentage)}` : ''}${autres && pal ? ` <small>${esc(fill(UI.avecVos, { n: autres, s: autres > 1 ? UI.s : '', gamme: L.nom }))}</small>` : ''}` : '';
     const n = q;
-    const items = panier.some(i => i.sku === p.sku) ? panier.map(i => i.sku === p.sku ? { ...i, qte: i.qte + n } : i) : [...panier, { sku: p.sku, qte: n }];
-    $('[data-wa-produit]', prodEl).href = wa(texteCommande(calcul(items, { ville: store.get('eda-ville', '') })));
+    const items = vientDAjouter && panier.length ? panier : panier.some(i => i.sku === p.sku) ? panier.map(i => i.sku === p.sku ? { ...i, qte: i.qte + n } : i) : [...panier, { sku: p.sku, qte: n }];
+    const waB = $('[data-wa-produit]', prodEl);
+    waB.href = wa(texteCommande(calcul(items, { ville: store.get('eda-ville', '') })));
+    waB.textContent = vientDAjouter && panier.length ? T.produit.whatsappPanier : T.produit.whatsapp;
     // knop die bij het aantal past oplichten
     $$('.choix', prodEl).forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === q));
     const k = $$('.choix', prodEl).find(b => +b.dataset.n === q)?.dataset.pack || (q >= 30 && $('[data-pack="30"]', prodEl) ? '30' : p.carton && q >= p.carton ? 'carton' : q >= 3 ? '3' : '1');
@@ -163,6 +187,7 @@ if (prodEl) {
     const q = st.get(); ajouter(p.sku, q);
     toast(`${esc(T.produit.ajoute)} · ${q} × ${esc(fmt(p))} <a href="${url('/panier/')}">${esc(T.panier.titre)} →</a>`);
     st.set(1);
+    vientDAjouter = true; maj();
   });
   maj();
 }
@@ -306,7 +331,7 @@ ${editable ? `<button type="button" class="lien retirer" data-suppr="${k}">${esc
 }
 function totauxHTML(c) {
   return `<dl class="totaux"><div><dt>${esc(T.panier.sousTotal)}</dt><dd>${dh(c.brut)}</dd></div>${c.remise ? `<div class="remise"><dt>${esc(T.panier.remises)}</dt><dd>−${dh(c.remise)}</dd></div>` : ''}
-<div><dt>${esc(T.panier.livraison)}</dt><dd>${c.liv.frais == null ? `<small>${esc(c.liv.texte)}</small>` : c.liv.frais === 0 ? esc(UI.gratuite) : dh(c.liv.frais)}${c.liv.provisoire ? ` <small>${esc(UI.aConfirmer)}</small>` : ''}</dd></div>${c.liv.note ? `<p class="note">${esc(c.liv.note)}</p>` : ''}
+<div><dt>${esc(T.panier.livraison)}</dt><dd>${c.liv.frais == null ? `<small>${esc(c.liv.texte)}</small>` : c.liv.frais === 0 ? esc(UI.gratuite) : dh(c.liv.frais)}${c.liv.provisoire ? ` <small>${esc(UI.aConfirmer)}</small>` : ''}${c.liv.delai ? `<small class="delai">${esc(c.liv.delai)}</small>` : ''}</dd></div>${c.liv.note ? `<p class="note">${esc(c.liv.note)}</p>` : ''}
 <div class="total"><dt>${esc(c.liv.frais == null ? T.panier.totalHors : T.panier.total)}</dt><dd>${dh(c.total)}</dd></div></dl>`;
 }
 const panierEl = $('[data-panier]');
@@ -320,7 +345,7 @@ function rendrePanier() {
   const r = (() => { const z = E.livraison.zones.find(x => x.gratuitDes != null); return z && (!c.ville || z.villes.includes(c.ville)) ? z.gratuitDes - c.sousTotal : 0; })();
   panierEl.innerHTML = `<div class="panier-resume"><p><b>${esc(fill(c.liv.frais == null ? T.panier.resumeHors : T.panier.resume, { n, s: n > 1 ? UI.s : '', total: dh(c.total) }))}</b></p><a class="btn wa-plein" target="_blank" rel="noopener" href="${wa(texteCommande(c))}">${esc(T.panier.whatsapp)}</a></div>
 <div class="panier-grille"><div>${c.indices.map(x => `<p class="indice">${esc(x)}</p>`).join('')}${lignesHTML(c, true)}<p><a href="${url('/toiles/')}">← ${esc(T.panier.continuer)}</a></p></div>
-<aside class="recap"><label class="ville-panier">${esc(T.panier.ville)}<select data-ville-panier><option value="">—</option>${E.livraison.villes.map(v => `<option${v === c.ville ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></label>${totauxHTML(c)}<p class="note">${esc(T.panier.livraisonInfo)}${r > 0 ? `<br><b>${esc(fill(T.panier.encoreGratuit, { montant: dh(r) }))}</b>` : ''}</p>${boutons}<p class="note">${esc(T.panier.memePrix)}</p></aside></div>`;
+<aside class="recap"><label class="ville-panier">${esc(T.panier.ville)}<select data-ville-panier><option value="">—</option>${E.livraison.villes.map(v => `<option${v === c.ville ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></label>${totauxHTML(c)}<p class="note">${esc(T.panier.livraisonInfo)}${c.ville ? '' : `<br>${esc(T.produit.delai)}`}${r > 0 ? `<br><b>${esc(fill(T.panier.encoreGratuit, { montant: dh(r) }))}</b>` : ''}</p>${boutons}<p class="note">${esc(T.panier.memePrix)}</p></aside></div>`;
 }
 panierEl?.addEventListener('click', e => {
   const b = e.target.closest('[data-k]'), s = e.target.closest('[data-suppr]');
@@ -349,7 +374,7 @@ if (caisse) {
     if (f.ville && !f.ville.value) { const v = store.get('eda-ville', ''); if (E.livraison.villes.includes(v)) f.ville.value = v; }
     const majRecap = () => {
       const c = calcul(panier, opts());
-      recap.innerHTML = `<h2>${esc(T.panier.titre)}</h2>${lignesHTML(c, false)}${totauxHTML(c)}<p class="cgv-ligne">${E.cgv}</p><button class="btn large wa-plein" type="submit" data-confirmer>${esc(T.commande.confirmerWhatsapp)}</button><p class="confiance">${esc(T.produit.confiance)}</p><p class="erreur" data-erreur hidden></p>`;
+      recap.innerHTML = `<h2>${esc(T.panier.titre)}</h2>${lignesHTML(c, false)}${totauxHTML(c)}<p class="cgv-ligne">${E.cgv}</p><button class="btn large wa-plein" type="submit" data-confirmer>${esc(T.commande.confirmerWhatsapp)}</button><p class="confiance">${esc(T.produit.confiance)}</p>${c.ville ? '' : `<p class="note">${esc(T.produit.delai)}</p>`}<p class="erreur" data-erreur hidden></p>`;
       $('[data-adresse]', caisse).hidden = opts().mode === 'retrait';
     };
     caisse.addEventListener('change', e => {

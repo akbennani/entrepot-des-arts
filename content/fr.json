@@ -2,7 +2,7 @@
   "_uitleg": "Alle teksten van de site in het Frans. Later komt hier een ar.json naast (Arabisch). Tekst tussen {accolades} wordt ingevuld uit config (bijv. {email}). Kleine HTML (<b>, <a>) mag.",
   "langue": "fr",
   "direction": "ltr",
-  "barreHaut": "Livraison partout au Maroc · Paiement à la livraison",
+  "barreHaut": "Livraison en {delaiCourt} partout au Maroc · Paiement à la livraison",
   "signature": "Toiles à peindre",
   "menu": {
     "toiles": "Toiles",
@@ -36,7 +36,7 @@
       "Paiement en espèces à la livraison. Pas de compte à créer.",
       "Retour sous {jours} jours si la toile n’a pas servi."
     ],
-    "commentCommander": "Commandez en ligne ou sur {whatsapp} · paiement à la livraison"
+    "commentCommander": "Commandez en ligne ou sur {whatsapp}."
   },
   "matieres": {
     "titre": "Matières",
@@ -129,7 +129,9 @@
     "traverseCroix": "traverses en croix",
     "autresFormats": "Autres formats",
     "tousFormats": "tous les formats",
-    "ouWhatsapp": "ou sur WhatsApp"
+    "ouWhatsapp": "ou sur WhatsApp",
+    "delai": "Livraison sous {delaiPropre} à Casablanca et Marrakech, sous {delaiAutres} ailleurs au Maroc.",
+    "whatsappPanier": "Envoyer mon panier sur WhatsApp"
   },
   "rouleaux": {
     "titre": "Toile en rouleau",
@@ -151,7 +153,7 @@
     "livraisonCalculee": "selon la ville",
     "total": "Total",
     "commander": "Commander en ligne",
-    "whatsapp": "Commander sur WhatsApp",
+    "whatsapp": "Envoyer mon panier sur WhatsApp",
     "supprimer": "Retirer",
     "encore": "Encore {n} toile{s} {gamme} pour le {palier} (−{pct} %)",
     "palierAtteint": "{palier} : −{pct} % sur vos {n} toiles {gamme}",
@@ -276,7 +278,7 @@
     },
     "infosTitre": "Facture, livraison et questions",
     "atouts": [
-      "Facture avec ICE",
+      "Facture au nom de l’établissement",
       "Livraison à l’école",
       "Réponse dans la journée"
     ]
@@ -327,7 +329,7 @@
       "Chaque commande part bien calée dans un carton fermé. Paiement à la livraison, en espèces."
     ],
     "rassurance": "Paiement à la livraison · Retour sous {jours} jours · Livraison partout au Maroc",
-    "ecolesLien": "Vous commandez pour une école ? Packs classe et facture avec ICE →",
+    "ecolesLien": "Vous commandez pour une école ? Packs classe et facture au nom de l’établissement →",
     "conseil": "Conseil sur WhatsApp",
     "message": "Bonjour, j’hésite entre deux toiles : ",
     "altChassis": "Dos d’une toile : châssis en pin nordique avec traverse",
@@ -348,7 +350,7 @@
     "nom": "Nom",
     "message": "Message",
     "envoyer": "Envoyer sur WhatsApp",
-    "adresse": "Adresse",
+    "adresse": "Siège social",
     "siteOnly": "Boutique en ligne uniquement : pas de magasin ni de retrait, nous livrons partout au Maroc."
   },
   "faq": [
@@ -413,7 +415,7 @@
     "cgv": [
       [
         "1. Le vendeur",
-        "Le site entrepotdesarts.ma est exploité par **{raisonSociale}**{identite}.\nSiège : {adresse}.\nRC : {rc} · ICE : {ice} · IF : {if} · Patente : {patente}.\nContact : {email} · {telephone} (téléphone et WhatsApp), du lundi au vendredi de 9 h à 18 h, le samedi de 9 h à 13 h."
+        "Le site entrepotdesarts.ma est exploité par **{raisonSociale}**{identite}.\nSiège social : {adresse}.\n{identifiants}\nContact : {email} · {telephone} (téléphone et WhatsApp), du lundi au vendredi de 9 h à 18 h, le samedi de 9 h à 13 h."
       ],
       [
         "2. Champ d’application",
@@ -463,7 +465,7 @@
     "mentions": [
       [
         "Éditeur du site",
-        "**{raisonSociale}**{identite}.\nSiège : {adresse}.\nRC : {rc} · ICE : {ice} · IF : {if}.\nE-mail : {email} · Téléphone : {telephone}."
+        "**{raisonSociale}**{identite}.\nSiège social : {adresse}.\n{identifiants}\nE-mail : {email} · Téléphone : {telephone}."
       ],
       [
         "Directeur de la publication",
@@ -475,7 +477,7 @@
       ],
       [
         "Données personnelles",
-        "Les données collectées via le site sont traitées conformément à la loi 09-08. Déclaration CNDP : {cndp}. Droits d’accès, de rectification et d’opposition : {email}."
+        "Les données collectées via le site sont traitées conformément à la loi 09-08.{cndpPhrase} Droits d’accès, de rectification et d’opposition : {email}."
       ],
       [
         "Propriété intellectuelle",
@@ -485,7 +487,7 @@
     "confidentialite": [
       [
         "Responsable du traitement",
-        "{raisonSociale}, {adresse}. Déclaration CNDP : {cndp}."
+        "{raisonSociale}, {adresse}.{cndpPhrase}"
       ],
       [
         "Données collectées",
@@ -507,7 +509,8 @@
     "ontbreekt": {
       "formeCapital": "{formeJuridique} au capital de {capital} DH",
       "directeur": "Le gérant de la société.",
-      "cndp": "en cours"
+      "cndp": "en cours",
+      "cndpPhrase": " Déclaration CNDP : {cndp}."
     }
   },
   "page404": {
