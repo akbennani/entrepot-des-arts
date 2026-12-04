@@ -351,7 +351,7 @@
     "message": "Message",
     "envoyer": "Envoyer sur WhatsApp",
     "adresse": "Siège social",
-    "siteOnly": "Boutique en ligne uniquement : pas de magasin ni de retrait, nous livrons partout au Maroc."
+    "siteOnly": "Nous livrons partout au Maroc, pas de retrait sur place."
   },
   "faq": [
     {
@@ -394,7 +394,10 @@
     "cgv": "Conditions générales de vente",
     "mentions": "Mentions légales",
     "confidentialite": "Confidentialité",
-    "copyright": "© {annee} Entrepôt des Arts"
+    "copyright": "© {annee} Entrepôt des Arts",
+    "siege": "Siège social",
+    "enLigne": "Boutique en ligne, pas de retrait sur place",
+    "serviceClient": "Service client"
   },
   "cookies": {
     "texte": "Nous utilisons des cookies de mesure d’audience pour améliorer le site. Vous pouvez refuser.",

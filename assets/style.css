@@ -516,3 +516,8 @@ details[open]>summary::after{content:"−"}
 .nw{white-space:nowrap}
 @media(max-width:560px){.barre .nw{display:block}.barre .sep{display:none}}
 @media(max-width:400px){.barre .nw:first-child{white-space:normal}}
+
+/* Footer: siège voor vertrouwen, duidelijk als online winkel (4 dec) */
+.pied-siege{margin-top:12px;font-size:14px;line-height:1.5;opacity:.9}.pied-siege small{font-size:13px;opacity:.85}
+.site-only{font-size:16px;margin-top:4px}
+@media(min-width:521px) and (max-width:1000px){.pied .mono{font-size:12.5px}}
