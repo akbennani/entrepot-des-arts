@@ -1,0 +1,27 @@
+# Bouwt de site opnieuw zodra iemand config/ of content/ aanpast (bijv. een prijs in GitHub zelf),
+# en zet het resultaat terug in dezelfde branch.
+name: Site bouwen
+on:
+  push:
+    paths: ['config/**', 'content/**', 'tools/**', 'assets/app.js', 'assets/style.css']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: bouwen-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  bouwen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/build.mjs
+      - name: Wijzigingen terugzetten
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Site opnieuw gebouwd uit config" && git push)

@@ -1,0 +1,156 @@
+{
+  "_uitleg": "Bezorging. frais in MAD; gratuitDes = gratis vanaf dit bedrag (null = nooit gratis). Buiten Casablanca en Marrakech: Ameex tegen kostprijs (besluit K, 3 dec: geen winst op bezorging). Tarieven van ameex.ma/fr/tarifs (3 dec 2026): 35/40/45 MAD per stad. Ameex heeft geen maximale maat, alleen gewichtsklassen tot 30 kg; de toeslag boven 5 kg is niet gepubliceerd, daarom notePoids. Zones met een lijst gaan voor 'autres'.",
+  "zones": [
+    {
+      "id": "propre",
+      "villes": [
+        "Casablanca",
+        "Marrakech"
+      ],
+      "mode": "Livraison par nos soins",
+      "delai": "24 à 48 h",
+      "frais": 30,
+      "gratuitDes": 600,
+      "en": {
+        "mode": "Delivered by our own team",
+        "delai": "24 to 48 h"
+      }
+    },
+    {
+      "id": "ameex-35",
+      "villes": [
+        "Rabat",
+        "Kénitra",
+        "Fès",
+        "Tanger",
+        "Agadir"
+      ],
+      "mode": "Ameex, au prix coûtant",
+      "delai": "2 à 4 jours ouvrés",
+      "frais": 35,
+      "gratuitDes": null,
+      "provisoire": false,
+      "en": {
+        "mode": "Ameex courier, at cost",
+        "delai": "2 to 4 working days"
+      }
+    },
+    {
+      "id": "ameex-40",
+      "villes": [
+        "Mohammédia",
+        "El Jadida",
+        "Settat",
+        "Safi",
+        "Khouribga",
+        "Tétouan",
+        "Oujda",
+        "Taza"
+      ],
+      "mode": "Ameex, au prix coûtant",
+      "delai": "2 à 4 jours ouvrés",
+      "frais": 40,
+      "gratuitDes": null,
+      "provisoire": false,
+      "en": {
+        "mode": "Ameex courier, at cost",
+        "delai": "2 to 4 working days"
+      }
+    },
+    {
+      "id": "ameex-45",
+      "villes": "autres",
+      "mode": "Ameex, au prix coûtant",
+      "delai": "2 à 5 jours ouvrés",
+      "frais": 45,
+      "gratuitDes": null,
+      "provisoire": false,
+      "en": {
+        "mode": "Ameex courier, at cost",
+        "delai": "2 to 5 working days"
+      }
+    }
+  ],
+  "retrait": {
+    "actif": false,
+    "nom": "Retrait à l’entrepôt, Casablanca",
+    "frais": 0,
+    "en": {
+      "nom": "Pick-up at the warehouse, Casablanca"
+    },
+    "_uitleg": "Afhalen kan niet (besluit K, 3 dec): alleen bezorging. actif: false."
+  },
+  "retourJours": 7,
+  "villes": [
+    "Casablanca",
+    "Marrakech",
+    "Rabat",
+    "Salé",
+    "Témara",
+    "Mohammédia",
+    "Kénitra",
+    "Tanger",
+    "Tétouan",
+    "Fès",
+    "Meknès",
+    "Agadir",
+    "Essaouira",
+    "El Jadida",
+    "Settat",
+    "Berrechid",
+    "Safi",
+    "Béni Mellal",
+    "Khouribga",
+    "Oujda",
+    "Taza",
+    "Nador",
+    "Al Hoceïma",
+    "Ifrane",
+    "Errachidia",
+    "Ouarzazate",
+    "Laâyoune",
+    "Dakhla",
+    "Autre ville"
+  ],
+  "en": {
+    "villes": [
+      "Casablanca",
+      "Marrakech",
+      "Rabat",
+      "Salé",
+      "Témara",
+      "Mohammédia",
+      "Kénitra",
+      "Tanger",
+      "Tétouan",
+      "Fès",
+      "Meknès",
+      "Agadir",
+      "Essaouira",
+      "El Jadida",
+      "Settat",
+      "Berrechid",
+      "Safi",
+      "Béni Mellal",
+      "Khouribga",
+      "Oujda",
+      "Taza",
+      "Nador",
+      "Al Hoceïma",
+      "Ifrane",
+      "Errachidia",
+      "Ouarzazate",
+      "Laâyoune",
+      "Dakhla",
+      "Other city"
+    ]
+  },
+  "poids": {
+    "_uitleg": "Ameex rekent een toeslag boven 5 kg (bedrag niet gepubliceerd). Geldt alleen buiten de eigen zone, voor rollen en doeken met een zijde vanaf coteCm. Blokkeert de bestelling niet.",
+    "coteCm": 100,
+    "note": "Grand format ou rouleau : un supplément de poids du transporteur peut s’ajouter, au prix coûtant. Nous vous le confirmons avant l’envoi.",
+    "en": {
+      "note": "Large size or roll: a courier weight surcharge may apply, at cost. We confirm it with you before dispatch."
+    }
+  }
+}

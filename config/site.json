@@ -1,0 +1,80 @@
+{
+  "_uitleg": "Algemene gegevens van de winkel. Pas hier contact, bedrijfsgegevens en koppelingen aan. Na een wijziging bouwt GitHub de site automatisch opnieuw.",
+  "nom": "Entrepôt des Arts",
+  "domaine": "https://entrepotdesarts.ma",
+  "whatsapp": "212633481636",
+  "telephone": "+212 633 481 636",
+  "email": "contact@entrepotdesarts.ma",
+  "horaires": "Lun–ven 9h00–18h00 · sam 9h00–13h00",
+  "ville": "Casablanca",
+  "adresseAffichee": "154, boulevard Bir Anzarane, Casablanca, Maroc",
+  "caravaggio": {
+    "_uitleg": "Het doek is van Caravaggio (Italië). Stempel (assets/img/caravaggio.svg, van de site van Caravaggio, 3 dec) alleen als kenmerk van het doek: À propos en fiche technique. Nooit op ons eigen etiket, niet in de footer. Noem Entrepôt des Arts nooit distributeur. logo = pad naar het bestand (leeg = alleen tekst).",
+    "logo": "/assets/img/caravaggio.svg"
+  },
+  "societe": {
+    "_uitleg": "Gegevens van de vennootschap (CGV en mentions légales, tekst 3 dec uit /mnt/project-files/bedrijf/). Zolang de inschrijving loopt staat 'en cours' bij RC/ICE/IF/patente en blijft 'statut' staan; daarna echte gegevens invullen en statut leegmaken. In de footer verschijnen RC en ICE pas als ze echt ingevuld zijn. Velden met [ ] laat de site weg (forme/capital) of vervangt hij door 'Le gérant de la société.' (directeur) en 'en cours' (cndp). Vul cndp in als 'n° D-…/2026'.",
+    "raisonSociale": "Entrepôt des Arts",
+    "formeJuridique": "[forme juridique]",
+    "rc": "en cours",
+    "ice": "en cours",
+    "if": "en cours",
+    "adresse": "154, boulevard Bir Anzarane, Casablanca, Maroc",
+    "cndp": "[à compléter]",
+    "directeurPublication": "[nom du gérant], gérant",
+    "hebergeur": "GitHub Pages – GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis",
+    "en": {
+      "raisonSociale": "Entrepôt des Arts",
+      "statut": "company being registered",
+      "formeJuridique": "[legal form]",
+      "capital": "[amount]",
+      "rc": "pending",
+      "ice": "pending",
+      "if": "pending",
+      "patente": "pending",
+      "adresse": "154 Boulevard Bir Anzarane, Casablanca, Morocco",
+      "cndp": "[to be completed]",
+      "directeurPublication": "[name of the manager], manager",
+      "hebergeur": "GitHub Pages – GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States"
+    },
+    "statut": "société en cours d’immatriculation",
+    "capital": "[montant]",
+    "patente": "en cours"
+  },
+  "commandes": {
+    "_uitleg": "formulaireUrl: elke bestelling gaat ook per e-mail (naast WhatsApp), via FormSubmit (formsubmit.co, gratis, geen account). De eerste bestelling stuurt een activatiemail naar het adres; pas na een klik op 'Activate' komen bestellingen binnen. Leeg = alleen WhatsApp.",
+    "formulaireUrl": "https://formsubmit.co/ajax/contact@entrepotdesarts.ma",
+    "prefixeNumero": "EDA",
+    "statuts": [
+      "Nouvelle",
+      "Confirmée",
+      "Expédiée",
+      "Livrée",
+      "Refusée"
+    ]
+  },
+  "paiement": {
+    "_uitleg": "virementEcoles: true zet voor scholen de keuze 'virement sur facture' aan (OPEN, K beslist).",
+    "livraison": true,
+    "virementEcoles": false
+  },
+  "mesure": {
+    "_uitleg": "Vul de ID's in om de Meta-pixel en Google Analytics aan te zetten. Ze laden pas na toestemming in de cookiemelding.",
+    "metaPixelId": "",
+    "googleAnalyticsId": ""
+  },
+  "banniere": {
+    "_uitleg": "Lanceringsaanbieding of mededeling bovenaan. actif: true om te tonen.",
+    "actif": false,
+    "texte": "",
+    "jusquAu": ""
+  },
+  "indexation": {
+    "_uitleg": "Zet op true zodra de site live gaat, dan mogen Google en anderen de pagina's opnemen.",
+    "autoriser": true
+  },
+  "en": {
+    "horaires": "Mon–Fri 9:00–18:00 · Sat 9:00–13:00",
+    "adresseAffichee": "154 Boulevard Bir Anzarane, Casablanca, Morocco"
+  }
+}

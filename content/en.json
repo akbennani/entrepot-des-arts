@@ -1,0 +1,642 @@
+{
+  "_uitleg": "All site texts in English (second language, the site lives under /en/). Same keys as fr.json; text between {braces} is filled in from config. Small HTML (<b>, <a>) is allowed. Links inside texts start with /en/.",
+  "langue": "en",
+  "locale": "en_GB",
+  "decimal": ".",
+  "direction": "ltr",
+  "barreHaut": "Delivery across Morocco · Cash on delivery",
+  "signature": "Painting canvases",
+  "menu": {
+    "toiles": "Canvases",
+    "matieres": "Linen & jute",
+    "rouleaux": "Rolls",
+    "ecoles": "Schools and studios",
+    "panier": "Basket",
+    "recherche": "Size, e.g. 40x50",
+    "surMesure": "Custom sizes"
+  },
+  "origine": "Stretched by hand in Morocco, with Nordic wood and Italian canvas.",
+  "caravaggio": "Caravaggio canvas, Italy",
+  "accueil": {
+    "titre": "Morocco’s canvas specialist",
+    "intro": "Italian canvas, stretched by hand on Nordic pine stretchers in our workshop in Morocco. Three ranges in {nFormats} sizes from {prixMin} DH, plus pure linen and jute. The more you take, the less each canvas costs.",
+    "description": "Morocco’s painting canvas specialist: stretched canvases, Italian canvas stretched by hand. {nFormats} sizes from {prixMin} DH, volume pricing, delivery across Morocco, cash on delivery.",
+    "cta": "See the canvases",
+    "ctaEcoles": "Schools and studios",
+    "staffelTitre": "Volume pricing, all sizes combined",
+    "staffelTexte": "The discount counts every canvas of the same range in your basket. Mix sizes: 15 canvases 30 × 40 and 15 canvases 40 × 50 make 30 canvases, so the class price.",
+    "gammesTitre": "Three ranges, the same sizes",
+    "gammesTexte": "Choose the canvas, then the size.",
+    "matieresTitre": "And for texture: pure linen and jute",
+    "matieresTexte": "Two special canvases, stretched or on the roll. The same volume pricing as our ranges.",
+    "ecolesTitre": "For schools and studios",
+    "ecolesTexte": "Class packs of 30 canvases, mixed sizes, invoice in the name of your institution. You order directly, like everyone else.",
+    "livraisonTitre": "Delivered to you, paid on delivery",
+    "livraisonPoints": [
+      "Casablanca and Marrakech: we deliver ourselves, {frais} DH, free delivery from {gratuitDes} DH.",
+      "Everywhere else in Morocco by Ameex courier, at cost: {fraisMin} to {fraisMax} DH depending on the city.",
+      "Pay cash on delivery. No account needed.",
+      "Returns within {jours} days if the canvas has not been used."
+    ],
+    "commentCommander": "Order online or on {whatsapp} · payment on delivery"
+  },
+  "matieres": {
+    "titre": "Linen & jute",
+    "intro": "Next to our three ranges in cotton and linen blend, two special canvases: pure linen and jute. The same Nordic pine stretcher, the same hand stretching, the same volume pricing."
+  },
+  "toiles": {
+    "titre": "Stretched canvases",
+    "intro": "Three ranges, the same {nFormats} sizes, the same 20 mm Nordic pine stretcher. Choose the range, then the size. For texture: pure linen and jute.",
+    "filtres": {
+      "gamme": "Range",
+      "forme": "Shape",
+      "taille": "Size",
+      "profondeur": "Depth",
+      "tout": "All",
+      "portrait": "Portrait",
+      "carre": "Square",
+      "petit": "Up to 50 cm",
+      "moyen": "51 to 90 cm",
+      "grand": "100 cm and up",
+      "reinitialiser": "Show all",
+      "resultats": "canvases"
+    },
+    "aPartirDe": "from {prix} at the box price",
+    "parPiece": "per canvas",
+    "groupes": {
+      "petit": "Small sizes",
+      "moyen": "Medium sizes",
+      "grand": "Large sizes"
+    },
+    "voirGamme": "See the whole {gamme} range",
+    "des": "from {prix} a canvas",
+    "tousFormatsTitre": "All sizes"
+  },
+  "produit": {
+    "choix": {
+      "1": "1 canvas",
+      "3": "Set of 3",
+      "carton": "Box of {n}",
+      "30": "Class pack 30"
+    },
+    "parPiece": "/ canvas",
+    "economie": "−{pct}%",
+    "quantite": "Quantity",
+    "ajouter": "Add to basket",
+    "ajoute": "Added to basket",
+    "aussiEn": "Also in",
+    "specs": "Specifications",
+    "livraison": "Delivery and payment",
+    "faq": "Frequently asked questions",
+    "whatsapp": "Order on WhatsApp",
+    "remiseInfo": "The discount counts all your {gamme} canvases, all sizes combined.",
+    "champs": {
+      "gamme": "Range",
+      "format": "Size",
+      "toile": "Canvas",
+      "composition": "Composition",
+      "grammage": "Weight",
+      "apprêt": "Priming",
+      "grain": "Texture",
+      "chassis": "Stretcher",
+      "profondeur": "Depth",
+      "traverse": "Crossbar",
+      "origine": "Origin",
+      "reference": "Reference",
+      "carton": "Box"
+    },
+    "origineFiche": "Canvas: Caravaggio, Italy · Stretcher: Nordic pine · Stretching: by hand, in our workshop in Morocco",
+    "chassisTexte": "Nordic pine, kiln-dried and straight",
+    "traverseOui": "Yes",
+    "traverseNon": "No (from 100 cm)",
+    "galerie": {
+      "trame": "The canvas texture",
+      "cote": "The edge: 20 mm",
+      "dos": "The back: staples and crossbar",
+      "cotes": "Dimensions",
+      "contenu": "What is in the box"
+    },
+    "contenuCarton": "{n} {gamme} canvases {format} cm, packed in a closed kraft box.",
+    "provisoire": "Prices being confirmed: they may still change.",
+    "demanderPrix": "Ask for the price",
+    "surDemande": "Price on request",
+    "demandeTexte": "Choose the size and the number of canvases: the WhatsApp message is ready, you only need to send it. We reply the same day.",
+    "format": "Size",
+    "nombre": "Number of canvases",
+    "prixProvisoire": "Provisional price",
+    "prixProvisoireLong": "Provisional price: the roll price may still change.",
+    "confiance": "Cash on delivery · Returns within {jours} days · Same-day reply on WhatsApp",
+    "ecolesLien": "Ordering for a school? See the class packs →",
+    "traverseCourt": "centre crossbar",
+    "autresFormats": "Other sizes",
+    "tousFormats": "all sizes",
+    "ouWhatsapp": "or on WhatsApp"
+  },
+  "rouleaux": {
+    "titre": "Canvas on the roll",
+    "intro": "Five Caravaggio canvases on 2.10 m wide rolls, to stretch yourself. Essentiel and Atelier are sold by the full 10 m roll. Maître, pure linen and jute: price on request, also by the metre.",
+    "demandeTexte": "Enter the number of metres: the WhatsApp message is ready, you only need to send it. We also sell by the metre, from 1 m. Reply the same day.",
+    "metres": "Metres",
+    "rouleaux": "Number of rolls",
+    "largeur": "Width",
+    "parRouleau": "per {m} m roll",
+    "rouleauTexte": "Sold by the full roll: {m} m long, {l} m wide. For another length, write to us on WhatsApp."
+  },
+  "panier": {
+    "titre": "Your basket",
+    "vide": "Your basket is empty.",
+    "continuer": "Continue shopping",
+    "sousTotal": "Subtotal",
+    "remises": "Discounts",
+    "livraison": "Delivery",
+    "livraisonCalculee": "depends on the city",
+    "total": "Total",
+    "commander": "Order online",
+    "whatsapp": "Order on WhatsApp",
+    "supprimer": "Remove",
+    "encore": "{n} more {gamme} canvas{s} for the {palier} (−{pct}%)",
+    "palierAtteint": "{palier}: −{pct}% on your {n} {gamme} canvases",
+    "livraisonInfo": "Delivery: Casablanca and Marrakech {frais} DH, free from {gratuitDes} DH · elsewhere in Morocco {fraisMin} to {fraisMax} DH, at cost.",
+    "encoreGratuit": "{montant} more for free delivery in Casablanca and Marrakech.",
+    "memePrix": "WhatsApp or online: same price, payment on delivery.",
+    "ville": "Delivery city",
+    "resume": "{n} item{s} · Total {total}",
+    "versBoutons": "Order",
+    "totalHors": "Total excl. delivery",
+    "resumeHors": "{n} item{s} · {total} excl. delivery"
+  },
+  "commande": {
+    "titre": "Checkout",
+    "intro": "One page, no account. We call you or write on WhatsApp to confirm before dispatch.",
+    "nom": "Full name",
+    "telephone": "Phone",
+    "telephoneAide": "To confirm the order and the delivery. Foreign number: with the country code, e.g. +44 7700 900123.",
+    "ville": "City",
+    "adresse": "Address",
+    "remarque": "Note (optional)",
+    "mode": "Delivery",
+    "etablissement": "I need an invoice in the name of an institution (ICE)",
+    "nomEtablissement": "Name of the institution",
+    "ice": "ICE (if you have one)",
+    "factureInfo": "The invoice will be made out to the institution.",
+    "paiement": "Payment",
+    "paiementLivraison": "Cash on delivery",
+    "paiementVirement": "Bank transfer on invoice (institutions)",
+    "cgv": "By confirming, you accept our <a href=\"{cgv}\">terms and conditions of sale</a>.",
+    "confirmer": "Confirm the order on WhatsApp",
+    "confirmerWhatsapp": "Confirm the order on WhatsApp",
+    "envoi": "Sending…",
+    "erreur": "The order could not be sent. Try again or send it on WhatsApp.",
+    "requis": "Please fill in this field.",
+    "telInvalide": "Invalid number. Examples: 06 12 34 56 78 or +44 7700 900123.",
+    "cgvRequis": "Please accept the terms and conditions.",
+    "iceAide": "15 digits, shown on your invoices.",
+    "iceInvalide": "The ICE has 15 digits.",
+    "paiementMessage": "cash on delivery"
+  },
+  "merci": {
+    "titre": "Thank you!",
+    "texte": "We have received your order <b>{numero}</b>. Send the WhatsApp message as well: we confirm it faster, before dispatch.",
+    "texteWhatsapp": "Your order <b>{numero}</b> is ready in WhatsApp. Tap Send to confirm it. WhatsApp did not open? Use the button below.",
+    "suivre": "Follow up on WhatsApp",
+    "retour": "Back to the home page",
+    "titreWhatsapp": "Last step: send the WhatsApp message",
+    "voirMessage": "Show the message",
+    "envoyer": "Send on WhatsApp"
+  },
+  "ecoles": {
+    "titre": "Schools and studios",
+    "intro": "For art schools, high schools, associations and studios. The same prices for everyone: the more you take, the lower the price per canvas.",
+    "points": [
+      "<b>Class pack 30</b>: 30 Essentiel canvases, mixed sizes if you like, at the class price (−{pct3}%).",
+      "<b>Invoice</b> in the name of your institution, with your ICE if you have one. Simply tick “I need an invoice”.",
+      "<b>Delivery to the school</b> by our own team in Casablanca and Marrakech; elsewhere in Morocco by Ameex courier, at cost ({fraisMin} to {fraisMax} DH).",
+      "<b>A question?</b> Write to us on WhatsApp, we reply the same day."
+    ],
+    "packsTitre": "Packs ready to order",
+    "packs": [
+      {
+        "nom": "Mixed class pack",
+        "texte": "10 canvases 30 × 40, 10 canvases 40 × 50, 10 canvases 50 × 70",
+        "lignes": [
+          [
+            "essentiel",
+            "30x40",
+            10
+          ],
+          [
+            "essentiel",
+            "40x50",
+            10
+          ],
+          [
+            "essentiel",
+            "50x70",
+            10
+          ]
+        ]
+      },
+      {
+        "nom": "Class pack 40×50",
+        "texte": "30 canvases 40 × 50",
+        "lignes": [
+          [
+            "essentiel",
+            "40x50",
+            30
+          ]
+        ]
+      },
+      {
+        "nom": "Beginners’ pack",
+        "texte": "15 canvases 24 × 30, 15 canvases 30 × 40",
+        "lignes": [
+          [
+            "essentiel",
+            "24x30",
+            15
+          ],
+          [
+            "essentiel",
+            "30x40",
+            15
+          ]
+        ]
+      }
+    ],
+    "ajouterPack": "Add the pack",
+    "remiseNote": "The discount counts every canvas of the same range in the basket, all sizes combined.",
+    "parToile": "that is {prix} a canvas",
+    "whatsapp": "Hello Entrepôt des Arts, I would like to order for an institution.",
+    "surMesure": {
+      "titre": "A custom order for your institution",
+      "texte": "A pack with other sizes or quantities, large canvases for a class project or an exhibition, an exact size: tell us what you need and we will reply with a price the same day.",
+      "lien": "Custom-size canvases →",
+      "bouton": "Ask for the price on WhatsApp",
+      "message": "Hello Entrepôt des Arts, I am ordering for an institution and would like a price for: "
+    }
+  },
+  "quelleToile": {
+    "titre": "Which canvas to choose?",
+    "intro": "Three canvases, the same sizes, the same stretcher. What changes: the weight and the material of the canvas.",
+    "conseil": [
+      "<b>Just starting, teaching, or painting a lot?</b> Essentiel.",
+      "<b>Working in thick layers or with a knife?</b> Atelier, heavier.",
+      "<b>Portrait, oil, a piece that has to last?</b> Maître, in linen blend.",
+      "<b>Looking for a specific texture?</b> Pure linen or jute, under <a href=\"/en/matieres/\">linen &amp; jute</a>."
+    ],
+    "glisser": "Swipe the table to compare the three ranges →"
+  },
+  "livraisonPage": {
+    "titre": "Delivery and payment",
+    "intro": "We deliver everywhere in Morocco. Outside Casablanca and Marrakech, delivery is charged at cost, with no margin. You pay on delivery, in cash.",
+    "paiementTitre": "Payment",
+    "paiementTexte": "Cash on delivery. Before dispatch, we call you or write on WhatsApp to confirm the order.",
+    "retourTitre": "Returns",
+    "retourTexte": "Returns are possible within {jours} days if the canvas has not been used and is in its packaging. Write to us on WhatsApp or by e-mail."
+  },
+  "aPropos": {
+    "titre": "About us",
+    "intro": "We specialise in painting canvas and that is all we do: Italian Caravaggio canvas, Nordic pine stretchers, stretched by hand in Morocco, every canvas checked. Not sure which canvas to choose? We advise you on WhatsApp.",
+    "sections": [
+      [
+        "The canvas: Caravaggio, Italy",
+        "Our canvas comes from Caravaggio, in Italy: cotton, linen blend, pure linen and jute. It is woven and primed in Italy, ready for oil and acrylic. Each range is a specific article: Essentiel no. 531, Atelier no. 501, Maître no. 516, pure linen no. 510, jute no. 508."
+      ],
+      [
+        "The stretcher: Nordic pine",
+        "The stretcher bars are Nordic pine, kiln-dried and straight, so they barely move. Depth 20 mm. From 100 cm on a side, a crossbar keeps the canvas taut."
+      ],
+      [
+        "The stretching: by hand, in Morocco",
+        "We stretch every canvas by hand in our workshop in Morocco, staple it at the back and check each one before packing it."
+      ]
+    ],
+    "texte": [
+      "Stretched by hand in Morocco, with Nordic wood and Italian canvas."
+    ],
+    "h1": "Morocco’s canvas specialist",
+    "lead": "Painting canvases are all we make: Italian canvas, Nordic pine stretchers, stretched by hand in Morocco. Not sure which canvas to choose? We advise you on WhatsApp.",
+    "livraison": [
+      "Shipped in a box, anywhere in Morocco",
+      "Every order leaves packed in a closed box. Payment on delivery, in cash."
+    ],
+    "rassurance": "Payment on delivery · Returns within {jours} days · Delivery anywhere in Morocco",
+    "ecolesLien": "Ordering for a school? Class packs and invoice with ICE →",
+    "conseil": "Advice on WhatsApp",
+    "message": "Hello, I’m hesitating between two canvases: ",
+    "altChassis": "Back of a canvas: 20 mm Nordic pine stretcher with a crossbar",
+    "altAgrafes": "Back of a hand-stretched canvas, stapled to the stretcher",
+    "altCarton": "Closed kraft box with the Entrepôt des Arts label",
+    "preuvesCourt": [
+      "Italian canvas, woven and primed in Italy",
+      "Nordic pine stretcher, 20 mm",
+      "Stretched by hand in Morocco"
+    ],
+    "boutonAccueil": "How we make our canvases",
+    "titreAccueil": "Our canvases, from Italy to our workshop"
+  },
+  "contact": {
+    "titre": "Contact",
+    "intro": "The fastest way: WhatsApp. We reply the same day.",
+    "formTitre": "Write a message",
+    "nom": "Name",
+    "message": "Message",
+    "envoyer": "Send on WhatsApp",
+    "adresse": "Address",
+    "siteOnly": "Online shop only: no store and no pick-up, we deliver everywhere in Morocco."
+  },
+  "faq": [
+    {
+      "q": "How do I pay?",
+      "r": "Cash on delivery. No card, no account needed."
+    },
+    {
+      "q": "How much is delivery?",
+      "r": "Casablanca and Marrakech: {frais} DH, free delivery from {gratuitDes} DH. Elsewhere in Morocco: by Ameex courier, at cost, {fraisMin} to {fraisMax} DH depending on the city. We take no margin on delivery."
+    },
+    {
+      "q": "How does volume pricing work?",
+      "r": "We count every canvas of the same range in the basket, all sizes combined. From {min1} canvases: −{pct1}%. From {min2}: −{pct2}%. From {min3}: −{pct3}%."
+    },
+    {
+      "q": "Can I mix sizes?",
+      "r": "Yes. 5 canvases 30 × 40 and 5 canvases 40 × 50 make 10 Essentiel canvases, so the box price."
+    },
+    {
+      "q": "What is the difference between the ranges?",
+      "r": "The weight and the material of the canvas. Essentiel: cotton 280 g/m². Atelier: cotton 330 g/m², denser. Maître: linen blend 390 g/m² (40% linen, 60% cotton), double primed. The same stretcher for all. Separately: pure linen and jute."
+    },
+    {
+      "q": "Are the canvases ready to paint?",
+      "r": "Yes. They are primed (2 coats), for oil and acrylic."
+    },
+    {
+      "q": "Can I return a canvas?",
+      "r": "Yes, within {jours} days, if it has not been used and is in its packaging."
+    },
+    {
+      "q": "Do you invoice schools?",
+      "r": "Yes. Tick “I am ordering for an institution” and enter its name and ICE."
+    }
+  ],
+  "pied": {
+    "texte": "Morocco’s canvas specialist. Painting canvases stretched by hand.",
+    "liens": "Information",
+    "aide": "Help",
+    "cgv": "Terms and conditions of sale",
+    "mentions": "Legal notice",
+    "confidentialite": "Privacy",
+    "copyright": "© {annee} Entrepôt des Arts"
+  },
+  "cookies": {
+    "texte": "We use audience measurement cookies to improve the site. You can refuse.",
+    "accepter": "Accept",
+    "refuser": "Refuse"
+  },
+  "whatsapp": {
+    "bouton": "WhatsApp",
+    "bonjour": "Hello Entrepôt des Arts",
+    "produit": "Hello, I would like {n} {gamme} canvas{s} {format}.",
+    "demandeToile": "Hello, I would like the price of {n} stretched {gamme} canvas{s} {format}.",
+    "demandeRouleau": "Hello, I would like the price of {gamme} canvas on the roll (2.10 m wide): {n} m.",
+    "panier": "Hello Entrepôt des Arts, I would like to order:",
+    "commande": "New order {numero}"
+  },
+  "legal": {
+    "avertissement": "",
+    "cgv": [
+      [
+        "1. The seller",
+        "The website entrepotdesarts.ma is operated by **{raisonSociale}**{identite}.\nRegistered office: {adresse}.\nRC: {rc} · ICE: {ice} · IF: {if} · Patente: {patente}.\nContact: {email} · {telephone} (phone and WhatsApp), Monday to Friday 9 am to 6 pm, Saturday 9 am to 1 pm."
+      ],
+      [
+        "2. Scope",
+        "These terms apply to every order placed on the website, on WhatsApp or by phone, by an individual or by an institution (school, studio, company). By ordering, you accept them."
+      ],
+      [
+        "3. Products",
+        "We sell stretched canvases, custom-size canvases and canvas rolls. The specifications (composition, weight, size, stretcher) are shown on each product page. Photos are for illustration; slight differences in shade are possible."
+      ],
+      [
+        "4. Prices and discounts",
+        "Prices are in dirhams (DH), all taxes included, excluding delivery. Delivery costs are shown before you confirm the order.\nQuantity discounts apply automatically per range, sizes mixed: −{pct1}% from {min1} canvases, −{pct2}% from {min2}, −{pct3}% from {min3}. They do not apply to rolls.\nThe price that applies is the one shown when you order. The price of custom sizes and rolls on request is given to you before you order."
+      ],
+      [
+        "5. Order",
+        "You order without an account, through the website form or on WhatsApp. We call or message you to confirm the order, the address and the total. **The order is binding after this confirmation.** If an item is not available, we tell you before dispatch and you can change or cancel the order free of charge."
+      ],
+      [
+        "6. Payment",
+        "Payment is made **on delivery, in cash**, to the courier. No payment is asked when you order.\nInstitutions: an invoice in the name of the institution (with its ICE if it has one) is provided on request."
+      ],
+      [
+        "7. Delivery",
+        "We only deliver to your home or institution, anywhere in Morocco. There is no pick-up.\n- **Casablanca and Marrakech**: delivered by our own team within 24 to 48 h, {frais} DH, free from {gratuitDes} DH.\n- **Other cities**: by a partner courier, at cost ({fraisMin} to {fraisMax} DH depending on the city), within 2 to 5 working days.\n- **Large sizes and rolls outside Casablanca and Marrakech**: a courier weight surcharge may apply, at cost. We confirm it before dispatch; you may then cancel free of charge.\nLead times start from the order confirmation and are indicative. If delivery is more than 7 days late on the announced time, you may cancel the order free of charge.\n**On receipt**, check the parcel in front of the courier. If it is damaged, tell the courier and send us a photo on WhatsApp within 48 hours.\n**Refused parcel**: if a confirmed parcel is refused without a valid reason, we may ask for advance payment on later orders."
+      ],
+      [
+        "8. Right of withdrawal and returns",
+        "Under article 36 of law 31-08, you have **{jours} days from delivery** to withdraw, without giving a reason.\n- Tell us on WhatsApp or by e-mail before returning anything.\n- Canvases must be new, unused (not primed, not painted) and in their packaging.\n- Return costs are yours, unless the product is defective or does not match the order.\n- We refund the price paid, including the original delivery, within 15 days of receiving the return, by bank transfer or in cash.\n**Exception**: custom-size canvases and roll cuts to your dimensions are made to your specifications and cannot be returned (article 38 of law 31-08), unless defective."
+      ],
+      [
+        "9. Warranty and defective products",
+        "Our products carry the legal warranty against defects. Torn canvas, broken or warped stretcher, wrong size: write to us within 48 hours with a photo. We replace or refund the product, return costs on us."
+      ],
+      [
+        "10. Business customers",
+        "For institutions and professionals, articles 8 and 9 apply in the same way. Specific terms agreed in writing (price, lead time, payment) take precedence over these terms."
+      ],
+      [
+        "11. Personal data",
+        "We use your data only to process and deliver your order. See the Privacy page (law 09-08)."
+      ],
+      [
+        "12. Complaints and disputes",
+        "For any complaint: {email} or {telephone}. We reply within 48 working hours.\nThese terms are governed by Moroccan law. Failing an amicable agreement, the dispute goes to the competent court; for a consumer, in line with law 31-08, the court of their home or of the place where the damage occurred."
+      ]
+    ],
+    "mentions": [
+      [
+        "Publisher",
+        "**{raisonSociale}**{identite}.\nRegistered office: {adresse}.\nRC: {rc} · ICE: {ice} · IF: {if}.\nE-mail: {email} · Phone: {telephone}."
+      ],
+      [
+        "Publication director",
+        "{directeurPublication}"
+      ],
+      [
+        "Hosting",
+        "{hebergeur}"
+      ],
+      [
+        "Personal data",
+        "Data collected through the website is processed in line with law 09-08. CNDP declaration: {cndp}. Rights of access, correction and objection: {email}."
+      ],
+      [
+        "Intellectual property",
+        "The texts, logos, drawings and photos on this website belong to Entrepôt des Arts. Any reproduction without written consent is prohibited."
+      ]
+    ],
+    "confidentialite": [
+      [
+        "Data controller",
+        "{raisonSociale}, {adresse}. CNDP declaration: {cndp}."
+      ],
+      [
+        "Data collected",
+        "To process your order: name, phone, city, address, note, and for institutions the name and ICE. This data is used only to confirm, deliver and invoice the order. They reach us by WhatsApp and by e-mail (form delivery service FormSubmit)."
+      ],
+      [
+        "Retention period",
+        "Order data is kept for the legal retention period of accounting records."
+      ],
+      [
+        "Cookies",
+        "The basket is stored in your browser. Audience measurement cookies (Meta, Google) are only set with your consent."
+      ],
+      [
+        "Your rights",
+        "In accordance with law 09-08, you have the right to access, correct and object. Write to {email}."
+      ]
+    ],
+    "ontbreekt": {
+      "formeCapital": "{formeJuridique} with a share capital of {capital} DH",
+      "directeur": "The company’s manager.",
+      "cndp": "pending"
+    }
+  },
+  "page404": {
+    "titre": "Page not found",
+    "texte": "This page does not exist or no longer exists."
+  },
+  "surMesure": {
+    "titre": "Custom-size canvases",
+    "intro": "Any size, stretched by hand in our workshop in Morocco. Choose the canvas and the size: the price appears right away.",
+    "bloc": "Need another size? We stretch any size by hand, on request.",
+    "lien": "Ask for a custom-size canvas →",
+    "largeur": "Width (cm)",
+    "hauteur": "Height (cm)",
+    "gamme": "Canvas",
+    "nombre": "Number of canvases",
+    "remarque": "Note (optional)",
+    "envoyer": "Send on WhatsApp",
+    "email": "or by e-mail",
+    "message": "Hello, I would like the price of {n} custom-size canvas{s}: {l} × {h} cm, {gamme} canvas.",
+    "points": [
+      "The same Nordic pine stretcher, with a crossbar from 100 cm.",
+      "For a larger size or a special request, write to us: reply within 24 h.",
+      "Delivery across Morocco, cash on delivery."
+    ],
+    "etapeToile": "1. The canvas",
+    "etapeDimension": "2. The size (cm)",
+    "etapeNombre": "3. Number of canvases",
+    "exemple": "e.g. {n}",
+    "attente": "Enter the width and height to see the price.",
+    "indicatif": "Indicative price. We confirm it on WhatsApp before we stretch your canvases.",
+    "standard": "This size exists as a standard {gamme} canvas, at {prix} per canvas.",
+    "standardLien": "See the standard size →",
+    "tropPetit": "Minimum {min} cm per side.",
+    "tropGrand": "Above {court} × {long} cm, we work out the price for you.",
+    "demander": "Ask for the price on WhatsApp",
+    "commanderWa": "Order on WhatsApp",
+    "messageCommande": "Hello, I would like to order {n} custom-size canvas{s}: {l} × {h} cm, {gamme} canvas. Indicative price on the website: {prix} per canvas, {total} in total.",
+    "nomPanier": "{gamme} {l} × {h} cm, custom size",
+    "remise": "The same discount as our standard sizes: −{pct1}% from {min1} canvases, −{pct2}% from {min2}, −{pct3}% from {min3} (same range, all sizes combined)."
+  },
+  "ui": {
+    "_uitleg": "Short texts used by the build (menu, tables, basket buttons). {braces} are filled in.",
+    "langueAutre": "Français",
+    "langueAutreCourt": "FR",
+    "menuPrincipal": "Main menu",
+    "menu": "Menu",
+    "allerContenu": "Skip to content",
+    "filAriane": "Breadcrumb",
+    "accueil": "Home",
+    "niveau": "level {n} of 3",
+    "titreAccueil": "Painting canvases · Morocco’s canvas specialist",
+    "populaires": "The most popular sizes",
+    "tousFormats": "All {n} sizes",
+    "altAtelier": "Pine stretchers in the workshop",
+    "altChassis": "Stretchers ready for canvas",
+    "toilesDe": "{gamme} canvases",
+    "toileNom": "{nom} canvas",
+    "enRouleau": "{gamme} on the roll",
+    "enRouleauLien": "{gamme} on the roll →",
+    "enRouleauLargeurLien": "{gamme} on the roll ({l} m) →",
+    "surChassisLien": "{gamme} stretched →",
+    "toileEnRouleau": "{gamme} canvas on the roll",
+    "rouleauNom": "{gamme} roll",
+    "longueurRouleau": "Roll length",
+    "moins": "Less",
+    "plus": "More",
+    "quantite": "Quantity",
+    "numero": "no.",
+    "italie": "Italy",
+    "metaProduit": "{gamme} canvas {format} cm: {prix} a canvas, cheaper from {min}. {toile}, {mm} mm pine stretcher. Delivery across Morocco, cash on delivery.",
+    "jsonldProduit": "{accroche} {toile}, {mm} mm pine stretcher.",
+    "metaRouleauDemande": "{accroche} Width {l} m. Price on request.",
+    "metaRouleau": "{accroche} {m} m roll, {l} m wide.",
+    "prixProvisoires": "Provisional prices",
+    "faqCourt": "FAQ",
+    "comparer": {
+      "pourQui": "For whom",
+      "toile": "Canvas",
+      "composition": "Composition",
+      "grammage": "Weight",
+      "apprêt": "Priming",
+      "grain": "Texture",
+      "chassis": "Stretcher",
+      "chassisValeur": "Nordic pine {mm} mm",
+      "formats": "Sizes",
+      "prix4050": "Price 40 × 50",
+      "packClasse": "Class price (from 30)",
+      "oui": "Yes",
+      "voir": "See {gamme}",
+      "provisoire": "(provisional)"
+    },
+    "livraison": {
+      "ou": "Where",
+      "comment": "How",
+      "delai": "Lead time",
+      "frais": "Cost",
+      "resteMaroc": "Rest of Morocco",
+      "et": " and ",
+      "gratuitDes": ", free from {prix}",
+      "aConfirmer": "(to be confirmed)",
+      "retraitComment": "You come to us",
+      "retraitDelai": "By appointment",
+      "gratuit": "Free",
+      "virgule": ", "
+    },
+    "faqTitre": "Frequently asked questions",
+    "email": "E-mail",
+    "telephone": "Phone",
+    "livraisonAdresse": "Delivery to your address",
+    "gratuitCourt": "free",
+    "app": {
+      "gratuite": "Free",
+      "gratuiteSuffixe": " · free",
+      "aConfirmer": "(to be confirmed)",
+      "plusLivraison": " + delivery",
+      "avecVos": "(with your {n} {gamme} canvas{s} in the basket)",
+      "a": "at",
+      "nom": "Name",
+      "telephone": "Phone",
+      "ville": "City",
+      "retrait": "Pick-up",
+      "adresse": "Address",
+      "etablissement": "Institution",
+      "remarque": "Note",
+      "paiement": "Payment",
+      "sujetSurMesure": "Custom size",
+      "s": "es",
+      "moins": "Less",
+      "plus": "More",
+      "quantite": "Quantity",
+      "ref": "Ref.",
+      "parToile": "per canvas",
+      "parRouleau": "per roll",
+      "client": "Customer"
+    }
+  }
+}

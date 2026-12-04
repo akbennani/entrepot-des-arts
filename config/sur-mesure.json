@@ -1,0 +1,24 @@
+{
+  "_uitleg": "Prijscalculator op /sur-mesure/. Indicatieve prijs per doek op spieraam, op maat. Zelfde rekenregel als de vaste maten (prijzen.md, 3 dec), plus een opslag voor maatwerk. Stappen: (1) Essentiel = fixe + parCm2 × breedte × hoogte; (2) andere lijnen + (stofindex − 1) × prixToileCm2 × (breedte + rabatCm) × (hoogte + rabatCm), minstens plusValueMin DH; (3) opslag sur mesure: + opslagPct %, minstens opslagMin DH; (4) naar boven afronden op arrondi DH; (5) staffel uit remises.json (prijs per stuk, afgerond op hele DH). Buiten de grenzen: geen prijs, knop 'Demander le prix'.",
+  "actif": true,
+  "base": { "fixe": 25, "parCm2": 0.022 },
+  "prixToileCm2": 0.0104,
+  "rabatCm": 10,
+  "plusValueMin": 5,
+  "indices": {
+    "_uitleg": "Stofindex = rolprijs van de lijn ÷ rolprijs Essentiel 531 (prijzen.md).",
+    "essentiel": 1,
+    "atelier": 1.256,
+    "jute": 1.502,
+    "maitre": 1.913,
+    "lin-pur": 2.963
+  },
+  "opslagPct": 15,
+  "opslagMin": 10,
+  "_opslag": "VOORSTEL voor K: +15 % voor maatwerk (spieraam op maat zagen, apart opspannen), minstens 10 DH per doek.",
+  "arrondi": 5,
+  "minCm": 15,
+  "maxCoteCourtCm": 200,
+  "maxCoteLongCm": 250,
+  "_grenzen": "Kortste zijde max. 200 cm (rol 210 cm min de omslag), langste zijde max. 250 cm. Groter of kleiner dan minCm: geen prijs, 'Demander le prix' via WhatsApp."
+}
