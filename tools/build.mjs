@@ -180,7 +180,7 @@ const sitemap = [];
 const ajouter = (chemin, opts) => { page(chemin, opts); sitemap.push(chemin); };
 // Achterkant van een doek (châssis met traverse of met nietjes), getekend; gebruikt op home en À propos.
 // Sfeerfoto's (echte foto's, geen tekeningen): webp in twee breedtes, alt uit content (t.sfeer).
-const SFEER = { atelier: [1600, 900], werkbank: [1536, 1024], rollen: [1536, 1024] };
+const SFEER = { atelier: [1600, 900], werkbank: [1536, 1024] };
 const sfeer = (n, sizes, lazy = true) => { const [w, h] = SFEER[n]; return `<img class="sfeer" src="${asset(`/assets/img/sfeer/${n}-1600.webp`)}" srcset="${asset(`/assets/img/sfeer/${n}-800.webp`)} 800w, ${asset(`/assets/img/sfeer/${n}-1600.webp`)} ${w}w" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(t.sfeer[n])}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'}>`; };
 const FICHIER_DONNEES = LANGUE === 'fr' ? '/assets/donnees.js' : `/assets/donnees-${LANGUE}.js`;
 
@@ -361,7 +361,7 @@ ${blocSurMesure()}</div>`,
 // Rollen
 ajouter('/rouleaux/', {
   titre: t.rouleaux.titre, description: t.rouleaux.intro,
-  corps: `<div class="banniere-sfeer">${sfeer('rollen', '(max-width:1200px) 100vw, 1200px')}</div><div class="wrap">${fil([[t.rouleaux.titre]])}<h1>${esc(t.rouleaux.titre)}</h1><p class="lead">${esc(t.rouleaux.intro)}</p>
+  corps: `<div class="wrap">${fil([[t.rouleaux.titre]])}<h1>${esc(t.rouleaux.titre)}</h1><p class="lead">${esc(t.rouleaux.intro)}</p>
 <div class="grille">${rouleaux.map(r => { const L = LG[r.ligne]; return `<a class="tuile" href="${lien(r.url)}"><div class="tuile-img">${visuelRol(L)}</div><div class="tuile-txt">${pastille(L)}<h3>${esc(L.nom)}<small> · ${dec(r.largeur)} m</small></h3>${r.surDemande ? `<p class="prix">${esc(t.produit.surDemande)}</p>` : `<p class="prix">${dh(r.prixRouleau)} <small>${esc(remplir(t.rouleaux.parRouleau, { m: r.longueur }))}</small></p>${r.provisoire ? `<p class="mini-prov">${esc(t.produit.prixProvisoire)}</p>` : ''}`}</div></a>`; }).join('')}</div></div>`,
 });
 for (const r of rouleaux) {

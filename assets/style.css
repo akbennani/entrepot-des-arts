@@ -442,7 +442,9 @@ details[open]>summary::after{content:"−"}
 .sfeer{display:block;width:100%;height:auto}
 .sfeer-cadre .sfeer{border-radius:2px}
 .apropos-carav.sfeer-cadre .sfeer{max-width:none}
-.strook-sfeer .sfeer{height:clamp(240px,38vw,520px);object-fit:cover;object-position:70% 60%}
-.banniere-sfeer .sfeer{max-width:1200px;margin:0 auto;height:clamp(200px,34vw,440px);object-fit:cover;object-position:50% 50%}
+.strook-sfeer .sfeer{height:clamp(200px,22vw,300px);object-fit:cover;object-position:70% 60%}
+@media(max-width:760px){.strook-sfeer{display:none}}
+.pack h3{margin-top:18px}
+.preuve:has(.preuve-img:empty){grid-template-columns:1fr}.preuve-img:empty{display:none}
 .preuve-img .sfeer{max-width:200px}
 @media(max-width:760px){.apropos-tete .apropos-img.sfeer-cadre{max-width:none}.preuve-img .sfeer{max-width:none}}
