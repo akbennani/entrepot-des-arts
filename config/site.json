@@ -76,5 +76,7 @@
   "en": {
     "horaires": "Mon–Fri 9:00–18:00 · Sat 9:00–13:00",
     "adresseAffichee": "154 Boulevard Bir Anzarane, Casablanca, Morocco"
-  }
+  },
+  "staffelStijl": "echelle",
+  "_staffelStijl": "'echelle' = prijsladder (prijs per doek die zakt, gekozen door K 4 dec) of 'blokken' = −7/−15/−20 %-blokken."
 }
