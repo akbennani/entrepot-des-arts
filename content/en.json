@@ -469,7 +469,7 @@
       ],
       [
         "Personal data",
-        "Data collected through the website is processed in line with law 09-08. CNDP declaration no. {cndp}. Rights of access, correction and objection: {email}."
+        "Data collected through the website is processed in line with law 09-08. CNDP declaration: {cndp}. Rights of access, correction and objection: {email}."
       ],
       [
         "Intellectual property",
@@ -479,7 +479,7 @@
     "confidentialite": [
       [
         "Data controller",
-        "{raisonSociale}, {adresse}. CNDP declaration no. {cndp}."
+        "{raisonSociale}, {adresse}. CNDP declaration: {cndp}."
       ],
       [
         "Data collected",
@@ -499,8 +499,8 @@
       ]
     ],
     "ontbreekt": {
-      "formeCapital": "{formeJuridique} with a share capital of {capital} DH",
-      "directeur": "The company’s manager",
+      "formeCapital": "{formeJuridique} with a share capital of {capital} DH",
+      "directeur": "The company’s manager.",
       "cndp": "pending"
     }
   },

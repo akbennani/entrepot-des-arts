@@ -467,7 +467,7 @@
       ],
       [
         "Données personnelles",
-        "Les données collectées via le site sont traitées conformément à la loi 09-08. Déclaration CNDP n° {cndp}. Droits d’accès, de rectification et d’opposition : {email}."
+        "Les données collectées via le site sont traitées conformément à la loi 09-08. Déclaration CNDP : {cndp}. Droits d’accès, de rectification et d’opposition : {email}."
       ],
       [
         "Propriété intellectuelle",
@@ -477,7 +477,7 @@
     "confidentialite": [
       [
         "Responsable du traitement",
-        "{raisonSociale}, {adresse}. Déclaration CNDP n° {cndp}."
+        "{raisonSociale}, {adresse}. Déclaration CNDP : {cndp}."
       ],
       [
         "Données collectées",
@@ -497,8 +497,8 @@
       ]
     ],
     "ontbreekt": {
-      "formeCapital": "{formeJuridique} au capital de {capital} DH",
-      "directeur": "Le gérant de la société",
+      "formeCapital": "{formeJuridique} au capital de {capital} DH",
+      "directeur": "Le gérant de la société.",
       "cndp": "en cours"
     }
   },

@@ -433,5 +433,7 @@ details[open]>summary::after{content:"−"}
 /* live-klaar: op de telefoon blijft "Ajouter au panier" onderaan in beeld zolang je bij de keuze bent */
 @media(max-width:760px){
 .page-produit .ajout{position:sticky;bottom:0;z-index:5;background:#fff;margin-left:calc(-1*max(4vw,16px));margin-right:calc(-1*max(4vw,16px));padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--ligne);box-shadow:0 -6px 16px rgba(20,24,60,.06)}
+.page-produit .ajout{margin-top:18px}
+.page-produit .ajout .btn{font-size:15px;padding-left:12px;padding-right:12px;white-space:nowrap}
 .page-produit .ajout label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 }

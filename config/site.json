@@ -13,7 +13,7 @@
     "logo": "/assets/img/caravaggio.svg"
   },
   "societe": {
-    "_uitleg": "Gegevens van de vennootschap (CGV en mentions légales, tekst 3 dec uit /mnt/project-files/bedrijf/). Zolang de inschrijving loopt staat 'en cours' bij RC/ICE/IF/patente en blijft 'statut' staan; daarna echte gegevens invullen en statut leegmaken. In de footer verschijnen RC en ICE pas als ze echt ingevuld zijn.",
+    "_uitleg": "Gegevens van de vennootschap (CGV en mentions légales, tekst 3 dec uit /mnt/project-files/bedrijf/). Zolang de inschrijving loopt staat 'en cours' bij RC/ICE/IF/patente en blijft 'statut' staan; daarna echte gegevens invullen en statut leegmaken. In de footer verschijnen RC en ICE pas als ze echt ingevuld zijn. Velden met [ ] laat de site weg (forme/capital) of vervangt hij door 'Le gérant de la société.' (directeur) en 'en cours' (cndp). Vul cndp in als 'n° D-…/2026'.",
     "raisonSociale": "Entrepôt des Arts",
     "formeJuridique": "[forme juridique]",
     "rc": "en cours",
