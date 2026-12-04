@@ -5,7 +5,7 @@
   "whatsapp": "212633481636",
   "telephone": "+212 633 481 636",
   "email": "contact@entrepotdesarts.ma",
-  "horaires": "Lun–ven 9h00–18h00 · sam 9h00–13h00",
+  "horaires": "Réponses lun.–ven. 9 h–18 h · sam. 9 h–13 h",
   "ville": "Casablanca",
   "adresseAffichee": "154, boulevard Bir Anzarane, Casablanca, Maroc",
   "caravaggio": {
@@ -13,7 +13,7 @@
     "logo": "/assets/img/caravaggio.svg"
   },
   "societe": {
-    "_uitleg": "Gegevens van de vennootschap (CGV en mentions légales, tekst 3 dec uit /mnt/project-files/bedrijf/). Zolang de inschrijving loopt staat 'en cours' bij RC/ICE/IF/patente en blijft 'statut' staan; daarna echte gegevens invullen en statut leegmaken. In de footer verschijnen RC en ICE pas als ze echt ingevuld zijn. Velden met [ ] laat de site weg (forme/capital) of vervangt hij door 'Le gérant de la société.' (directeur) en 'en cours' (cndp). Vul cndp in als 'n° D-…/2026'.",
+    "_uitleg": "Gegevens van de vennootschap (CGV en mentions légales, tekst 3 dec uit /mnt/project-files/bedrijf/). Zolang de inschrijving loopt staat 'en cours' bij RC/ICE/IF/patente en blijft 'statut' staan; daarna echte gegevens invullen en statut leegmaken. In de footer verschijnen RC en ICE pas als ze echt ingevuld zijn. Velden met [ ] laat de site weg (forme/capital) of vervangt hij door 'Le gérant de la société.' (directeur) en 'en cours' (cndp). Vul cndp in als 'n° D-…/2026'. Update 4 dec (K): de site toont nergens 'en cours'; statut, RC/ICE/IF/patente en CNDP worden weggelaten tot ze echt zijn ingevuld. Adres alleen als siège in de juridische teksten en op contact, niet in de footer.",
     "raisonSociale": "Entrepôt des Arts",
     "formeJuridique": "[forme juridique]",
     "rc": "en cours",
@@ -74,7 +74,7 @@
     "autoriser": true
   },
   "en": {
-    "horaires": "Mon–Fri 9:00–18:00 · Sat 9:00–13:00",
+    "horaires": "Replies Mon–Fri 9:00–18:00 · Sat 9:00–13:00",
     "adresseAffichee": "154 Boulevard Bir Anzarane, Casablanca, Morocco"
   },
   "staffelStijl": "echelle",

@@ -47,4 +47,4 @@ Staffel per lijn, maten gemengd: 7 % vanaf 3, 15 % vanaf 10 (prix carton), 20 % 
 - Tekst inkt `#16161A`, lijnen `#E2E0DA`, hover `#232958`. Geen extra kleuren; rood alleen voor foutmeldingen. Lijnkleuren nooit als knop- of merkkleur.
 - Letters: koppen Archivo 800, breedte 75 %; tekst Inter 400/600/700; formaten en referenties IBM Plex Mono 500; accent Instrument Serif italic, spaarzaam.
 - Productbeelden: doek recht van voren op wit, etiket linksboven, band in lijnkleur op de zijkant, zachte schaduw. 1 doek bij één stuk, 3 bij lot, doos met stempel ×n bij carton en pack classe.
-- Bovenbalk: "Livraison partout au Maroc · Paiement à la livraison".
+- Bovenbalk: "Livraison en 1 à 5 jours partout au Maroc · Paiement à la livraison" (levertijd uit config/livraison.json `delaiCourt`; besluit K, 4 dec).

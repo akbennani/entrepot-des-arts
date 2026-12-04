@@ -42,13 +42,16 @@ const dh = n => (Number.isInteger(n) ? String(n) : n.toFixed(2).replace('.', ','
 // Bedrijfsgegevens die nog niet bekend zijn ([…] of leeg) worden in de juridische teksten weggelaten
 // of vervangen door een nette standaardtekst uit content (legal.ontbreekt), zodat de site live kan.
 const rempli = v => !!v && !/\[/.test(String(v));
+const connu = v => rempli(v) && !/compl|cours|pending/i.test(String(v));
 const soc = site.societe || {};
 const LO = t.legal?.ontbreekt || {};
 const vars = {
   ...site, ...soc, jours: livraison.retourJours, annee,
-  identite: [rempli(soc.formeJuridique) && rempli(soc.capital) ? remplir(LO.formeCapital, soc) : rempli(soc.formeJuridique) ? soc.formeJuridique : '', soc.statut].filter(Boolean).map(x => ', ' + x).join(''),
+  // Geen "en cours" op de site (besluit K, 4 dec): statut, RC/ICE/IF/patente en CNDP verschijnen pas als ze echt ingevuld zijn.
+  identite: [rempli(soc.formeJuridique) && rempli(soc.capital) ? remplir(LO.formeCapital, soc) : rempli(soc.formeJuridique) ? soc.formeJuridique : ''].filter(Boolean).map(x => ', ' + x).join(''),
   directeurPublication: rempli(soc.directeurPublication) ? soc.directeurPublication : remplir(LO.directeur, soc),
-  cndp: rempli(soc.cndp) ? soc.cndp : LO.cndp,
+  identifiants: [['RC', soc.rc], ['ICE', soc.ice], ['IF', soc.if], ['Patente', soc.patente]].filter(([, v]) => connu(v)).map(([k, v]) => `${k}${t.langue === 'fr' ? '\u00a0' : ''}: ${v}`).join(' · ').replace(/.$/, '$&.'),
+  cndpPhrase: connu(soc.cndp) ? remplir(LO.cndpPhrase, { cndp: soc.cndp }) : '',
 };
 const waUrl = txt => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(txt)}`;
 const palierTuile = remises.paliers.find(p => p.min === remises.palierTuile) || remises.paliers.at(-1);
@@ -98,7 +101,7 @@ function entete(chemin) {
   const versAutre = (autre === 'fr' ? '' : `/${autre}`) + (chemin === '/404' ? '/' : chemin);
   const langue = `<a class="langue" href="${versAutre}" hreflang="${autre}" lang="${autre}" title="${esc(U.langueAutre)}">${esc(U.langueAutreCourt)}<span class="vh"> · ${esc(U.langueAutre)}</span></a>`;
   const b = site.banniere?.actif && site.banniere.texte ? `<div class="banniere">${esc(site.banniere.texte)}</div>` : '';
-  return `${b}<div class="barre">${esc(t.barreHaut)}</div>
+  return `${b}<div class="barre">${t.barreHaut.split(' · ').map(x => `<span class="nw">${esc(x)}</span>`).join('<span class="sep"> · </span>')}</div>
 <header class="tete"><div class="wrap tete-in">
 <a class="logo" href="${lien('/')}"><img src="${asset('/assets/logo/logo-liggend-blauw.svg')}" alt="${esc(site.nom)}" width="230" height="26"><span class="signature">${esc(t.signature)}</span></a>
 <nav class="menu" id="menu" aria-label="${esc(U.menuPrincipal)}">
@@ -115,11 +118,11 @@ function pied() {
   const s = site.societe;
   return `<footer class="pied"><div class="wrap pied-in">
 <div><img src="${asset('/assets/logo/logo-liggend-wit.svg')}" alt="${esc(site.nom)}" width="260" height="30" class="pied-logo"><p>${esc(t.pied.texte)}</p>
-<p class="mono">WhatsApp <a href="https://wa.me/${site.whatsapp}">${esc(site.telephone)}</a><br><a href="mailto:${esc(site.email)}">${esc(site.email)}</a><br>${esc(site.horaires)}<br>${esc(site.adresseAffichee)}</p></div>
+<p class="mono">WhatsApp <a href="https://wa.me/${site.whatsapp}">${esc(site.telephone)}</a><br><a href="mailto:${esc(site.email)}">${esc(site.email)}</a><br>${site.horaires.split(' · ').map(x => `<span class="nw">${esc(x)}</span>`).join(' · ')}</p></div>
 <div><h2>${esc(t.menu.toiles)}</h2>${GAMMES.map(l => `<a href="${lien(`/toiles/${l.id}/`)}">${esc(l.nom)}</a>`).join('')}${MATIERES.map(l => `<a href="${lien(`/matieres/${l.id}/`)}">${esc(l.nom)}</a>`).join('')}<a href="${lien('/rouleaux/')}">${esc(t.menu.rouleaux)}</a><a href="${lien('/quelle-toile/')}">${esc(t.quelleToile.titre)}</a></div>
 <div><h2>${esc(t.pied.aide)}</h2><a href="${lien('/ecoles/')}">${esc(t.menu.ecoles)}</a><a href="${lien('/livraison/')}">${esc(t.livraisonPage.titre)}</a><a href="${lien('/faq/')}">${esc(U.faqCourt ?? 'FAQ')}</a><a href="${lien('/a-propos/')}">${esc(t.aPropos.titre)}</a><a href="${lien('/contact/')}">${esc(t.contact.titre)}</a></div>
 <div><h2>${esc(t.pied.liens)}</h2><a href="${lien('/cgv/')}">${esc(t.pied.cgv)}</a><a href="${lien('/mentions-legales/')}">${esc(t.pied.mentions)}</a><a href="${lien('/confidentialite/')}">${esc(t.pied.confidentialite)}</a></div>
-</div><div class="wrap pied-bas"><span>${esc(remplir(t.pied.copyright, vars))}</span><span>${esc([s.raisonSociale + (s.statut ? ` (${s.statut})` : ''), ...[['RC', s.rc], ['ICE', s.ice]].filter(([, v]) => v && !/compl|cours|pending|\[/i.test(v)).map(([k, v]) => `${k} ${v}`)].join(' · '))}</span></div></footer>
+</div><div class="wrap pied-bas"><span>${esc(remplir(t.pied.copyright, vars))}</span>${(ids => ids.length ? `<span>${esc([s.raisonSociale, ...ids].join(' · '))}</span>` : '')([['RC', s.rc], ['ICE', s.ice]].filter(([, v]) => connu(v)).map(([k, v]) => `${k} ${v}`))}</div></footer>
 <a class="wa-flottant" aria-label="WhatsApp" href="${waUrl(t.whatsapp.bonjour)}" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5l-.1-.4z"/></svg><span>${esc(t.whatsapp.bouton)}</span></a>
 <div class="toast" role="status" aria-live="polite" data-toast></div>
 <div class="cookies" hidden data-cookies><p>${esc(t.cookies.texte)} <a href="${lien('/confidentialite/')}">${esc(t.pied.confidentialite)}</a></p><div><button type="button" class="btn" data-cookie="oui">${esc(t.cookies.accepter)}</button><button type="button" class="btn ghost" data-cookie="non">${esc(t.cookies.refuser)}</button></div></div>`;
@@ -212,17 +215,16 @@ const FICHIER_DONNEES = LANGUE === 'fr' ? '/assets/donnees.js' : `/assets/donnee
 <div class="actions"><a class="btn" href="${lien('/toiles/')}">${esc(t.accueil.cta)}</a><a class="btn ghost" href="${lien('/ecoles/')}">${esc(t.accueil.ctaEcoles)}</a></div>
 <p class="comment-commander">${esc(t.accueil.commentCommander).replace('{whatsapp}', `<a href="${waUrl(t.whatsapp.bonjour)}" target="_blank" rel="noopener">WhatsApp</a>`)}</p></div>
 <div class="hero-img">${visuelGammes(GAMMES)}</div></div></section>
-<div class="origine"><div class="wrap">${esc(t.origine)}</div></div>
-<section class="band bleu"><div class="wrap"><h2>${esc(t.accueil.staffelTitre)}</h2><p class="lead">${esc(t.accueil.staffelTexte)}</p>${staffelBloc()}</div></section>
-<section class="band photo sfeerband"><div class="sfeerband-img">${sfeer('atelier', '100vw')}</div><div class="wrap duo"><div class="sfeer-cadre">${sfeer('hoekVouw', '(max-width:760px) 100vw, 50vw')}</div><div><h2>${esc(t.aPropos.titreAccueil)}</h2><ol class="preuves-court">${t.aPropos.preuvesCourt.map((x, i) => `<li><span class="preuve-n">0${i + 1}</span> ${esc(x)}</li>`).join('')}</ol><a class="btn ghost" href="${lien('/a-propos/')}">${esc(t.aPropos.boutonAccueil)}</a></div></div></section>
 <section class="band"><div class="wrap"><h2>${esc(t.accueil.gammesTitre)}</h2><p class="lead">${esc(t.accueil.gammesTexte)}</p>
 <div class="gammes">${GAMMES.map(L => { const p = toiles.find(x => x.ligne === L.id && x.format === '40x50'); return `<a class="gamme" href="${lien(`/toiles/${L.id}/`)}"><div class="gamme-img">${visuelMatiere(L, 'enkel')}</div>${pastille(L)}<h3>${esc(L.nom)}</h3><p>${esc(L.accroche)}</p><p class="mono">${esc(L.toile)}${L.grammage ? ` ${L.grammage} g/m²` : ''} · 40 × 50 : ${dh(p.prix)}</p>${L.provisoire ? `<p class="mini-prov">${esc(U.prixProvisoires)}</p>` : ''}</a>`; }).join('')}</div>
 <p class="plus"><a href="${lien('/quelle-toile/')}">${esc(t.quelleToile.titre)} →</a></p>
 <h3 class="sous-titre">${esc(t.accueil.matieresTitre)}</h3><p>${esc(t.accueil.matieresTexte)}</p>
 <p class="liens-matieres">${MATIERES.map(L => `<a class="btn ghost" href="${lien(`/matieres/${L.id}/`)}">${esc(L.nom)}</a>`).join('')}</p></div></section>
+<section class="band bleu"><div class="wrap"><h2>${esc(t.accueil.staffelTitre)}</h2><p class="lead">${esc(t.accueil.staffelTexte)}</p>${staffelBloc()}</div></section>
 <section class="band gris"><div class="wrap"><h2>${esc(U.populaires)}</h2><div class="grille">${populaires.map(tuile).join('')}</div><p class="plus"><a class="btn" href="${lien('/toiles/')}">${esc(remplir(U.tousFormats, { n: formats.length }))}</a></p></div></section>
-<section class="band"><div class="wrap duo"><div><h2>${esc(t.accueil.ecolesTitre)}</h2><p class="lead">${esc(t.accueil.ecolesTexte)}</p><a class="btn" href="${lien('/ecoles/')}">${esc(t.menu.ecoles)}</a></div>
-<div><h2>${esc(t.accueil.livraisonTitre)}</h2><ul class="coches">${t.accueil.livraisonPoints.map(x => `<li>${esc(x)}</li>`).join('')}</ul><a class="btn ghost" href="${lien('/livraison/')}">${esc(t.livraisonPage.titre)}</a></div></div></section>`,
+<section class="band ecoles-band"><div class="wrap"><div class="ecoles-accueil"><div><h2>${esc(t.accueil.ecolesTitre)}</h2><p class="lead">${esc(t.accueil.ecolesTexte)}</p><a class="btn" href="${lien('/ecoles/')}">${esc(t.menu.ecoles)}</a></div></div></div></section>
+<section class="band photo sfeerband"><div class="sfeerband-img">${sfeer('atelier', '100vw')}</div><div class="wrap duo"><div class="sfeer-cadre">${sfeer('hoekVouw', '(max-width:760px) 100vw, 50vw')}</div><div><h2>${esc(t.aPropos.titreAccueil)}</h2><ol class="preuves-court">${t.aPropos.preuvesCourt.map((x, i) => `<li><span class="preuve-n">0${i + 1}</span> ${esc(x)}</li>`).join('')}</ol><a class="btn ghost" href="${lien('/a-propos/')}">${esc(t.aPropos.boutonAccueil)}</a></div></div></section>
+<section class="band"><div class="wrap etroit-accueil"><div><h2>${esc(t.accueil.livraisonTitre)}</h2><ul class="coches">${t.accueil.livraisonPoints.map(x => `<li>${esc(x)}</li>`).join('')}</ul><a class="btn ghost" href="${lien('/livraison/')}">${esc(t.livraisonPage.titre)}</a></div></div></section>`,
   });
 }
 
@@ -263,7 +265,6 @@ for (const L of [...GAMMES, ...MATIERES]) {
 <div class="ligne-tete"><div>${pastille(L)}<h1>${esc(remplir(U.toilesDe, { gamme: L.nom }))}</h1><p class="lead">${esc(L.accroche)}</p>${provisoireNote(L)}
 <dl class="mini-fiche">${fiche(L).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>${staffelBloc(L)}</div>
 <section class="raster-formats"><h2 class="titre-groupe">${esc(t.toiles.tousFormatsTitre)}</h2>${rasterFormats(items)}</section>
-${GROUPES.map(g => { const gi = items.filter(p => p.taille === g); return gi.length ? `<h2 class="titre-groupe">${esc(t.toiles.groupes[g])}</h2><div class="grille">${gi.map(tuile).join('')}</div>` : ''; }).join('')}
 ${blocSurMesure()}
 <p class="plus"><a href="${lien(`/rouleaux/${L.id}/`)}">${esc(remplir(U.enRouleauLien, { gamme: L.nom }))}</a></p></div>`,
   });
@@ -344,16 +345,17 @@ for (const p of toiles) {
 <div class="achat">
 ${pastille(L)}<h1>${esc(L.nom)} ${p.l} × ${p.h}<small> cm</small></h1>
 <p class="prix-grand"><span data-prix-unit>${dh(p.prix)}</span> <small>${esc(t.produit.parPiece)}</small></p>
+${autres.some(q => LG[q.ligne].type !== 'matiere') ? `<p class="aussi wissel"><span>${esc(t.produit.aussiEn)}</span> ${autres.filter(q => LG[q.ligne].type !== 'matiere').map(q => `<a class="puce" href="${lien(q.url)}">${esc(LG[q.ligne].nom)}</a>`).join('')}</p>` : ''}
 <p class="total-ligne" data-total-ligne></p>
 <div class="choix-groupe" role="group" aria-label="${esc(U.quantite)}">${choix}</div>
 <div class="ajout"><label for="qte">${esc(t.produit.quantite)}</label><div class="stepper"><button type="button" data-moins aria-label="${esc(U.moins)}">−</button><input id="qte" type="number" inputmode="numeric" min="1" max="999" value="1" data-qte><button type="button" data-plus aria-label="${esc(U.plus)}">+</button></div>
 <button type="button" class="btn large" data-ajouter>${esc(t.produit.ajouter)}</button></div>
 <p class="confiance">${esc(t.produit.confiance)}</p>
+<p class="delai-ligne">${esc(t.produit.delai)}</p>
 ${provisoireNote(L)}
 <p class="info-remise">${esc(remplir(t.produit.remiseInfo, { gamme: L.nom }))}${L.packClasse ? ` <a href="${lien('/ecoles/')}">${esc(t.produit.ecolesLien)}</a>` : ''}</p>
 <a class="btn wa-btn" data-wa-produit target="_blank" rel="noopener" href="${waUrl(remplir(t.whatsapp.produit, { n: 1, s: '', gamme: L.nom, format: `${p.l} × ${p.h} cm` }))}">${esc(t.produit.whatsapp)}</a>
 <details class="autres-formats"><summary>${esc(t.produit.autresFormats)} ${esc(L.nom)}</summary>${rasterFormats(toiles.filter(q => q.ligne === L.id), p.format)}</details>
-${autres.length ? `<p class="aussi">${esc(t.produit.aussiEn)} ${autres.map(q => `<a href="${lien(q.url)}">${esc(LG[q.ligne].nom)}</a>`).join(' · ')}</p>` : ''}
 <details open><summary>${esc(t.produit.specs)}</summary><table class="specs">${specs.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>${carav()}</details>
 <details><summary>${esc(t.produit.livraison)}</summary><ul class="coches">${t.accueil.livraisonPoints.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>
 <details><summary>${esc(t.produit.faq)}</summary>${t.faq.slice(1, 4).map(x => `<p><b>${esc(x.q)}</b><br>${esc(x.r)}</p>`).join('')}</details>
@@ -495,7 +497,7 @@ ajouter('/faq/', {
 // Juridische tekst: regels worden alinea's, regels met '- ' een lijst, **vet**.
 const texteLegal = txt => {
   const b = x => esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-  return txt.split('\n').reduce((a, r) => { if (r.startsWith('- ')) { if (a.at(-1)?.startsWith('<ul>')) a[a.length - 1] = a.at(-1).replace('</ul>', `<li>${b(r.slice(2))}</li></ul>`); else a.push(`<ul><li>${b(r.slice(2))}</li></ul>`); } else a.push(`<p>${b(r)}</p>`); return a; }, []).join('');
+  return txt.split('\n').filter(r => r.trim()).reduce((a, r) => { if (r.startsWith('- ')) { if (a.at(-1)?.startsWith('<ul>')) a[a.length - 1] = a.at(-1).replace('</ul>', `<li>${b(r.slice(2))}</li></ul>`); else a.push(`<ul><li>${b(r.slice(2))}</li></ul>`); } else a.push(`<p>${b(r)}</p>`); return a; }, []).join('');
 };
 for (const [chemin, cle, titre] of [['/cgv/', 'cgv', t.pied.cgv], ['/mentions-legales/', 'mentions', t.pied.mentions], ['/confidentialite/', 'confidentialite', t.pied.confidentialite]]) {
   ajouter(chemin, {
@@ -532,7 +534,7 @@ const donnees = {
   surMesure,
   produits: Object.fromEntries([...toiles, ...rouleaux].map(p => [p.sku, p])),
   langue: LANGUE, prefixe: PREFIXE,
-  t: { panier: t.panier, commande: t.commande, merci: t.merci, whatsapp: t.whatsapp, produit: { ajoute: t.produit.ajoute, parPiece: t.produit.parPiece, confiance: t.produit.confiance, economie: t.produit.economie, ouWhatsapp: t.produit.ouWhatsapp }, rouleaux: t.rouleaux, menu: t.menu, surMesure: t.surMesure, ui: U.app },
+  t: { panier: t.panier, commande: t.commande, merci: t.merci, whatsapp: t.whatsapp, produit: { ajoute: t.produit.ajoute, delai: t.produit.delai, whatsapp: t.produit.whatsapp, whatsappPanier: t.produit.whatsappPanier, parPiece: t.produit.parPiece, confiance: t.produit.confiance, economie: t.produit.economie, ouWhatsapp: t.produit.ouWhatsapp }, rouleaux: t.rouleaux, menu: t.menu, surMesure: t.surMesure, ui: U.app },
 };
 mkdirSync(join(SORTIE, 'assets'), { recursive: true });
 writeFileSync(join(SORTIE, FICHIER_DONNEES.slice(1)), `/* Gegenereerd door tools/build.mjs uit config/ en content/. Niet met de hand aanpassen. */\nwindow.EDA=${JSON.stringify(donnees)};\n`);
