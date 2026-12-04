@@ -643,6 +643,7 @@
     "atelier": "Toiles tendues dans notre atelier",
     "werkbank": "Dos d’une toile : châssis en pin et agrafes",
     "rollen": "Toile en rouleau",
-    "achterkantGroot": "Dos d’une grande toile : châssis en pin avec traverses en croix"
+    "achterkantGroot": "Dos d’une grande toile : châssis en pin avec traverses en croix",
+    "hoekAchterkant": "Coin du dos d’une toile : angle d’onglet, toile repliée et agrafée"
   }
 }

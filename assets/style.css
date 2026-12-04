@@ -462,3 +462,4 @@ details[open]>summary::after{content:"−"}
 .pack h3{margin-top:18px}
 .preuve-img .sfeer{max-width:200px}
 @media(max-width:760px){.apropos-tete .apropos-img.sfeer-cadre{max-width:none}.preuve-img .sfeer{max-width:none}}
+.sfeer.hoek{object-position:left top}

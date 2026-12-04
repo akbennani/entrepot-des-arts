@@ -179,7 +179,7 @@ const provisoireNote = L => L.provisoire ? `<p class="note-provisoire">${esc(t.p
 const sitemap = [];
 const ajouter = (chemin, opts) => { page(chemin, opts); sitemap.push(chemin); };
 // Sfeerfoto's (echte foto's, geen tekeningen): webp in twee breedtes, alt uit content (t.sfeer).
-const SFEER = { atelier: [1600, 900], werkbank: [1536, 1024], achterkantGroot: [1086, 1448, 'staand'] };
+const SFEER = { atelier: [1600, 900], achterkantGroot: [1086, 1448, 'staand'], hoekAchterkant: [1448, 1086, 'hoek'] };
 const sfeer = (n, sizes, lazy = true) => { const [w, h, cls] = SFEER[n]; return `<img class="sfeer${cls ? ` ${cls}` : ''}" src="${asset(`/assets/img/sfeer/${n.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}-1600.webp`)}" srcset="${asset(`/assets/img/sfeer/${n.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}-800.webp`)} 800w, ${asset(`/assets/img/sfeer/${n.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}-1600.webp`)} ${w}w" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(t.sfeer[n])}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'}>`; };
 // Latdikte per formaat: groot (≥ traverseDesCm aan één zijde) krijgt de dikkere lat en de traverse.
 const mmPour = p => Math.max(p.l, p.h) >= formatsCfg.traverseDesCm ? (formatsCfg.profondeurGrandMm ?? formatsCfg.profondeurMm) : formatsCfg.profondeurMm;
@@ -200,7 +200,7 @@ const FICHIER_DONNEES = LANGUE === 'fr' ? '/assets/donnees.js' : `/assets/donnee
 <div class="hero-img">${visuelGammes(GAMMES)}</div></div></section>
 <div class="origine"><div class="wrap">${esc(t.origine)}</div></div>
 <section class="band bleu"><div class="wrap"><h2>${esc(t.accueil.staffelTitre)}</h2><p class="lead">${esc(t.accueil.staffelTexte)}</p>${staffelBloc()}</div></section>
-<section class="band photo sfeerband"><div class="sfeerband-img">${sfeer('atelier', '100vw')}</div><div class="wrap duo"><div><h2>${esc(t.aPropos.titreAccueil)}</h2></div><div><ol class="preuves-court">${t.aPropos.preuvesCourt.map((x, i) => `<li><span class="preuve-n">0${i + 1}</span> ${esc(x)}</li>`).join('')}</ol><a class="btn ghost" href="${lien('/a-propos/')}">${esc(t.aPropos.boutonAccueil)}</a></div></div></section>
+<section class="band photo sfeerband"><div class="sfeerband-img">${sfeer('atelier', '100vw')}</div><div class="wrap duo"><div class="sfeer-cadre">${sfeer('hoekAchterkant', '(max-width:760px) 100vw, 50vw')}</div><div><h2>${esc(t.aPropos.titreAccueil)}</h2><ol class="preuves-court">${t.aPropos.preuvesCourt.map((x, i) => `<li><span class="preuve-n">0${i + 1}</span> ${esc(x)}</li>`).join('')}</ol><a class="btn ghost" href="${lien('/a-propos/')}">${esc(t.aPropos.boutonAccueil)}</a></div></div></section>
 <section class="band"><div class="wrap"><h2>${esc(t.accueil.gammesTitre)}</h2><p class="lead">${esc(t.accueil.gammesTexte)}</p>
 <div class="gammes">${GAMMES.map(L => { const p = toiles.find(x => x.ligne === L.id && x.format === '40x50'); return `<a class="gamme" href="${lien(`/toiles/${L.id}/`)}"><div class="gamme-img">${visuelMatiere(L, 'enkel')}</div>${pastille(L)}<h3>${esc(L.nom)}</h3><p>${esc(L.accroche)}</p><p class="mono">${esc(L.toile)}${L.grammage ? ` ${L.grammage} g/m²` : ''} · 40 × 50 : ${dh(p.prix)}</p>${L.provisoire ? `<p class="mini-prov">${esc(U.prixProvisoires)}</p>` : ''}</a>`; }).join('')}</div>
 <p class="plus"><a href="${lien('/quelle-toile/')}">${esc(t.quelleToile.titre)} →</a></p>
@@ -452,9 +452,9 @@ ajouter('/a-propos/', {
   corps: `<div class="wrap">${fil([[t.aPropos.titre]])}
 <div class="apropos-tete seul"><div><h1>${esc(t.aPropos.h1)}</h1><p class="lead">${esc(t.aPropos.lead)}</p></div></div>
 <div class="preuves">${[...t.aPropos.sections, t.aPropos.livraison].map(([h, p], i) => `<section class="preuve"><div class="preuve-img">${[
-    '',
+    sfeer('atelier', '(max-width:760px) 100vw, 40vw'),
     sfeer('achterkantGroot', '(max-width:760px) 100vw, 40vw'),
-    sfeer('werkbank', '(max-width:760px) 100vw, 40vw'),
+    sfeer('hoekAchterkant', '(max-width:760px) 100vw, 40vw'),
     '',
   ][i] ?? ''}</div><div><span class="preuve-n">0${i + 1}</span><h2>${esc(h)}</h2>${i === 0 ? carav('badge') : ''}<p>${esc(p)}</p></div></section>`).join('')}</div>
 <p class="origine-ligne">${esc(t.origine)}</p>
