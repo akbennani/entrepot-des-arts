@@ -442,9 +442,21 @@ details[open]>summary::after{content:"−"}
 .sfeer{display:block;width:100%;height:auto}
 .sfeer-cadre .sfeer{border-radius:2px}
 .apropos-carav.sfeer-cadre .sfeer{max-width:none}
-.strook-sfeer .sfeer{height:clamp(200px,22vw,300px);object-fit:cover;object-position:70% 60%}
-@media(max-width:760px){.strook-sfeer{display:none}}
+/* Homepage: één sfeerband, 21:9 desktop, 4:3 mobiel */
+.sfeerband{padding-top:0}
+.sfeerband-img .sfeer{aspect-ratio:21/9;height:auto;object-fit:cover;object-position:70% 60%}
+.sfeerband-img{margin-bottom:clamp(28px,4vw,48px)}
+@media(max-width:760px){.sfeerband-img .sfeer{aspect-ratio:4/3}}
+/* À propos: vier blokken, elk één beeld 4:3, afwisselend links/rechts */
+.apropos-tete.seul{grid-template-columns:minmax(0,760px)}
+.preuves .preuve{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(24px,4vw,56px)}
+.preuves .preuve:nth-child(even){grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.preuves .preuve:nth-child(even) .preuve-img{order:2}
+.preuves .preuve-img{display:block}
+.preuves .preuve-img .sfeer,.photo-a-venir{width:100%;max-width:none;aspect-ratio:4/3;height:auto;object-fit:cover;border-radius:2px}
+.photo-a-venir{display:flex;align-items:center;justify-content:center;background:var(--fond2,#f4f3f0);border:1px dashed var(--ligne);font:500 12px/1.2 var(--f-mono);color:var(--gris);letter-spacing:.04em}
+.caravaggio.badge{margin:2px 0 10px}.caravaggio.badge img{height:36px}
+@media(max-width:760px){.preuves .preuve,.preuves .preuve:nth-child(even){grid-template-columns:1fr}.preuves .preuve:nth-child(even) .preuve-img{order:0}}
 .pack h3{margin-top:18px}
-.preuve:has(.preuve-img:empty){grid-template-columns:1fr}.preuve-img:empty{display:none}
 .preuve-img .sfeer{max-width:200px}
 @media(max-width:760px){.apropos-tete .apropos-img.sfeer-cadre{max-width:none}.preuve-img .sfeer{max-width:none}}

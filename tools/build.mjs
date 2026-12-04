@@ -200,8 +200,7 @@ const FICHIER_DONNEES = LANGUE === 'fr' ? '/assets/donnees.js' : `/assets/donnee
 <div class="hero-img">${visuelGammes(GAMMES)}</div></div></section>
 <div class="origine"><div class="wrap">${esc(t.origine)}</div></div>
 <section class="band bleu"><div class="wrap"><h2>${esc(t.accueil.staffelTitre)}</h2><p class="lead">${esc(t.accueil.staffelTexte)}</p>${staffelBloc()}</div></section>
-<div class="strook-sfeer">${sfeer('atelier', '100vw')}</div>
-<section class="band photo"><div class="wrap duo"><div class="apropos-carav sfeer-cadre">${sfeer('werkbank', '(max-width:760px) 100vw, 50vw')}</div><div><h2>${esc(t.aPropos.titreAccueil)}</h2><ol class="preuves-court">${t.aPropos.preuvesCourt.map((x, i) => `<li><span class="preuve-n">0${i + 1}</span> ${esc(x)}</li>`).join('')}</ol><a class="btn ghost" href="${lien('/a-propos/')}">${esc(t.aPropos.boutonAccueil)}</a></div></div></section>
+<section class="band photo sfeerband"><div class="sfeerband-img">${sfeer('atelier', '100vw')}</div><div class="wrap duo"><div><h2>${esc(t.aPropos.titreAccueil)}</h2></div><div><ol class="preuves-court">${t.aPropos.preuvesCourt.map((x, i) => `<li><span class="preuve-n">0${i + 1}</span> ${esc(x)}</li>`).join('')}</ol><a class="btn ghost" href="${lien('/a-propos/')}">${esc(t.aPropos.boutonAccueil)}</a></div></div></section>
 <section class="band"><div class="wrap"><h2>${esc(t.accueil.gammesTitre)}</h2><p class="lead">${esc(t.accueil.gammesTexte)}</p>
 <div class="gammes">${GAMMES.map(L => { const p = toiles.find(x => x.ligne === L.id && x.format === '40x50'); return `<a class="gamme" href="${lien(`/toiles/${L.id}/`)}"><div class="gamme-img">${visuelMatiere(L, 'enkel')}</div>${pastille(L)}<h3>${esc(L.nom)}</h3><p>${esc(L.accroche)}</p><p class="mono">${esc(L.toile)}${L.grammage ? ` ${L.grammage} g/m²` : ''} · 40 × 50 : ${dh(p.prix)}</p>${L.provisoire ? `<p class="mini-prov">${esc(U.prixProvisoires)}</p>` : ''}</a>`; }).join('')}</div>
 <p class="plus"><a href="${lien('/quelle-toile/')}">${esc(t.quelleToile.titre)} →</a></p>
@@ -447,17 +446,17 @@ ${livraison.poids?.note ? `<p class="note">${esc(livraison.poids.note)}</p>` : '
 <h2>${esc(t.livraisonPage.retourTitre)}</h2><p>${esc(remplir(t.livraisonPage.retourTexte, vars))}</p></div>`,
 });
 
-// À propos: alleen echte foto's (geen tekeningen van de achterkant meer, K 4 dec).
+// À propos (beeldplan v2, K 4 dec): vier blokken met elk één echte foto in 4:3, afwisselend links/rechts. Nog niet gemaakte foto's: neutrale plek 'photo à venir', nooit een render of tekening.
 ajouter('/a-propos/', {
   titre: t.aPropos.titre, description: t.aPropos.lead,
   corps: `<div class="wrap">${fil([[t.aPropos.titre]])}
-<div class="apropos-tete"><div><h1>${esc(t.aPropos.h1)}</h1><p class="lead">${esc(t.aPropos.lead)}</p></div><div class="apropos-img sfeer-cadre">${sfeer('atelier', '(max-width:760px) 100vw, 50vw', false)}</div></div>
+<div class="apropos-tete seul"><div><h1>${esc(t.aPropos.h1)}</h1><p class="lead">${esc(t.aPropos.lead)}</p></div></div>
 <div class="preuves">${[...t.aPropos.sections, t.aPropos.livraison].map(([h, p], i) => `<section class="preuve"><div class="preuve-img">${[
-    carav('grand'),
-    sfeer('werkbank', '(max-width:760px) 100vw, 200px'),
+    '',
+    sfeer('werkbank', '(max-width:760px) 100vw, 40vw'),
     '',
     '',
-  ][i] ?? ''}</div><div><span class="preuve-n">0${i + 1}</span><h2>${esc(h)}</h2><p>${esc(p)}</p></div></section>`).join('')}</div>
+  ][i] || `<div class="photo-a-venir">${esc(t.sfeer.aVenir)}</div>`}</div><div><span class="preuve-n">0${i + 1}</span><h2>${esc(h)}</h2>${i === 0 ? carav('badge') : ''}<p>${esc(p)}</p></div></section>`).join('')}</div>
 <p class="origine-ligne">${esc(t.origine)}</p>
 <p class="rassurance">${esc(remplir(t.aPropos.rassurance, vars))}</p>
 <p class="actions"><a class="btn" href="${lien('/toiles/')}">${esc(t.accueil.cta)}</a><a class="btn ghost" target="_blank" rel="noopener" href="${waUrl(t.aPropos.message)}">${esc(t.aPropos.conseil)}</a></p>
